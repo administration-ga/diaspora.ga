@@ -61,3 +61,15 @@ Publié sur OVH par `deployer.sh` (moteur `c9874669` inchangé, site `1422c58`, 
 - « Créer » : Poster, Live, Actu (`/actus/nouvelle`), séparateur, + Association, + Entreprise.
 - « Communautés » ouvre `/communautes`, entrée courante de la barre ; volets Associations (ouvert),
   Entreprises, Actualités ; titre du hub sur deux lignes.
+
+## N-08 — angles de la charte v4 (30/11/2026)
+
+Décision du propriétaire du 30/11 (« 24 px, la charte », puis « Oui, toute la charte »). Commit `deac67c` sur la
+branche `vague-1/n-08-angles-charte` : carte 24, champ 14 (Input, Textarea et 33 sélecteurs ou champs écrits à la
+main), avatar de page 12, média dans une carte 16, badge 6, barre basse du téléphone 28 ; cliquet d'usage
+`apps/diaspora_ga/src/ratchets/geometry-usage.test.ts`. Puce (10) et « Créer » (18) : élément visé ambigu, laissé
+au propriétaire.
+
+Vérification complète sous le verrou commun, du 30/11 0 h 10 à 0 h 32 (heure de Paris) : moteur `c9874669` et
+application `deac67c`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
+fichiers suivis). Couple inscrit à `engine-compat.json`.
