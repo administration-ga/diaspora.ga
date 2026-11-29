@@ -396,6 +396,7 @@
       "soutien": "Soutien",
       "instructif": "Instructif"
     },
+    "comment": "Commenter",
     "comments_one": "{{count}} commentaire",
     "comments_other": "{{count}} commentaires",
     "alsoOnRoot": "Aussi dans ANTSIA",

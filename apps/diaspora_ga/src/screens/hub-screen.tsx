@@ -48,6 +48,7 @@ import { HubAbout, HubCountersNote, hubCountersMeasured } from "@/components/hub
 import { countryEventsReader, HubEventsTab } from "@/components/hub-events"
 import { HubJobsTab } from "@/components/job-hub-tab"
 import { StatusBanner } from "@/components/status-banner"
+import { hubTabsOffered } from "@/lib/hub-tabs"
 import { routes } from "@/lib/routes"
 
 /**
@@ -160,7 +161,7 @@ function HubBody(props: HubContentProps & { readonly pages: HubPagesQuery | null
           <div className="flex items-end gap-4">
             <CountryMonument country={props.country} />
             <div className="pb-1">
-              <h1 className="font-display text-3xl font-bold leading-tight md:text-4xl">{t("hub.title", { country: name })}</h1>
+              <h1 className="font-display text-2xl font-bold leading-tight min-[420px]:text-3xl md:text-4xl">{t("hub.title", { country: name })}</h1>
               {hub.status === "ready" ? (
                 <p className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold">
                   <span aria-hidden className={hub.data.open ? "size-2 rounded-full bg-[var(--success)]" : "size-2 rounded-full bg-[var(--warning)]"} />
@@ -268,15 +269,11 @@ function HubSections(props: {
   // HB-02 : les évènements du pays se lisent par la capacité des évènements d'association, quand le fournisseur la sert.
   const countryEvents = countryEventsReader(source?.associationEvents ?? null)
   // ADR-0041 du moteur : les onglets des modules fermés sur le réseau ne s'offrent pas ; les actus restent.
+  // La table des volets (`lib/hub-tabs`) est celle que lit aussi l'offre de « Communautés » (N-01).
   const features = useFeatureGate()
   const pagesOpen = features.isOpen("pages")
   const eventsOpen = features.isOpen("groupsAndEvents")
-  const tabs = [
-    "actus" as const,
-    ...(eventsOpen ? (["evenements"] as const) : []),
-    ...(pagesOpen ? (["associations", "entreprises"] as const) : []),
-    ...(jobs ? (["emploi"] as const) : []),
-  ]
+  const tabs = hubTabsOffered((feature) => (feature === "jobs" ? jobs !== null : features.isOpen(feature)))
   return (
     <>
       {pagesOpen && pages.status === "ready" && pages.data.officialPages.length > 0 ? (
@@ -291,7 +288,8 @@ function HubSections(props: {
         </section>
       ) : null}
 
-      <FolderTabs defaultValue="actus">
+      {/* N-02 : le premier volet offert s'ouvre d'emblée — les structures du pays quand les pages sont ouvertes. */}
+      <FolderTabs defaultValue={tabs[0] ?? "actus"}>
         {/* Les actus seules : pas d'onglet unique à choisir. */}
         {tabs.length > 1 ? <CommunityTabSwitcher tabs={tabs} label={t("hub.tabsLabel", { country: name })} /> : null}
         <FolderTabsContent value="actus" className="flex flex-col gap-4">

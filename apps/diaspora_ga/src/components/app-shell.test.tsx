@@ -28,7 +28,7 @@ import { toast } from "sonner"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import type { IcomNetwork } from "@/lib/icom-state"
-import { memberMenuHref } from "@/lib/member-menu"
+import { memberCreateHref, memberMenuHref } from "@/lib/member-menu"
 import { PRIMARY_DESTINATIONS, ROUTE_DESTINATIONS, type NavDestination, type RouteKey } from "@/lib/nav-destinations"
 import { routes } from "@/lib/routes"
 
@@ -1215,7 +1215,8 @@ describe("coque — le contexte pays", () => {
   it.each(["/communautes", "/pays/fr", "/pays/ca"])(
     "sur %s, sans « Communautés » dans la barre, « Mon pays » est l'entrée courante (CH-816)",
     (pathname) => {
-      renderShell({ pathname, icom: true, features: ["pages"] })
+      // Modules tous fermés : depuis N-01, les pages seules offrent déjà « Communautés ».
+      renderShell({ pathname, icom: true, features: [] })
       const { rail, bar } = mainNavigations()
       expect(currentLinks(rail)).toEqual([])
       expect(currentLinks(bar)).toEqual([])
@@ -1223,8 +1224,8 @@ describe("coque — le contexte pays", () => {
     },
   )
 
-  it("avec « Communautés » dans la barre, c'est elle l'entrée courante du hub, pas « Mon pays »", () => {
-    renderShell({ pathname: "/pays/fr", icom: true, features: ["pages", "groupsAndEvents"] })
+  it.each([[["pages"]], [["pages", "groupsAndEvents"]]] as const)("avec « Communautés » dans la barre (modules %j), c'est elle l'entrée courante du hub, pas « Mon pays »", (features) => {
+    renderShell({ pathname: "/pays/fr", icom: true, features })
     expect(currentLinks(mainNavigations().bar)).toEqual(["Communautés"])
     for (const link of homeCountryLinks()) expect(link).not.toHaveAttribute("aria-current")
   })
@@ -1244,8 +1245,9 @@ describe("coque — « Créer », le menu de création (modèle du réseau de l'
     renderShell({ icom: true })
     await user.click(screen.getAllByRole("button", { name: "Créer" })[0]!)
     const items = within(await screen.findByRole("menu")).getAllByRole("menuitem")
-    expect(items.map((item) => item.textContent)).toEqual(["Poster", "Live", "+ Entreprise", "+ Association"])
-    expect(items.map((item) => item.getAttribute("href"))).toEqual([null, null, routes.newPage("company"), routes.newPage("association")])
+    // N-03 : « Poster », puis exactement les formats du menu partagé, dans son ordre (D-09 : l'actu y est enfin).
+    expect(items.map((item) => item.textContent)).toEqual(["Poster", "Live", "Actu", "+ Association", "+ Entreprise"])
+    expect(items.map((item) => item.getAttribute("href"))).toEqual([null, null, routes.newStory(), routes.newPage("association"), routes.newPage("company")])
     await user.keyboard("{Escape}")
     expect(screen.queryByRole("menu")).toBeNull()
   })
@@ -1255,7 +1257,7 @@ describe("coque — « Créer », le menu de création (modèle du réseau de l'
     renderShell()
     await user.click(screen.getAllByRole("button", { name: "Créer" })[0]!)
     const items = within(await screen.findByRole("menu")).getAllByRole("menuitem")
-    expect(items.map((item) => item.getAttribute("href"))).toEqual([null, routes.newPage("company"), routes.newPage("association")])
+    expect(items.map((item) => item.getAttribute("href"))).toEqual([null, routes.newPage("association"), routes.newPage("company")])
   })
 
   it("au téléphone, la feuille du compte porte « Créer » ; suspendu, aucun format", async () => {
@@ -1277,7 +1279,7 @@ describe("coque — « Créer → Un live » (CH-817), derrière l'interrupteur 
     renderShell({ icom: true, features: ["pages"] })
     await user.click(screen.getAllByRole("button", { name: "Créer" })[0]!)
     const items = within(await screen.findByRole("menu")).getAllByRole("menuitem")
-    expect(items.map((item) => item.getAttribute("href"))).toEqual([null, null, routes.newPage("company"), routes.newPage("association")])
+    expect(items.map((item) => item.getAttribute("href"))).toEqual([null, null, routes.newStory(), routes.newPage("association"), routes.newPage("company")])
     expect(items[1]).toHaveTextContent("Live")
     await user.click(items[1]!)
     expect(mocks.launch).toHaveBeenCalledExactlyOnceWith({ userIds: [], quickSetup: true })
@@ -1298,7 +1300,7 @@ describe("coque — « Créer → Un live » (CH-817), derrière l'interrupteur 
     const user = userEvent.setup()
     renderShell({ features: ["pages"] })
     await user.click(screen.getAllByRole("button", { name: "Créer" })[0]!)
-    expect(within(await screen.findByRole("menu")).getAllByRole("menuitem").map((item) => item.getAttribute("href"))).toEqual([null, routes.newPage("company"), routes.newPage("association")])
+    expect(within(await screen.findByRole("menu")).getAllByRole("menuitem").map((item) => item.getAttribute("href"))).toEqual([null, routes.newPage("association"), routes.newPage("company")])
   })
 
   it("refermé par le code : aucun live, au bureau comme au téléphone", async () => {
@@ -1428,12 +1430,14 @@ describe("réseau simple (ADR-0041 du moteur) : la coque ne monte que les module
     for (const href of [routes.relations(), routes.bookmarks(), routes.sponsor(), routes.moderationDesk()]) expect(hrefs, href).toContain(href)
   })
 
-  // Fiche de lancement, § 4 : trois entrées au jour J, quatre en vague 1, cinq en vague 2.
+  // Fiche de lancement, § 4, amendée par N-01 (décision D-1 du 29/11/2026) : quatre entrées au jour J
+  // (les pages ouvertes offrent « Communautés », le hub du pays), cinq dès les services.
   it.each([
     [[], ["Fil", "Membres", "Messages"]],
-    [["pages"], ["Fil", "Membres", "Messages"]],
-    [["pages", "pilotMetrics"], ["Fil", "Membres", "Messages"]],
-    [["pages", "services"], ["Fil", "Membres", "Services", "Messages"]],
+    [["pages"], ["Fil", "Membres", "Communautés", "Messages"]],
+    [["pages", "pilotMetrics"], ["Fil", "Membres", "Communautés", "Messages"]],
+    [["pages", "services"], ["Fil", "Membres", "Services", "Communautés", "Messages"]],
+    [["mutualAid"], ["Fil", "Membres", "Communautés", "Messages"]],
     [["pages", "services", "groupsAndEvents"], ["Fil", "Membres", "Services", "Communautés", "Messages"]],
     [["pages", "jobs"], ["Fil", "Membres", "Communautés", "Messages"]],
   ] as const)("modules ouverts %j : la barre est %j, au rail comme au téléphone", (features, labels) => {
@@ -1453,7 +1457,7 @@ describe("réseau simple (ADR-0041 du moteur) : la coque ne monte que les module
     renderShell({ icom: true, features: [] })
     await user.click(screen.getAllByRole("button", { name: "Créer" })[0]!)
     const items = within(await screen.findByRole("menu")).getAllByRole("menuitem")
-    expect(items.map((item) => item.getAttribute("href"))).toEqual([null, null])
+    expect(items.map((item) => item.getAttribute("href"))).toEqual([null, null, routes.newStory()])
     expect(items[1]).toHaveTextContent("Live")
   })
 
@@ -1525,9 +1529,8 @@ describe("coque — elle rend exactement le menu partagé, celui que montre l'ap
     // « Créer », au bureau.
     await user.click(screen.getAllByRole("button", { name: "Créer" })[0]!)
     const create = within(await screen.findByRole("menu")).getAllByRole("menuitem")
-    expect(create.map((item) => item.getAttribute("href"))).toEqual([
-      null, ...(liveOpen ? [null] : []), ...(features.includes("pages") ? [routes.newPage("company"), routes.newPage("association")] : []),
-    ])
+    // « Poster », puis EXACTEMENT les formats du menu partagé, dans son ordre (N-03, D-09).
+    expect(create.map((item) => item.getAttribute("href"))).toEqual([null, ...expected.create.map((entry) => memberCreateHref(entry))])
     await user.keyboard("{Escape}")
 
     // Le menu du compte, au bureau : profil, réglages, « Mon espace », mes données ; puis les

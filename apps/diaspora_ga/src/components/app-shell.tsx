@@ -558,7 +558,9 @@ export function AppShell(props: AppShellProps) {
                         data-consulate-ticket=""
                         aria-label={t("consulateGateway.entry.label")}
                         title={t(consulateEntry.hintKey)}
-                        className="fixed right-0 top-[38%] z-30 flex min-h-28 w-11 items-stretch justify-end rounded-s-xl focus-visible:shadow-focus">
+                        // N-05 (vague 1, D-10 du 29/11/2026) : au bureau seulement. Au téléphone, l'onglet prenait
+                        // 44 px aux 375 du fil ; la passerelle y reste dans le menu du compte (« Démarches administratives »).
+                        className="fixed right-0 top-[38%] z-30 flex min-h-28 w-11 items-stretch justify-end rounded-s-xl focus-visible:shadow-focus max-[959px]:hidden">
                         <span className="flex w-8 items-center justify-center rounded-s-xl bg-secondary text-xs font-bold tracking-wide text-secondary-foreground shadow-float">
                           <span className="rotate-180 [writing-mode:vertical-rl]">{t("consulateGateway.entry.label")}</span>
                         </span>
@@ -1182,7 +1184,7 @@ function CreateMenu(props: { placement: "rail" | "header"; formats: readonly Cre
             if (open) queueMicrotask(open)
           }}
           className="z-60 w-52 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-float">
-          <CreationActions menu formats={props.formats}
+          <CreationActions formats={props.formats}
             onPost={props.onPost ? () => { nextAction.current = props.onPost } : null}
             onLive={() => { nextAction.current = launchConference }} />
         </DropdownMenu.Content>
@@ -1382,8 +1384,12 @@ function MobileTabBar(props: { entries: readonly NavEntry[] }) {
 // Publier : une action stable, expliquée quand elle est fermée
 // ═══════════════════════════════════════════════════════════════
 
+/**
+ * « Créer » dans l'en-tête du téléphone : un rond de 44 px en TEINTE (lot N-03), plus un disque plein —
+ * la couleur forte de l'écran revient au contenu ; le geste garde sa place sur chaque écran.
+ */
 const HEADER_PUBLISH_CLASS =
-  "grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-[var(--primary-fill-hover)] focus-visible:shadow-focus"
+  "grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary transition-colors hover:bg-primary-soft-hover focus-visible:shadow-focus"
 
 /**
  * Publier, dans le rail (bouton plein) ou l'en-tête (rond de 44 px). Fermée, l'action

@@ -389,7 +389,8 @@ describe("section Modules — la bascule motivée", () => {
     await user.click(toggleButton("jobs", "close"))
     const dialog = within(await screen.findByRole("dialog", { name: t("modules.dialog.closeTitle", { module: moduleName("jobs") }) }))
     expect(dialog.getByText(t("modules.dialog.effectRemoved"))).toBeInTheDocument()
-    expect(dialog.getByText(members("nav.communities"))).toBeInTheDocument()
+    // N-01 : les pages restées ouvertes offrent toujours « Communautés » ; seule « Mes candidatures » disparaît.
+    expect(dialog.queryByText(members("nav.communities"))).toBeNull()
     expect(dialog.getByText(members("nav.myApplications"))).toBeInTheDocument()
     await user.type(dialog.getByRole("textbox", { name: t("modules.dialog.reason") }), "Fermeture de l'emploi après le pilote.")
     await user.click(dialog.getByRole("button", { name: t("modules.dialog.confirmClose") }))

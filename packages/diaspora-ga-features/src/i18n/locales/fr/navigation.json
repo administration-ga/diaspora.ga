@@ -35,6 +35,7 @@
     "create": {
       "actions": {
         "post": "Poster",
+        "story": "Actu",
         "live": "Live",
         "company": "+ Entreprise",
         "association": "+ Association"

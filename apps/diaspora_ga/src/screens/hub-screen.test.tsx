@@ -157,6 +157,8 @@ describe("HubScreen — reprise des informations du pays", () => {
 
     expect(mocks.gate).toHaveBeenLastCalledWith("member")
     expect(mocks.countryHub).toHaveBeenLastCalledWith("CA")
+    // N-02 : les structures s'ouvrent d'emblée ; les actualités sont le dernier volet.
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Actualités" }), { button: 0 })
     expect(screen.getByRole("region", { name: "Publications paginées du hub" })).toBeInTheDocument()
     expect(mocks.feed).toHaveBeenLastCalledWith(expect.objectContaining({
       membership,
@@ -370,6 +372,8 @@ describe("HubScreen — réseau simple (ADR-0041 du moteur)", () => {
     mocks.hub = { status: "ready", data: counted }
     render(<DataSourceProvider source={{ ...closed, openFeatures: ["pages"] }}>{tree()}</DataSourceProvider>)
     const tabs = within(screen.getByRole("tablist"))
-    expect(tabs.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Actualités", "Associations", "Entreprises"])
+    // N-02 : les structures du pays d'abord, ouvertes d'emblée ; les actualités en dernier.
+    expect(tabs.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Associations", "Entreprises", "Actualités"])
+    expect(tabs.getByRole("tab", { name: "Associations" })).toHaveAttribute("aria-selected", "true")
   })
 })

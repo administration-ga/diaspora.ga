@@ -15,8 +15,9 @@
  *
  * Croisée avec la table des destinations, cette table dit aussi quels modules se rangent sous
  * une entrée de la barre (`featuresUnderDestination`) : « Communautés » n'y entre qu'avec l'un
- * d'eux ouvert (CH-816, lot P1). Le menu partagé (`@diaspora-ga/features/navigation`, que l'aperçu
- * d'admin.diaspora.ga lit aussi) déclare ces modules ; un test prouve qu'ils sont ceux de ces tables.
+ * d'eux ouvert (CH-816, lot P1), ou un module qui ajoute un volet au hub du pays (`lib/hub-tabs`,
+ * lot N-01). Le menu partagé (`@diaspora-ga/features/navigation`, que l'aperçu d'admin.diaspora.ga
+ * lit aussi) déclare ces modules ; un test prouve qu'ils sont ceux de ces tables.
  */
 import { NETWORK_FEATURES, type FeatureGate, type NetworkFeature } from "@diaspora-ga/features/data"
 
