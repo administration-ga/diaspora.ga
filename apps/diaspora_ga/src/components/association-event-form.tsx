@@ -97,7 +97,7 @@ export function AssociationEventForm(props: { readonly pageId: string; readonly 
         {(field) => <Input id={field.id} maxLength={200} disabled={task.busy} aria-invalid={field.invalid || undefined} aria-describedby={field.describedBy} {...form.register("location")} />}
       </Field>
       <Field id={`${id}-zone`} label={t("associationActivities.event.timeZone")} error={error(form.formState.errors.timeZone?.message)}>
-        {(field) => <select id={field.id} disabled={task.busy} aria-describedby={field.describedBy} className="h-11 min-w-0 rounded-md border border-input bg-card px-3" {...form.register("timeZone")}>{zones.map((value) => <option key={value} value={value}>{value}</option>)}</select>}
+        {(field) => <select id={field.id} disabled={task.busy} aria-describedby={field.describedBy} className="h-11 min-w-0 rounded-field border border-input bg-card px-3" {...form.register("timeZone")}>{zones.map((value) => <option key={value} value={value}>{value}</option>)}</select>}
       </Field>
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
         <Field id={`${id}-startDate`} label={t("associationActivities.event.startDate")} error={error(form.formState.errors.startDate?.message)}>{(field) => <Input id={field.id} type="date" disabled={task.busy} aria-invalid={field.invalid || undefined} aria-describedby={field.describedBy} {...form.register("startDate")} />}</Field>
@@ -112,7 +112,7 @@ export function AssociationEventForm(props: { readonly pageId: string; readonly 
       </div>
       {initial ? <p className="text-sm text-muted-foreground">{t("associationActivities.event.registrationReopenHint")}</p> : null}
       <Field id={`${id}-audience`} label={t("associationActivities.event.audience")} hint={t("associationActivities.event.audienceHint")}>
-        {(field) => <select id={field.id} disabled={task.busy} aria-describedby={field.describedBy} className="h-11 min-w-0 rounded-md border border-input bg-card px-3" {...form.register("audience")}><option value="association">{t("associationActivities.event.membersOnly")}</option><option value="network">{t("associationActivities.event.network")}</option></select>}
+        {(field) => <select id={field.id} disabled={task.busy} aria-describedby={field.describedBy} className="h-11 min-w-0 rounded-field border border-input bg-card px-3" {...form.register("audience")}><option value="association">{t("associationActivities.event.membersOnly")}</option><option value="network">{t("associationActivities.event.network")}</option></select>}
       </Field>
       <Field id={`${id}-capacity`} label={t("associationActivities.event.capacityField")} hint={t("associationActivities.event.capacityHint", { max: ASSOCIATION_EVENT_MAX_CAPACITY })} error={error(form.formState.errors.capacity?.message)}>
         {(field) => <Input id={field.id} type="number" inputMode="numeric" min={1} max={ASSOCIATION_EVENT_MAX_CAPACITY} step={1} disabled={task.busy} aria-invalid={field.invalid || undefined} aria-describedby={field.describedBy} {...form.register("capacity")} />}

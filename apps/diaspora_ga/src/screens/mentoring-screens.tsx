@@ -65,7 +65,7 @@ import { browserTimeZone } from "@/components/service-request-ui"
 import { useUrlState } from "@/components/url-state"
 import { routes } from "@/lib/routes"
 
-const selectClass = "h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
+const selectClass = "h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
 
 /** La coque commune : membre, coquille de l'application, une clé par personne (aucun état d'un autre compte). */
 function MemberScreen(props: { readonly children: (membership: MembershipView) => ReactNode }) {

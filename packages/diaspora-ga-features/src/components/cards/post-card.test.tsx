@@ -104,7 +104,7 @@ describe("PostCard — auteur retiré et contenu conservé", () => {
     expect(screen.getByRole("link", { name: page.author.displayName })).toHaveAttribute("href", "/pages/association.demo")
     expect(routes.page).toHaveBeenCalledWith(page.author.handle)
     expect(routes.profile).not.toHaveBeenCalled()
-    expect(container.querySelector('[data-slot="avatar"]')).toHaveClass("rounded-lg")
+    expect(container.querySelector('[data-slot="avatar"]')).toHaveClass("rounded-page")
     expect(container.querySelector('[data-badge="official"]')).toBeInTheDocument()
     expect(screen.getByText(post.body)).toBeInTheDocument()
     expect(container.querySelector('a[href="/publication/post-conserve"]')).toBeInTheDocument()

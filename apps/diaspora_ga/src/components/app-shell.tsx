@@ -1348,7 +1348,7 @@ function MobileTabBar(props: { entries: readonly NavEntry[] }) {
   return (
     <nav
       aria-label={t("nav.label")}
-      className="fixed inset-x-2 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 rounded-4xl bg-[var(--esp-mobilebar-bg)] shadow-[var(--esp-mobilebar-shadow)] backdrop-blur min-[360px]:inset-x-3 min-[960px]:hidden"
+      className="fixed inset-x-2 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 rounded-dock bg-[var(--esp-mobilebar-bg)] shadow-[var(--esp-mobilebar-shadow)] backdrop-blur min-[360px]:inset-x-3 min-[960px]:hidden"
     >
       <ul className="flex h-16 items-stretch px-1">
         {props.entries.map((entry) => {

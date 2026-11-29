@@ -28,7 +28,7 @@ import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from "
 import type { UseFormRegisterReturn } from "react-hook-form"
 import { z } from "zod"
 
-export const deskSelectClass = "h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
+export const deskSelectClass = "h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
 
 /** Les bornes que citent les phrases d'erreur du guichet (le motif d'une décision). */
 export const DESK_ERROR_VALUES = {

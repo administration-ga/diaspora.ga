@@ -50,7 +50,7 @@ export function PagePresentationFields(props: {
               aria-describedby={control.describedBy}
               aria-invalid={control.invalid || undefined}
               disabled={props.disabled}
-              className="h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
+              className="h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
               {...category.field}
             >
               <option value="">{t("pagePresentation.fields.categoryPlaceholder")}</option>

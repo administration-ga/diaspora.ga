@@ -77,7 +77,7 @@ export function ServiceReviewEditor(props: {
     <form noValidate onSubmit={submit} className="flex flex-col gap-4">
       <Field id={`${id}-rating`} label={t("serviceReviews.form.rating")} error={errorOf(form.formState.errors.rating?.message)}>
         {(field) => (
-          <select id={field.id} aria-invalid={field.invalid || undefined} aria-describedby={field.describedBy} disabled={task.busy} className="h-11 rounded-md border border-input bg-card px-3 focus-visible:shadow-focus" {...form.register("rating", { valueAsNumber: true })}>
+          <select id={field.id} aria-invalid={field.invalid || undefined} aria-describedby={field.describedBy} disabled={task.busy} className="h-11 rounded-field border border-input bg-card px-3 focus-visible:shadow-focus" {...form.register("rating", { valueAsNumber: true })}>
             <option value={0}>{t("serviceReviews.form.chooseRating")}</option>
             {[1, 2, 3, 4, 5].map((rating) => <option key={rating} value={rating}>{t("serviceReviews.form.ratingChoice", { rating })}</option>)}
           </select>

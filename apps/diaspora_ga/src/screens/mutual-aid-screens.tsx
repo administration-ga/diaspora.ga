@@ -80,7 +80,7 @@ import { useUrlState } from "@/components/url-state"
 import { ServicePager } from "@/components/service-pager"
 import { AID_MISSION_VIEW_SLUGS, AID_QUESTION_VIEW_SLUGS, routes } from "@/lib/routes"
 
-const selectClass = "h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
+const selectClass = "h-11 w-full min-w-0 rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
 
 // ═══════════════════════════════════════════════════════════════
 // Écrans

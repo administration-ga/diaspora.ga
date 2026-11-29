@@ -172,7 +172,7 @@ function DoNotDisturb(props: { personId: string; capability: CallSettingsCapabil
             <Label htmlFor={`${ids}-duree`}>{t("settings.calls.dnd.duration")}</Label>
             <select
               id={`${ids}-duree`}
-              className="h-11 rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
+              className="h-11 rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
               {...form.register("duration")}
             >
               {DND_DURATIONS.map((duration) => (

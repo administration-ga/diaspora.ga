@@ -152,7 +152,7 @@ export function PageIdentityForm(props: { readonly management: PageManagement; r
               aria-describedby={control.describedBy}
               aria-invalid={control.invalid || undefined}
               disabled={busy}
-              className="h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
+              className="h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
               {...form.register("country")}
             >
               <option value="">{t("pageAdmin.create.countryPlaceholder")}</option>

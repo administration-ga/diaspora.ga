@@ -11,7 +11,7 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
-      className={cn("rounded-xl bg-card text-card-foreground shadow-card", className)}
+      className={cn("rounded-card bg-card text-card-foreground shadow-card", className)}
       {...props}
     />
   )
@@ -62,7 +62,7 @@ export function Avatar(props: {
         "inline-grid shrink-0 select-none place-items-center font-semibold text-avatar-foreground",
         TONE_CLASSES[tone],
         SIZE_CLASSES[props.size ?? "md"],
-        props.shape === "square" ? "rounded-lg" : "rounded-full",
+        props.shape === "square" ? "rounded-page" : "rounded-full",
         props.className,
       )}
     >

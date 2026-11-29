@@ -25,7 +25,7 @@ import { DECISION_REASON_BOUNDS } from "@/lib/moderation-rules"
 
 import { useNetworkAdmin } from "./network-admin-context"
 
-export const SELECT_CLASS = "h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
+export const SELECT_CLASS = "h-11 w-full min-w-0 rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
 
 /** Le motif d'une décision, tel que les sections le bornent (clé d'erreur de l'espace `admin`). */
 export const reasonSchema = z.string().trim().min(DECISION_REASON_BOUNDS.min, "decision.reasonLength").max(DECISION_REASON_BOUNDS.max, "decision.reasonLength")

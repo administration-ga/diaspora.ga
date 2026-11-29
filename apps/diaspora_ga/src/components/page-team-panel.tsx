@@ -70,7 +70,7 @@ const transferSchema = z
 
 type TransferValues = z.infer<typeof transferSchema>
 
-const selectClass = "h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
+const selectClass = "h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
 
 export function PageTeamPanel(props: { readonly management: PageManagement; readonly page: ManagedPageDetailView }) {
   const { t } = useDiasporaGaT()

@@ -79,7 +79,7 @@ function PageServicesEditor(props: PageServicesManagerProps) {
                   disabled={editor !== null}
                   value={status ?? ""}
                   onChange={(event) => setStatus(SERVICE_OFFER_STATUSES.find((value) => value === event.target.value) ?? null)}
-                  className="h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus disabled:opacity-50"
+                  className="h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus disabled:opacity-50"
                 >
                   <option value="">{t("pageManagedServices.all")}</option>
                   {SERVICE_OFFER_STATUSES.map((value) => <option key={value} value={value}>{t(`services.status.${value}`)}</option>)}

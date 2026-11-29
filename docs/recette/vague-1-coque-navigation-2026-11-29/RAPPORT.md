@@ -40,7 +40,24 @@ moteur `c9874669` (main) et application `7dc1aec`, commande `bun run --cwd ../AN
 
 Le journal complet reste sur le poste. Couple inscrit à `engine-compat.json`.
 
-## Contrôle en ligne
+## Contrôle en ligne (30/11/2026, vers 0 h 10)
 
-À faire après publication sur OVH : version servie, barre à quatre entrées, carte « Quoi de neuf ? » et pied de
-carte mesurés à 375 et 1 280 px, « Créer » avec l'actu, hub ouvert sur les associations.
+Publié sur OVH par `deployer.sh` (moteur `c9874669` inchangé, site `1422c58`, fusion de diaspora.ga#157).
+
+- Versions servies : `diaspora-ga-1422c58d9926-antsia-c98746692cdf-demo` et
+  `admin-diaspora-ga-1422c58d9926-antsia-c98746692cdf-demo` ; `release-check.mjs` vert pour les deux
+  applications (sonde « ok », source « engine », moteur joint et visé).
+- Mesures au navigateur, 375 × 812, valeurs stables sur 2 s :
+
+| Mesure | Avant (29/11) | Après |
+|---|---|---|
+| Haut du premier contenu du fil | 330 px | 220 px |
+| Carte « Quoi de neuf ? » | 174 px | 68 px |
+| Largeur du fil | 315 px | 343 px |
+| Pied de carte | 105 px (deux lignes) | 57 px (une ligne) |
+| Onglet consulat.ga au téléphone | affiché | `display: none` |
+
+- Barre : Fil · Membres · Communautés · Messages, au téléphone et au bureau.
+- « Créer » : Poster, Live, Actu (`/actus/nouvelle`), séparateur, + Association, + Entreprise.
+- « Communautés » ouvre `/communautes`, entrée courante de la barre ; volets Associations (ouvert),
+  Entreprises, Actualités ; titre du hub sur deux lignes.

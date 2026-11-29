@@ -39,7 +39,7 @@ import { browserTimeZone, timeZoneOptions } from "./service-request-ui"
 /** Durées proposées, en minutes ; une durée déjà enregistrée hors de cette liste reste proposée. */
 const DURATION_CHOICES = [15, 30, 45, 60, 90, 120, 180, 240, 360, 480, 720] as const
 
-const selectClass = "h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
+const selectClass = "h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
 
 /** SV-04 : le lieu habituel d'une prestation — aucun (la ville de l'offre), sur place approximatif, ou à distance. */
 const SETTINGS_LOCATION_MODES = ["none", "onsite", "remote"] as const

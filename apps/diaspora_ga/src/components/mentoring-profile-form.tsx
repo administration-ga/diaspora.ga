@@ -34,7 +34,7 @@ import { z } from "zod"
 
 import { languageName } from "@/components/service-format"
 
-const selectClass = "h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
+const selectClass = "h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
 
 const profileSchema = z.object({
   domains: z.array(z.string()).min(1, "mentor_domains_required"),
