@@ -4,13 +4,13 @@ import { hasCapability, parseFeedScope, parseResidenceCountry, type CounterPrese
 import { Avatar, Card, CountrySwitch, EmptyState, EventCard, FeedDiscovery, FolderTabsNav, MemberSuggestions, StatCounter, TrustBadge, countryName } from "@diaspora-ga/features"
 import { useCountryHub, useFeatureGate, useOptionalDataSource, type MembershipView, type PagesCapability } from "@diaspora-ga/features/data"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
+import { MEMBER_CREATE_ICONS } from "@diaspora-ga/features/navigation"
 import { ArrowRightIcon, ChevronDownIcon, GalleryVerticalEndIcon, HandshakeIcon, ListIcon, NewspaperIcon } from "lucide-react"
 import NextLink from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 
 import { AppShell, useComposer } from "@/components/app-shell"
-import { CreationActions } from "@/components/creation-actions"
 import { ArrivalCard } from "@/components/arrival-card"
 import { Gate } from "@/components/gate"
 import { FeedLives } from "@/components/feed-lives"
@@ -21,6 +21,9 @@ import { StatusBanner } from "@/components/status-banner"
 import { countryPagesPreview } from "@/lib/country-pages"
 import { FEED_DISCOVERY_OFFERED, OFFERED_FEED_SCOPES, offeredFeedScope, showsFeedDiscovery } from "@/lib/feed-presentation"
 import { normalizeFeedTag, routes } from "@/lib/routes"
+
+/** L'icône du live, celle du menu « Créer » partagé. */
+const LiveIcon = MEMBER_CREATE_ICONS.live
 
 /**
  * `/fil` — le fil (EXF-DG-13), « Mon pays » par défaut. CH-816 (P2) : l'écran n'offre que les
@@ -198,21 +201,30 @@ function Feed(props: { membership: MembershipView }) {
           {/* CH-816 (P2) : la bascule ne paraît que la découverte offerte (`FEED_DISCOVERY_OFFERED`). */}
           {FEED_DISCOVERY_OFFERED ? <div className="flex">{viewToggle}</div> : null}
 
-          {/* La carte d'identité du fil, comme celle du réseau de l'administration : elle porte les gestes
-              de création — publier, et inscrire son organisation (AS-05) — à la même place sur chaque visite. */}
-          {composer.canPublish || composer.formats.some((format) => format.id === "live" || format.id === "company" || format.id === "association") ? (
-            <Card className="flex flex-col gap-3 p-3">
-              {composer.canPublish ? <div className="flex items-center gap-3">
-                <Avatar id={props.membership.personId} name={props.membership.displayName} />
+          {/* La carte « Quoi de neuf ? », sur UNE ligne (lot N-03 de la vague 1) : publier, et le live quand il
+              est offert. Les autres gestes de création (actu, inscrire son organisation, AS-05) vivent dans le
+              seul menu « Créer » de la coque : le premier contenu du fil remonte, plus aucun geste en double. */}
+          {composer.canPublish ? (
+            <Card className="flex items-center gap-3 p-3">
+              <Avatar id={props.membership.personId} name={props.membership.displayName} />
+              <button
+                type="button"
+                onClick={composer.open}
+                className="flex min-h-11 min-w-0 flex-1 items-center rounded-[var(--esp-r-chrome)] bg-muted px-4 text-left text-[15px] text-muted-foreground transition-colors hover:bg-[var(--ink-150)] focus-visible:shadow-focus"
+              >
+                <span className="truncate">{t("feed.promptNoCity")}</span>
+              </button>
+              {composer.formats.some((format) => format.id === "live") ? (
                 <button
                   type="button"
-                  onClick={composer.open}
-                  className="flex min-h-11 flex-1 items-center rounded-[var(--esp-r-chrome)] bg-muted px-4 text-left text-[15px] text-muted-foreground transition-colors hover:bg-[var(--ink-150)] focus-visible:shadow-focus"
+                  onClick={() => composer.goLive?.()}
+                  aria-label={t("nav.create.actions.live")}
+                  title={t("nav.create.actions.live")}
+                  className="grid size-11 shrink-0 place-items-center rounded-full bg-muted text-foreground transition-colors hover:bg-[var(--ink-150)] focus-visible:shadow-focus"
                 >
-                  {t("feed.promptNoCity")}
+                  <LiveIcon aria-hidden className="size-5" />
                 </button>
-              </div> : null}
-              <CreationActions formats={composer.formats} onPost={composer.canPublish ? composer.open : null} onLive={() => composer.goLive?.()} />
+              ) : null}
             </Card>
           ) : null}
 

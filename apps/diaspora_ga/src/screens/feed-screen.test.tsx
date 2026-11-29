@@ -490,31 +490,31 @@ describe("/fil — le rail lit les prochains évènements du pays par la capacit
   })
 })
 
-describe("/fil — actions de création", () => {
-  it("ouvre directement les quatre parcours et regroupe les médias dans Poster", () => {
+describe("/fil — la carte « Quoi de neuf ? », sur une ligne (N-03)", () => {
+  it("publier et le live seulement : les autres gestes de création vivent dans le menu « Créer » de la coque", () => {
     mocks.canPublish = true
     mocks.membership = { ...MEMBER, status: "declaree", canPublish: true }
     mocks.goLive = vi.fn()
     render(tree())
-    const actions = within(screen.getByRole("group", { name: "Créer" }))
-    fireEvent.click(actions.getByRole("button", { name: "Poster" }))
+    fireEvent.click(screen.getByRole("button", { name: /^Quoi de neuf/ }))
     expect(mocks.composerOpen).toHaveBeenCalledOnce()
-    fireEvent.click(actions.getByRole("button", { name: "Live" }))
+    fireEvent.click(screen.getByRole("button", { name: "Live" }))
     expect(mocks.goLive).toHaveBeenCalledOnce()
-    expect(actions.getByRole("link", { name: "+ Entreprise" })).toHaveAttribute("href", routes.newPage("company"))
-    expect(actions.getByRole("link", { name: "+ Association" })).toHaveAttribute("href", routes.newPage("association"))
-    expect(actions.queryByRole("button", { name: /photo|vidéo/i })).toBeNull()
+    // Plus aucun geste en double dans le fil : ni « Poster », ni les inscriptions d'une organisation.
+    expect(screen.queryByRole("group", { name: "Créer" })).toBeNull()
+    expect(screen.queryByRole("button", { name: "Poster" })).toBeNull()
+    expect(screen.queryByRole("link", { name: "+ Entreprise" })).toBeNull()
+    expect(screen.queryByRole("link", { name: "+ Association" })).toBeNull()
   })
 
-  it("garde les entrées organisation ouvertes quand le membre attend le droit de poster", () => {
+  it("un membre qui attend le droit de publier n'a pas de carte ; le live n'est offert qu'avec son format", () => {
     const view = render(tree())
-    const actions = within(screen.getByRole("group", { name: "Créer" }))
-    expect(actions.queryByRole("button", { name: "Poster" })).toBeNull()
-    expect(actions.getByRole("link", { name: "+ Entreprise" })).toHaveAttribute("href", routes.newPage("company"))
+    expect(screen.queryByRole("button", { name: /^Quoi de neuf/ })).toBeNull()
     mocks.canPublish = true
     mocks.membership = { ...MEMBER, status: "declaree", canPublish: true }
     view.rerender(tree())
-    expect(within(screen.getByRole("group", { name: "Créer" })).queryByRole("button", { name: "Live" })).toBeNull()
+    expect(screen.getByRole("button", { name: /^Quoi de neuf/ })).toBeTruthy()
+    expect(screen.queryByRole("button", { name: "Live" })).toBeNull()
   })
 })
 

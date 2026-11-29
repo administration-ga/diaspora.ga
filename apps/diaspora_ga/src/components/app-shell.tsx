@@ -1182,7 +1182,7 @@ function CreateMenu(props: { placement: "rail" | "header"; formats: readonly Cre
             if (open) queueMicrotask(open)
           }}
           className="z-60 w-52 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-float">
-          <CreationActions menu formats={props.formats}
+          <CreationActions formats={props.formats}
             onPost={props.onPost ? () => { nextAction.current = props.onPost } : null}
             onLive={() => { nextAction.current = launchConference }} />
         </DropdownMenu.Content>
@@ -1382,8 +1382,12 @@ function MobileTabBar(props: { entries: readonly NavEntry[] }) {
 // Publier : une action stable, expliquée quand elle est fermée
 // ═══════════════════════════════════════════════════════════════
 
+/**
+ * « Créer » dans l'en-tête du téléphone : un rond de 44 px en TEINTE (lot N-03), plus un disque plein —
+ * la couleur forte de l'écran revient au contenu ; le geste garde sa place sur chaque écran.
+ */
 const HEADER_PUBLISH_CLASS =
-  "grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-[var(--primary-fill-hover)] focus-visible:shadow-focus"
+  "grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary transition-colors hover:bg-primary-soft-hover focus-visible:shadow-focus"
 
 /**
  * Publier, dans le rail (bouton plein) ou l'en-tête (rond de 44 px). Fermée, l'action
