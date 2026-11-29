@@ -55,7 +55,7 @@ export function TrustBadge(props: { badge: TrustBadgeKind; size?: keyof typeof S
       data-badge={props.badge}
       title={t(spec.hintKey)}
       className={cn(
-        "inline-flex shrink-0 items-center rounded-[var(--radius-xs)] font-semibold leading-none",
+        "inline-flex shrink-0 items-center rounded-badge font-semibold leading-none",
         spec.className,
         SIZES[props.size ?? "sm"],
         props.className,
@@ -85,7 +85,7 @@ export function SponsoredBadge(props: { className?: string }) {
     <span
       data-slot="sponsored-badge"
       className={cn(
-        "inline-flex h-6 shrink-0 items-center gap-1 rounded-[var(--radius-xs)] bg-sponsored px-2 text-[11px] font-semibold text-sponsored-foreground [&_svg]:size-3.5",
+        "inline-flex h-6 shrink-0 items-center gap-1 rounded-badge bg-sponsored px-2 text-[11px] font-semibold text-sponsored-foreground [&_svg]:size-3.5",
         props.className,
       )}
     >

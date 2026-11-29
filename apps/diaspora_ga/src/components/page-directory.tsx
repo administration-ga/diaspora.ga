@@ -213,7 +213,7 @@ function Directory(props: PageDirectoryProps & { source: DiasporaGaDataSource; c
               id={`${ids}-association`}
               value={associationType ?? ""}
               onChange={(event) => updateFilters({ associationType: ASSOCIATION_TYPES.find((value) => value === event.target.value) ?? null })}
-              className="h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
+              className="h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
             >
               <option value="">{t("pageDirectoryCategories.allAssociations")}</option>
               {ASSOCIATION_TYPES.map((value) => <option key={value} value={value}>{t(`association.type.${value}`)}</option>)}
@@ -226,7 +226,7 @@ function Directory(props: PageDirectoryProps & { source: DiasporaGaDataSource; c
               id={`${ids}-secteur`}
               value={sector ?? ""}
               onChange={(event) => updateFilters({ sector: COMPANY_SECTORS.find((value) => value === event.target.value) ?? null })}
-              className="h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
+              className="h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
             >
               <option value="">{t("pageDirectoryCategories.allSectors")}</option>
               {COMPANY_SECTORS.map((value) => <option key={value} value={value}>{t(`company.sector.${value}`)}</option>)}

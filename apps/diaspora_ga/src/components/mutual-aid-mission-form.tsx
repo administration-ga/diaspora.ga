@@ -38,7 +38,7 @@ import { errorKey } from "./association-parts"
 import { browserTimeZone, timeZoneOptions } from "./service-request-ui"
 import { useReviewTask as useAidTask } from "./service-review-editor"
 
-const selectClass = "h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
+const selectClass = "h-11 w-full min-w-0 rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
 
 const fields = z.object({
   pageId: z.string(),

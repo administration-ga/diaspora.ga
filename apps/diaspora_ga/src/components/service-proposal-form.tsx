@@ -249,7 +249,7 @@ export function ServiceProposalForm(props: {
         </Field>
         <Field id={`${id}-devise`} label={t("serviceRequests.form.currency")} error={message(errors.currency?.message)}>
           {(field) => (
-            <select id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} disabled={busy} className="h-11 w-full rounded-md border border-input bg-card px-3 text-[15px]" {...form.register("currency")}>
+            <select id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} disabled={busy} className="h-11 w-full rounded-field border border-input bg-card px-3 text-[15px]" {...form.register("currency")}>
               {CURRENCY_CODES.map((code) => <option key={code} value={code}>{code}</option>)}
             </select>
           )}
@@ -265,7 +265,7 @@ export function ServiceProposalForm(props: {
         </Field>
         <Field id={`${id}-fuseau`} label={t("serviceRequests.form.timeZone")} hint={t("serviceRequests.form.timeZoneHint")} error={message(errors.timeZone?.message)}>
           {(field) => (
-            <select id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} disabled={busy} className="h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-[15px]" {...form.register("timeZone")}>
+            <select id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} disabled={busy} className="h-11 w-full min-w-0 rounded-field border border-input bg-card px-3 text-[15px]" {...form.register("timeZone")}>
               {zones.map((zone) => <option key={zone} value={zone}>{zone}</option>)}
             </select>
           )}

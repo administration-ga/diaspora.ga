@@ -340,7 +340,7 @@ describe("PostMediaGrid — grille intelligente et visionneuse en défilement (A
     rerender(<I18nProvider locale="fr"><DataSourceProvider source={source}><PostMediaGrid media={many(2)} /></DataSourceProvider></I18nProvider>)
     const framed = container.querySelector("[data-media-grid]")!
     expect(framed).not.toHaveAttribute("data-bleed")
-    expect([...framed.querySelectorAll("[data-media-tile]")].every((tile) => /\brounded-md\b/.test(tile.className))).toBe(true)
+    expect([...framed.querySelectorAll("[data-media-tile]")].every((tile) => /\brounded-media\b/.test(tile.className))).toBe(true)
   })
 
   it("une photo seule garde ses proportions dans les bornes, sans saut au chargement", () => {

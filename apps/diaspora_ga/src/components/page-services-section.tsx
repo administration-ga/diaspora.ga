@@ -13,7 +13,7 @@ import { routes } from "@/lib/routes"
 import { ServiceCard } from "./service-card"
 import { ServicePager } from "./service-pager"
 
-const selectClass = "h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
+const selectClass = "h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
 
 /**
  * Les services proposés par une page, montés dans sa fiche (`PageDetail`).

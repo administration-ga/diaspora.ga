@@ -38,7 +38,7 @@ const SEARCH_DEBOUNCE_MS = 250
 const SEARCH_REACHES = ["network", "country"] as const
 type SearchReach = (typeof SEARCH_REACHES)[number]
 
-const selectClass = "h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
+const selectClass = "h-11 w-full min-w-0 rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
 
 /**
  * `/membres` — les membres qui ont choisi d'être trouvés : on les parcourt par pays (et ville,

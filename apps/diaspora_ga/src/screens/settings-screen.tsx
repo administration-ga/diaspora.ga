@@ -374,7 +374,7 @@ function FacetSection(props: { membership: MembershipView }) {
               <Label htmlFor={`${ids}-vis-${field}`}>{t(`facet.field.${field}`)}</Label>
               <select
                 id={`${ids}-vis-${field}`}
-                className="h-11 rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
+                className="h-11 rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
                 {...form.register(`visibility.${field}`)}
               >
                 {FIELD_VISIBILITY_LEVELS.map((level) => (

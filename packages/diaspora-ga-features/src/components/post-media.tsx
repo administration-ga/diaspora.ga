@@ -165,7 +165,7 @@ function MediaTile(props: { item: PostMediaView; tile: MediaGridTile; total: num
   const frameStyle: CSSProperties | undefined = ratio === null ? undefined : { aspectRatio: ratio }
   const frame = cn(
     "relative block min-w-0 overflow-hidden bg-muted",
-    !props.bleed && "rounded-md",
+    !props.bleed && "rounded-media",
     single && ratio === null && "aspect-video",
     AREA_CLASSES[tile.area],
   )
@@ -173,7 +173,7 @@ function MediaTile(props: { item: PostMediaView; tile: MediaGridTile; total: num
   if (!props.canDisplay || !isDelivered(item) || failed) {
     return (
       <div data-media-tile="" className={frame} style={frameStyle}>
-        <MediaUnavailable item={item} failure={failed ? item.kind : null} detailed={single} className={cn("size-full min-h-0", props.bleed ? "rounded-none" : "rounded-md", single && "min-h-32")} />
+        <MediaUnavailable item={item} failure={failed ? item.kind : null} detailed={single} className={cn("size-full min-h-0", props.bleed ? "rounded-none" : "rounded-media", single && "min-h-32")} />
       </div>
     )
   }

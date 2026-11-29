@@ -58,7 +58,7 @@ export function ServiceInbox(props: { readonly pageId: string; readonly pageHand
           id={`${id}-filtre`}
           value={status ?? ALL}
           onChange={(event) => setStatus(parseStatus(event.target.value))}
-          className="h-11 w-full max-w-xs rounded-md border border-input bg-card px-3 text-[15px]"
+          className="h-11 w-full max-w-xs rounded-field border border-input bg-card px-3 text-[15px]"
         >
           <option value={ALL}>{t("serviceRequests.inbox.all")}</option>
           {SERVICE_REQUEST_STATUSES.map((value) => (

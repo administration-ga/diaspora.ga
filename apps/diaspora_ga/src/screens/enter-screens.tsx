@@ -177,7 +177,7 @@ export function IdnScreen() {
                   <select
                     id={control.id}
                     aria-describedby={control.describedBy}
-                    className="h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
+                    className="h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
                     {...form.register("loa")}
                   >
                     <option value="1">{t("idn.loaLevel", { level: 1 })}</option>

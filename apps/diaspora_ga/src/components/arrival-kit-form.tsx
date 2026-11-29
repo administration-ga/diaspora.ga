@@ -37,7 +37,7 @@ import { z } from "zod"
 
 import { errorKey } from "./association-parts"
 
-const selectClass = "h-11 w-full rounded-md border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
+const selectClass = "h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive"
 
 const schema = z
   .object({

@@ -243,7 +243,7 @@ function RescheduleForm(props: {
         </Field>
         <Field id={`${id}-fuseau`} label={t("serviceReschedule.form.timeZone")} hint={t("serviceReschedule.form.timeZoneHint")} error={message(errors.timeZone?.message)}>
           {(field) => (
-            <select id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} disabled={busy} className="h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-[15px]" {...form.register("timeZone")}>
+            <select id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} disabled={busy} className="h-11 w-full min-w-0 rounded-field border border-input bg-card px-3 text-[15px]" {...form.register("timeZone")}>
               {zones.map((zone) => <option key={zone} value={zone}>{zone}</option>)}
             </select>
           )}
