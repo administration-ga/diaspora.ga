@@ -94,7 +94,7 @@ export function PostShareButton({ post }: { post: PostView }) {
           className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:shadow-focus"
         >
           <Share2Icon className="size-4" aria-hidden />
-          {t("post.share")}
+          <span className="max-[379px]:sr-only">{t("post.share")}</span>
           {post.shareCount > 0 ? <span className="tabular-nums" aria-hidden>· {post.shareCount}</span> : null}
         </button>
       </SheetTrigger>

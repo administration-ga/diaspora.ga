@@ -558,7 +558,9 @@ export function AppShell(props: AppShellProps) {
                         data-consulate-ticket=""
                         aria-label={t("consulateGateway.entry.label")}
                         title={t(consulateEntry.hintKey)}
-                        className="fixed right-0 top-[38%] z-30 flex min-h-28 w-11 items-stretch justify-end rounded-s-xl focus-visible:shadow-focus">
+                        // N-05 (vague 1, D-10 du 29/11/2026) : au bureau seulement. Au téléphone, l'onglet prenait
+                        // 44 px aux 375 du fil ; la passerelle y reste dans le menu du compte (« Démarches administratives »).
+                        className="fixed right-0 top-[38%] z-30 flex min-h-28 w-11 items-stretch justify-end rounded-s-xl focus-visible:shadow-focus max-[959px]:hidden">
                         <span className="flex w-8 items-center justify-center rounded-s-xl bg-secondary text-xs font-bold tracking-wide text-secondary-foreground shadow-float">
                           <span className="rotate-180 [writing-mode:vertical-rl]">{t("consulateGateway.entry.label")}</span>
                         </span>

@@ -124,7 +124,8 @@ export function PostCard(props: {
         {post.share ? <SharedPostEmbed share={post.share} now={props.now} className="mx-4 mt-3" /> : null}
         {post.live ? <PostLiveAnnouncement live={post.live} className="mx-4 mt-3" /> : null}
         {post.event ? <PostEventAnnouncement event={post.event} className="mx-4 mt-3" /> : null}
-        <footer className="mt-3 flex flex-wrap items-center gap-2 border-t border-border px-2 py-1.5">
+        {/* N-04 : le pied tient sur UNE ligne de 320 à 440 px (constat E-05 du 29/11/2026 : 105 px sur deux lignes). */}
+        <footer className="mt-3 flex flex-wrap items-center gap-1 border-t border-border px-2 py-1.5">
           <DropdownMenu.Root>
             <DropdownMenu.Trigger
               disabled={!props.canReact}
@@ -136,7 +137,8 @@ export function PostCard(props: {
               title={props.canReact ? undefined : t("post.reactDisabled")}
             >
               <MineIcon className={cn("size-4", mine && "text-react-ink")} aria-hidden fill={mine ? "currentColor" : "none"} />
-              <span>{post.reactionCount > 0 ? post.reactionCount : t("post.react")}</span>
+              {/* N-04 : sous 380 px, les mots du pied passent au lecteur d'écran ; les nombres restent affichés. */}
+              {post.reactionCount > 0 ? <span className="tabular-nums">{post.reactionCount}</span> : <span className="max-[379px]:sr-only">{t("post.react")}</span>}
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal>
               <DropdownMenu.Content
@@ -178,7 +180,13 @@ export function PostCard(props: {
             className="inline-flex min-h-10 items-center gap-1.5 rounded-md px-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:shadow-focus"
           >
             <MessageCircleIcon className="size-4" aria-hidden />
-            {t("post.comments", { count: post.commentCount })}
+            {/* N-04 : plus de « 0 commentaire » ; un nombre seul, dit en entier au lecteur d'écran. */}
+            {post.commentCount > 0 ? (
+              <>
+                <span aria-hidden className="tabular-nums">{post.commentCount}</span>
+                <span className="sr-only">{t("post.comments", { count: post.commentCount })}</span>
+              </>
+            ) : <span className="max-[379px]:sr-only">{t("post.comment")}</span>}
           </button>
           {post.moderation === "published" ? <PostShareButton key={post.id} post={post} /> : null}
           {post.visibility === "root" ? (

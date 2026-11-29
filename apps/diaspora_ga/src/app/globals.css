@@ -106,7 +106,8 @@
   border: 0;
 }
 
-@media (max-width: 1450px) {
+/* N-05 : l'onglet consulat.ga n'existe qu'au bureau ; au téléphone, le fil garde toute sa largeur. */
+@media (min-width: 960px) and (max-width: 1450px) {
   main[data-feed-ticket] { padding-inline-end: max(2.75rem, env(safe-area-inset-right)); }
 }
 body:has([role="dialog"], input:focus, textarea:focus, [contenteditable="true"]:focus) [data-consulate-ticket] {

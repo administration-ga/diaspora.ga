@@ -271,7 +271,7 @@ describe("FeedDiscovery — carte de découverte", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false")
     // Auteur, réactions, commentaires et partage restent ceux de la carte du fil.
     expect(within(activeSlide(container)!).getByRole("article", { name: "Autrice de recette" })).toBeInTheDocument()
-    expect(within(activeSlide(container)!).getByRole("button", { name: t("post.comments", { count: 0 }) })).toBeInTheDocument()
+    expect(within(activeSlide(container)!).getByRole("button", { name: t("post.comment") })).toBeInTheDocument()
     await user.click(toggle)
     expect(toggle).toHaveAttribute("aria-expanded", "true")
     expect(toggle).toHaveAccessibleName(t("discovery.item.collapse"))
@@ -516,7 +516,7 @@ describe("FeedDiscovery — même source que la liste, actualisation et retour",
     const user = userEvent.setup()
     const onExit = vi.fn()
     const { container } = render(<Harness source={fakeSource(textFeed(4)).source} onExit={onExit} />)
-    await user.click(within(activeSlide(container)!).getByRole("button", { name: t("post.comments", { count: 0 }) }))
+    await user.click(within(activeSlide(container)!).getByRole("button", { name: t("post.comment") }))
     const sheet = await screen.findByRole("dialog", { name: t("comments.title") })
     expect(container.contains(sheet)).toBe(false)
     fireEvent.keyDown(within(sheet).getByRole("button", { name: t("comments.close") }), { key: "ArrowDown" })

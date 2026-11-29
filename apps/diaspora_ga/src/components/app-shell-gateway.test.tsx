@@ -201,11 +201,13 @@ afterEach(() => {
   vi.clearAllMocks()
 })
 
-it("le badge CONSULAT.GA du fil ouvre l’espace consulaire au téléphone", () => {
+it("le badge CONSULAT.GA du fil ouvre l’espace consulaire ; au téléphone, il est masqué (N-05) et la passerelle reste au menu du compte", () => {
   mocks.desktop = false
   renderShell()
   const badge = screen.getByRole("link", { name: /^CONSULAT\.GA$/i })
   expect(badge).toHaveAttribute("data-consulate-ticket")
+  // Masqué sous 960 px par la feuille de style (jsdom n'évalue pas les requêtes de média) ; la réserve de largeur suit (globals.css).
+  expect(badge).toHaveClass("max-[959px]:hidden")
   expect(document.getElementById("contenu")).toHaveAttribute("data-feed-ticket")
   expect(badge).toHaveAttribute("href", LINKS.mySpace)
   expect(badge).toHaveAttribute("target", "_blank")
