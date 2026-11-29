@@ -12,17 +12,22 @@
  */
 import { NETWORK_FEATURES, type NetworkFeature } from "@diaspora-ga/features/data"
 
-/** Les volets du hub, dans l'ordre du rendu. */
-export const HUB_TABS = ["actus", "evenements", "associations", "entreprises", "emploi"] as const
+/**
+ * Les volets du hub, dans l'ordre du rendu ; le premier offert est ouvert d'emblée. N-02 (vague 1,
+ * § 7.2 du rapport du 29/11/2026) : le hub est l'annuaire et l'agenda du pays — ses structures
+ * d'abord, ses actualités en dernier (elles sont aussi celles du fil « mon pays ») ; modules tous
+ * fermés, les actus restent seules.
+ */
+export const HUB_TABS = ["associations", "entreprises", "evenements", "emploi", "actus"] as const
 export type HubTab = (typeof HUB_TABS)[number]
 
 /** Le module dont relève chaque volet ; `null` : le socle. */
 export const HUB_TAB_FEATURES: Readonly<Record<HubTab, NetworkFeature | null>> = {
-  actus: null,
-  evenements: "groupsAndEvents",
   associations: "pages",
   entreprises: "pages",
+  evenements: "groupsAndEvents",
   emploi: "jobs",
+  actus: null,
 }
 
 /** Les volets offerts, dans l'ordre : ceux du socle, et ceux dont le module est servi. */

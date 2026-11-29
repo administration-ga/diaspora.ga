@@ -161,7 +161,7 @@ function HubBody(props: HubContentProps & { readonly pages: HubPagesQuery | null
           <div className="flex items-end gap-4">
             <CountryMonument country={props.country} />
             <div className="pb-1">
-              <h1 className="font-display text-3xl font-bold leading-tight md:text-4xl">{t("hub.title", { country: name })}</h1>
+              <h1 className="font-display text-2xl font-bold leading-tight min-[420px]:text-3xl md:text-4xl">{t("hub.title", { country: name })}</h1>
               {hub.status === "ready" ? (
                 <p className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold">
                   <span aria-hidden className={hub.data.open ? "size-2 rounded-full bg-[var(--success)]" : "size-2 rounded-full bg-[var(--warning)]"} />
@@ -288,7 +288,8 @@ function HubSections(props: {
         </section>
       ) : null}
 
-      <FolderTabs defaultValue="actus">
+      {/* N-02 : le premier volet offert s'ouvre d'emblée — les structures du pays quand les pages sont ouvertes. */}
+      <FolderTabs defaultValue={tabs[0] ?? "actus"}>
         {/* Les actus seules : pas d'onglet unique à choisir. */}
         {tabs.length > 1 ? <CommunityTabSwitcher tabs={tabs} label={t("hub.tabsLabel", { country: name })} /> : null}
         <FolderTabsContent value="actus" className="flex flex-col gap-4">

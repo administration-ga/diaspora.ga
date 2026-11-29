@@ -9,7 +9,8 @@ describe("volets du hub d'un pays", () => {
 
   it("complétude : un module (ou le socle) par volet, dans l'ordre du rendu", () => {
     expect(Object.keys(HUB_TAB_FEATURES)).toEqual([...HUB_TABS])
-    expect(HUB_TABS).toEqual(["actus", "evenements", "associations", "entreprises", "emploi"])
+    // N-02 : les structures du pays d'abord, les actualités en dernier.
+    expect(HUB_TABS).toEqual(["associations", "entreprises", "evenements", "emploi", "actus"])
   })
 
   it("les actus du pays sont du socle : seules, modules tous fermés", () => {
@@ -17,10 +18,10 @@ describe("volets du hub d'un pays", () => {
   })
 
   it.each([
-    [["pages"], ["actus", "associations", "entreprises"]],
-    [["pages", "groupsAndEvents"], ["actus", "evenements", "associations", "entreprises"]],
-    [["pages", "jobs"], ["actus", "associations", "entreprises", "emploi"]],
-    [[...NETWORK_FEATURES], ["actus", "evenements", "associations", "entreprises", "emploi"]],
+    [["pages"], ["associations", "entreprises", "actus"]],
+    [["pages", "groupsAndEvents"], ["associations", "entreprises", "evenements", "actus"]],
+    [["pages", "jobs"], ["associations", "entreprises", "emploi", "actus"]],
+    [[...NETWORK_FEATURES], ["associations", "entreprises", "evenements", "emploi", "actus"]],
     [["services", "mutualAid", "mentoring", "arrivalKit", "pilotMetrics", "consulateGateway"], ["actus"]],
   ] as const)("ouverts %j : volets %j", (open, tabs) => {
     expect(hubTabsOffered(servedOnly(open))).toEqual(tabs)

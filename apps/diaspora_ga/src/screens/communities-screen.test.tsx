@@ -3,7 +3,7 @@ import { RoutingProvider, type FeatureRoutes, type LinkComponent } from "@diaspo
 import { DataSourceProvider, type DiasporaGaDataSource } from "@diaspora-ga/features/data"
 import { DemoStore, createDemoDataSource, createDemoSeed } from "@diaspora-ga/features/demo"
 import { I18nProvider } from "@diaspora-ga/features/i18n/client"
-import { cleanup, render, screen, within } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import type { ReactNode } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
@@ -88,6 +88,8 @@ describe("/communautes — le hub de mon pays", () => {
     // Le titre porte une espace insécable avant le tiret (typographie française).
     expect(screen.getByRole("heading", { level: 1, name: /^La communauté\s—\sFrance$/ })).toBeInTheDocument()
     expect(container.querySelectorAll('[data-slot="coque-sonde"]')).toHaveLength(1)
+    // N-02 : les structures s'ouvrent d'emblée ; les actualités du pays sont le dernier volet.
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Actualités" }), { button: 0 })
     expect(mocks.feed).toHaveBeenLastCalledWith(expect.objectContaining({ scope: "mon_pays", hubCountry: "FR" }))
     expect(screen.getByRole("button", { name: "Changer de pays" })).toBeInTheDocument()
   })
@@ -96,6 +98,7 @@ describe("/communautes — le hub de mon pays", () => {
     const { source } = demo("p-rodrigue")
     renderCommunities(source, "en")
     expect(screen.getByRole("heading", { level: 1, name: /^The community\s—\sCanada$/ })).toBeInTheDocument()
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "News" }), { button: 0 })
     expect(mocks.feed).toHaveBeenLastCalledWith(expect.objectContaining({ hubCountry: "CA" }))
   })
 
