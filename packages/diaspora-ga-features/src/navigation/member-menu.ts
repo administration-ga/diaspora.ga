@@ -18,7 +18,7 @@
  * table, que la fonction lit : diaspora.ga prouve par ses tests que le module déclaré est bien
  * celui de sa table des adresses, et que « Communautés » s'offre avec les mêmes modules.
  */
-import { NETWORK_FEATURE_PARENTS, type NetworkFeature } from "@antsia/social-domain/networkFeatures"
+import { NETWORK_FEATURE_PARENTS, NETWORK_FEATURES, type NetworkFeature } from "@antsia/social-domain/networkFeatures"
 import type { MembershipStatus } from "@diaspora-ga/domain"
 
 import { MEMBERS_APP_CODE_SWITCH_STATES, type CodeSwitchState, type MembersAppCodeSwitch } from "./code-switches"
@@ -130,15 +130,34 @@ export interface MemberMenuEntryRule {
  */
 export const MEMBER_COMMUNITY_FEATURES: readonly NetworkFeature[] = ["groupsAndEvents", "jobs", "mutualAid", "mentoring", "arrivalKit"]
 
+/**
+ * Les modules qui ajoutent un VOLET au hub du pays, la page de « Communautés » : les associations et
+ * les entreprises (pages), les évènements (groupes et évènements), l'emploi. diaspora.ga les DÉRIVE
+ * de sa table des volets du hub (`lib/hub-tabs`) et prouve par un test que c'est cette liste.
+ */
+export const MEMBER_HUB_TAB_FEATURES: readonly NetworkFeature[] = ["pages", "groupsAndEvents", "jobs"]
+
+/**
+ * Les modules qui offrent « Communautés » dans la barre, dans l'ordre des clés du moteur : ceux d'une
+ * adresse rangée sous elle, ou d'un volet du hub du pays. Décision D-1 du 29/11/2026 (vague 1, lot
+ * N-01) : avec les seules pages ouvertes, le hub du pays montre déjà ses associations et ses
+ * entreprises ; « Communautés » lui donne une entrée, au téléphone aussi. L'annuaire des pages et la
+ * page d'une association restent sous Membres (décision 5 du plan 02).
+ */
+export const MEMBER_COMMUNITY_OFFERING_FEATURES: readonly NetworkFeature[] = NETWORK_FEATURES.filter(
+  (feature) => MEMBER_HUB_TAB_FEATURES.includes(feature) || MEMBER_COMMUNITY_FEATURES.includes(feature),
+)
+
 const CORE = null
 
 export const MEMBER_MENU_ENTRIES: Readonly<Record<MemberMenuEntryId, MemberMenuEntryRule>> = {
   // La barre (menu léger, CH-816) : Fil et Membres toujours ; Services avec son module ;
-  // Communautés dès qu'un module rangé sous elle est ouvert ; Messages avec iCom.
+  // Communautés dès qu'un module a de quoi y montrer (une adresse rangée sous elle, ou un volet du
+  // hub du pays : les pages suffisent, N-01) ; Messages avec iCom.
   feed: { routeKey: "feed", labelKey: "nav.feed", feature: CORE, audience: "everyone" },
   explore: { routeKey: "explore", labelKey: "nav.members", feature: CORE, audience: "everyone" },
   services: { routeKey: "services", labelKey: "nav.services", feature: "services", audience: "everyone" },
-  communities: { routeKey: "communities", labelKey: "nav.communities", feature: CORE, audience: "everyone", offeredWith: MEMBER_COMMUNITY_FEATURES },
+  communities: { routeKey: "communities", labelKey: "nav.communities", feature: CORE, audience: "everyone", offeredWith: MEMBER_COMMUNITY_OFFERING_FEATURES },
   messages: { routeKey: "messages", labelKey: "nav.messages", feature: CORE, audience: "icom" },
   // Le compte.
   profile: { routeKey: "profile", labelKey: "nav.profile", feature: CORE, audience: "everyone" },

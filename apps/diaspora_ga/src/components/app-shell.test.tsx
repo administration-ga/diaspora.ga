@@ -1215,7 +1215,8 @@ describe("coque — le contexte pays", () => {
   it.each(["/communautes", "/pays/fr", "/pays/ca"])(
     "sur %s, sans « Communautés » dans la barre, « Mon pays » est l'entrée courante (CH-816)",
     (pathname) => {
-      renderShell({ pathname, icom: true, features: ["pages"] })
+      // Modules tous fermés : depuis N-01, les pages seules offrent déjà « Communautés ».
+      renderShell({ pathname, icom: true, features: [] })
       const { rail, bar } = mainNavigations()
       expect(currentLinks(rail)).toEqual([])
       expect(currentLinks(bar)).toEqual([])
@@ -1223,8 +1224,8 @@ describe("coque — le contexte pays", () => {
     },
   )
 
-  it("avec « Communautés » dans la barre, c'est elle l'entrée courante du hub, pas « Mon pays »", () => {
-    renderShell({ pathname: "/pays/fr", icom: true, features: ["pages", "groupsAndEvents"] })
+  it.each([[["pages"]], [["pages", "groupsAndEvents"]]] as const)("avec « Communautés » dans la barre (modules %j), c'est elle l'entrée courante du hub, pas « Mon pays »", (features) => {
+    renderShell({ pathname: "/pays/fr", icom: true, features })
     expect(currentLinks(mainNavigations().bar)).toEqual(["Communautés"])
     for (const link of homeCountryLinks()) expect(link).not.toHaveAttribute("aria-current")
   })
@@ -1428,12 +1429,14 @@ describe("réseau simple (ADR-0041 du moteur) : la coque ne monte que les module
     for (const href of [routes.relations(), routes.bookmarks(), routes.sponsor(), routes.moderationDesk()]) expect(hrefs, href).toContain(href)
   })
 
-  // Fiche de lancement, § 4 : trois entrées au jour J, quatre en vague 1, cinq en vague 2.
+  // Fiche de lancement, § 4, amendée par N-01 (décision D-1 du 29/11/2026) : quatre entrées au jour J
+  // (les pages ouvertes offrent « Communautés », le hub du pays), cinq dès les services.
   it.each([
     [[], ["Fil", "Membres", "Messages"]],
-    [["pages"], ["Fil", "Membres", "Messages"]],
-    [["pages", "pilotMetrics"], ["Fil", "Membres", "Messages"]],
-    [["pages", "services"], ["Fil", "Membres", "Services", "Messages"]],
+    [["pages"], ["Fil", "Membres", "Communautés", "Messages"]],
+    [["pages", "pilotMetrics"], ["Fil", "Membres", "Communautés", "Messages"]],
+    [["pages", "services"], ["Fil", "Membres", "Services", "Communautés", "Messages"]],
+    [["mutualAid"], ["Fil", "Membres", "Communautés", "Messages"]],
     [["pages", "services", "groupsAndEvents"], ["Fil", "Membres", "Services", "Communautés", "Messages"]],
     [["pages", "jobs"], ["Fil", "Membres", "Communautés", "Messages"]],
   ] as const)("modules ouverts %j : la barre est %j, au rail comme au téléphone", (features, labels) => {

@@ -12,11 +12,13 @@ import {
   codeSwitchAllows,
   featureMenuAdditions,
   MEMBER_COMMUNITY_FEATURES,
+  MEMBER_COMMUNITY_OFFERING_FEATURES,
   MEMBER_CREATE_FORMATS,
   MEMBER_CREATE_RULES,
   MEMBER_GATEWAY_ENTRIES,
   MEMBER_GATEWAY_GROUP_LABEL_KEY,
   MEMBER_GATEWAY_RULES,
+  MEMBER_HUB_TAB_FEATURES,
   MEMBER_MENU_AUDIENCES,
   MEMBER_MENU_ENTRIES,
   MEMBER_MENU_ENTRY_IDS,
@@ -113,10 +115,12 @@ describe("menu des membres — la conférence, derrière l'interrupteur de code 
 describe("menu des membres — chaque module, seul (ses modules exigés ouverts)", () => {
   // Situation la plus large : tout public touché, donc tout ce qu'un module peut ajouter.
   const EXPECTED: Readonly<Record<NetworkFeature, { bar: string[]; account: string[]; gateways: string[]; create: string[] }>> = {
-    pages: { bar: [], account: ["myActivity", "myAssociations"], gateways: [], create: ["association", "company"] },
-    groupsAndEvents: { bar: ["communities"], account: [], gateways: [], create: [] },
+    // N-01 (29/11/2026) : les pages offrent « Communautés » — le hub du pays montre leurs associations et entreprises.
+    pages: { bar: ["communities"], account: ["myActivity", "myAssociations"], gateways: [], create: ["association", "company"] },
+    // Groupes et évènements et emploi exigent les pages, qui offrent déjà « Communautés » : ils ajoutent un volet au hub, pas d'entrée.
+    groupsAndEvents: { bar: [], account: [], gateways: [], create: [] },
     services: { bar: ["services"], account: ["myRequests"], gateways: [], create: [] },
-    jobs: { bar: ["communities"], account: ["myApplications"], gateways: [], create: [] },
+    jobs: { bar: [], account: ["myApplications"], gateways: [], create: [] },
     mutualAid: { bar: ["communities"], account: [], gateways: [], create: [] },
     mentoring: { bar: ["communities"], account: ["myMentoring"], gateways: [], create: [] },
     arrivalKit: { bar: ["communities"], account: [], gateways: [], create: [] },
@@ -147,20 +151,25 @@ describe("menu des membres — chaque module, seul (ses modules exigés ouverts)
     }
   })
 
-  it("aucun module n'ajoute rien au groupe « Informations » ; chacun ajoute au moins une entrée, sauf la mesure du pilote", () => {
-    for (const feature of NETWORK_FEATURES.filter((key) => key !== "pilotMetrics")) {
+  it("aucun module n'ajoute rien au groupe « Informations » ; chacun ajoute au moins une entrée, sauf la mesure du pilote et les groupes et évènements", () => {
+    // Les groupes et évènements n'ajoutent qu'un volet au hub (« Communautés », déjà offerte par les pages qu'ils exigent).
+    const silent: readonly NetworkFeature[] = ["pilotMetrics", "groupsAndEvents"]
+    for (const feature of NETWORK_FEATURES.filter((key) => !silent.includes(key))) {
       expect(featureMenuAdditions(feature).length, feature).toBeGreaterThan(0)
     }
-    expect(featureMenuAdditions("pilotMetrics")).toEqual([])
+    for (const feature of silent) expect(featureMenuAdditions(feature), feature).toEqual([])
     for (const features of ALL_FEATURE_SETS) expect(menu(features).information).toEqual(menu([]).information)
   })
 
-  it("« Communautés » vient de n'importe lequel de ses modules, et d'eux seuls", () => {
+  it("« Communautés » vient de n'importe lequel de ses modules — une adresse sous elle ou un volet du hub —, et d'eux seuls", () => {
+    expect(MEMBER_COMMUNITY_OFFERING_FEATURES).toEqual(["pages", "groupsAndEvents", "jobs", "mutualAid", "mentoring", "arrivalKit"])
+    for (const feature of [...MEMBER_COMMUNITY_FEATURES, ...MEMBER_HUB_TAB_FEATURES]) expect(MEMBER_COMMUNITY_OFFERING_FEATURES).toContain(feature)
     for (const features of ALL_FEATURE_SETS) {
       const offered = ids(menu(features).rail).includes("communities")
-      expect(offered, features.join(",")).toBe(features.some((feature) => MEMBER_COMMUNITY_FEATURES.includes(feature)))
+      expect(offered, features.join(",")).toBe(features.some((feature) => MEMBER_COMMUNITY_OFFERING_FEATURES.includes(feature)))
     }
-    // Un deuxième module de Communautés n'ajoute plus rien à la barre.
+    // Les pages ouvertes, un module de Communautés n'ajoute plus rien à la barre.
+    expect(menuDifference(menu(["pages"]), menu(["pages", "jobs"])).filter((change) => change.placement === "bar")).toEqual([])
     expect(menuDifference(menu(["pages", "jobs"]), menu(["pages", "jobs", "mutualAid"])).filter((change) => change.placement === "bar")).toEqual([])
   })
 })

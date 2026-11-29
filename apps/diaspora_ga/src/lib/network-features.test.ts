@@ -1,5 +1,5 @@
 import { featureGateOf, NETWORK_FEATURES, type FeatureGate, type NetworkFeature } from "@diaspora-ga/features/data"
-import { MEMBER_MENU_WIDEST_SITUATION, memberMenu } from "@diaspora-ga/features/navigation"
+import { MEMBER_COMMUNITY_OFFERING_FEATURES, MEMBER_MENU_WIDEST_SITUATION, memberMenu } from "@diaspora-ga/features/navigation"
 import { describe, expect, it } from "vitest"
 
 import { featureOfPath, featuresUnderDestination, ROUTE_FEATURES } from "./network-features"
@@ -75,7 +75,10 @@ describe("adresses et fonctionnalités du réseau", () => {
   })
 })
 
-/** CH-816, lot P1 : « Communautés » n'entre dans la barre qu'avec un module qui s'y range. */
+/**
+ * CH-816, lot P1 : « Communautés » n'entre dans la barre qu'avec un module qui a de quoi y montrer.
+ * N-01 (vague 1, décision D-1 du 29/11/2026) : les pages suffisent, par les volets du hub du pays.
+ */
 describe("les modules rangés sous une destination, dérivés des deux tables", () => {
   /** Une garde comme l'application la monte : ces seules clés ouvertes, lecture faite. */
   const gate = (open: readonly NetworkFeature[]) => featureGateOf({ openFeatures: open, featuresReady: true })
@@ -107,9 +110,9 @@ describe("les modules rangés sous une destination, dérivés des deux tables", 
 
   it.each([
     [[], false],
-    [["pages"], false],
-    [["pages", "pilotMetrics"], false],
-    [["pages", "services"], false],
+    [["pages"], true],
+    [["pages", "pilotMetrics"], true],
+    [["pages", "services"], true],
     [["pages", "services", "groupsAndEvents"], true],
     [["pages", "groupsAndEvents"], true],
     [["pages", "jobs"], true],
@@ -118,16 +121,19 @@ describe("les modules rangés sous une destination, dérivés des deux tables", 
     [["arrivalKit"], true],
     // CH-863 : la passerelle consulat.ga ne se range sous aucune entrée de la barre.
     [["consulateGateway"], false],
-    [["pages", "consulateGateway"], false],
+    [["services"], false],
+    [["pilotMetrics"], false],
+    [["pages", "consulateGateway"], true],
     [[...NETWORK_FEATURES], true],
   ] as const)("ouverts %j : Communautés offerte = %s", (open, offered) => {
     expect(communitiesOffered(gate(open))).toBe(offered)
   })
 
-  it("chaque module seul : offerte exactement pour ceux qui se rangent sous Communautés", () => {
+  it("chaque module seul : offerte exactement pour ceux qui se rangent sous Communautés ou ajoutent un volet au hub", () => {
     for (const feature of NETWORK_FEATURES) {
-      expect(communitiesOffered(gate([feature])), feature).toBe(COMMUNITY_FEATURES.includes(feature))
+      expect(communitiesOffered(gate([feature])), feature).toBe(MEMBER_COMMUNITY_OFFERING_FEATURES.includes(feature))
     }
+    for (const feature of COMMUNITY_FEATURES) expect(MEMBER_COMMUNITY_OFFERING_FEATURES).toContain(feature)
   })
 
   it("pendant la lecture des modules, rien n'est affirmé ouvert ; une source non gardée (test d'écran) sert tout", () => {

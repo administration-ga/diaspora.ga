@@ -12,8 +12,9 @@
  *
  * Menu léger (CH-816, lot P1) : la barre n'offre une destination que si elle a de quoi montrer.
  * Fil et Membres toujours (Membres est la destination `explore`, servie à `/explorer`) ;
- * Services avec son module ; Communautés dès qu'un module rangé sous elle est ouvert (dérivé de
- * cette table et de celle des fonctionnalités, `lib/network-features`) ; Messages avec iCom. Les
+ * Services avec son module ; Communautés dès qu'un module a de quoi y montrer — une adresse rangée
+ * sous elle (cette table et celle des fonctionnalités, `lib/network-features`) ou un volet du hub du
+ * pays (`lib/hub-tabs` : les pages suffisent, lot N-01 du 29/11/2026) ; Messages avec iCom. Les
  * entrées personnelles ne vivent plus dans le rail du bureau : seulement dans le menu du compte,
  * chacune quand elle a un contenu ou que son module est ouvert (la coque en juge).
  *

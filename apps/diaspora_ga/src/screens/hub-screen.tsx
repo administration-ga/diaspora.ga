@@ -48,6 +48,7 @@ import { HubAbout, HubCountersNote, hubCountersMeasured } from "@/components/hub
 import { countryEventsReader, HubEventsTab } from "@/components/hub-events"
 import { HubJobsTab } from "@/components/job-hub-tab"
 import { StatusBanner } from "@/components/status-banner"
+import { hubTabsOffered } from "@/lib/hub-tabs"
 import { routes } from "@/lib/routes"
 
 /**
@@ -268,15 +269,11 @@ function HubSections(props: {
   // HB-02 : les évènements du pays se lisent par la capacité des évènements d'association, quand le fournisseur la sert.
   const countryEvents = countryEventsReader(source?.associationEvents ?? null)
   // ADR-0041 du moteur : les onglets des modules fermés sur le réseau ne s'offrent pas ; les actus restent.
+  // La table des volets (`lib/hub-tabs`) est celle que lit aussi l'offre de « Communautés » (N-01).
   const features = useFeatureGate()
   const pagesOpen = features.isOpen("pages")
   const eventsOpen = features.isOpen("groupsAndEvents")
-  const tabs = [
-    "actus" as const,
-    ...(eventsOpen ? (["evenements"] as const) : []),
-    ...(pagesOpen ? (["associations", "entreprises"] as const) : []),
-    ...(jobs ? (["emploi"] as const) : []),
-  ]
+  const tabs = hubTabsOffered((feature) => (feature === "jobs" ? jobs !== null : features.isOpen(feature)))
   return (
     <>
       {pagesOpen && pages.status === "ready" && pages.data.officialPages.length > 0 ? (
