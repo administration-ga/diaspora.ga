@@ -190,7 +190,7 @@ export function PostCard(props: {
           </button>
           {post.moderation === "published" ? <PostShareButton key={post.id} post={post} /> : null}
           {post.visibility === "root" ? (
-            <span className="ml-auto inline-flex items-center gap-1 rounded-[var(--radius-xs)] bg-tag-diaspora px-2 py-1 text-[11px] font-semibold text-tag-diaspora-foreground">
+            <span className="ml-auto inline-flex items-center gap-1 rounded-badge bg-tag-diaspora px-2 py-1 text-[11px] font-semibold text-tag-diaspora-foreground">
               <GlobeIcon className="size-3.5" aria-hidden />
               {t("post.alsoOnRoot")}
             </span>

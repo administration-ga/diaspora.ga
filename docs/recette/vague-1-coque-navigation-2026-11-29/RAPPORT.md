@@ -140,3 +140,14 @@ C-02 et C-03 confirmés (« Oui, enchaîne aussi C-01, C-02 et C-03 »). Commits
 Vérification complète sous le verrou commun, du 30/11 8 h 49 à 9 h 02 (heure de Paris) : moteur `c9874669` et
 application `b2a59c3`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
 fichiers suivis). Couple inscrit à `engine-compat.json`.
+
+## Étiquettes de 11 px des cartes à l'angle des badges (30/11/2026)
+
+Décision du propriétaire du 30/11 (« Badge, 6 px »). Commit `729a21b` sur la branche `vague-1/etiquettes-badge` :
+type, « Complet » et « Annulé » des évènements, type des pages, type et « Suivie » de l'annuaire, badge du mentor,
+« aussi sur ANTSIA » du fil et échantillon de la page charte lisent `rounded-badge` (6 px). Le cliquet des angles
+refuse une étiquette de 11 px à 4 px.
+
+Vérification complète sous le verrou commun, fin le 30/11 à 9 h 45 (heure de Paris) : moteur `c9874669` et
+application `729a21b`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
+fichiers suivis). Couple inscrit à `engine-compat.json`.

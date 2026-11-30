@@ -504,10 +504,10 @@ function DirectoryCard(props: { page: PageDirectoryEntry; followingCapability?: 
           <div className="min-w-0 flex-1">
             <h4 className="break-words font-semibold leading-snug text-foreground">{page.name}</h4>
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="rounded-[var(--radius-xs)] bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">{kindLabel}</span>
+              <span className="rounded-badge bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">{kindLabel}</span>
               <TrustBadge badge={page.badge} />
               {page.following ? (
-                <span className="rounded-[var(--radius-xs)] bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-foreground">{t("page.directory.following")}</span>
+                <span className="rounded-badge bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-foreground">{t("page.directory.following")}</span>
               ) : null}
             </div>
           </div>
