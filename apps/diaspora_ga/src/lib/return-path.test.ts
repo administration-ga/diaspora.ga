@@ -93,6 +93,8 @@ describe("parseReturnPath — un chemin interne connu de la table, rien d'autre"
     expect(parseReturnPath(routes.hub("FR"))?.path).toBe(routes.hub("FR"))
     expect(parseReturnPath(routes.contextualConversation("fil-1"))?.path).toBe(routes.contextualConversation("fil-1"))
     expect(parseReturnPath(`${routes.feed()}/`)?.path).toBe(routes.feed())
+    // SD-12 : la page d'un mot-dièse, accents encodés, survit à l'entrée.
+    expect(parseReturnPath(routes.tag("numérique"))).toEqual({ path: routes.tag("numérique"), needs: "read_network" })
   })
 
   it("dit ce que la page demande : lire, écrire, l'annuaire, ou seulement une personne connectée", () => {

@@ -41,6 +41,8 @@ export const ROUTE_FEATURES: Readonly<Record<RouteKey, NetworkFeature | null>> =
   feed: CORE,
   feedDiscovery: CORE,
   post: CORE,
+  // SD-12 : la page d'un mot-dièse lit le fil du socle.
+  tag: CORE,
   stories: CORE,
   story: CORE,
   newStory: CORE,

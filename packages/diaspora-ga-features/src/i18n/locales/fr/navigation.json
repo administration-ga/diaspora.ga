@@ -51,10 +51,11 @@
       "associationHint": "Sa page, ses adhérents, son groupe et ses évènements.",
       "company": "Inscrire une entreprise",
       "companyHint": "Sa page, ses offres d'emploi et ses services."
-    }
+    },
+    "explore": "Explorer"
   },
   "explore": {
-    "title": "Membres",
+    "title": "Explorer",
     "countriesTitle": "Pays et territoires",
     "countriesLead": "Recherchez un pays pour ouvrir son fil local."
   }

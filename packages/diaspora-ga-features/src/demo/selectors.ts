@@ -527,7 +527,7 @@ export function isPageClosedByBlocks(state: DemoState, liveSignatoryIds: readonl
  * masquée (ou signalée) par lui, un blocage dans la paire, et — dans les fils
  * seulement — un auteur en sourdine.
  */
-function setAside(state: DemoState, post: DemoPost, viewerId: string, inFeed: boolean): boolean {
+export function setAside(state: DemoState, post: DemoPost, viewerId: string, inFeed: boolean): boolean {
   if (state.marks.some((mark) => mark.personId === viewerId && mark.postId === post.id && mark.kind === "hidden")) return true
   if (post.author.kind !== "person" || post.author.id === viewerId) return false
   const authorId = post.author.id

@@ -19,6 +19,8 @@ describe("routeViewOf", () => {
     ["/messages/groupe/abc/infos", "view"],
     ["/actus", "reference"],
     ["/profil/ada/albums/a1", "stream"],
+    // SD-12 : la page d'un mot-dièse est un fil.
+    ["/tags/num%C3%A9rique", "stream"],
   ])("%s → %s", (pathname, view) => {
     expect(routeViewOf(pathname)).toBe(view)
   })

@@ -51,10 +51,11 @@
       "associationHint": "Its page, members, group and events.",
       "company": "Register a business",
       "companyHint": "Its page, job offers and services."
-    }
+    },
+    "explore": "Explore"
   },
   "explore": {
-    "title": "Members",
+    "title": "Explore",
     "countriesTitle": "Countries and territories",
     "countriesLead": "Find a country to open its local feed."
   }

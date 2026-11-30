@@ -1,0 +1,57 @@
+{
+  "exploreSearch": {
+    "lead": "Cherchez un membre, une page, un groupe, une publication ou un mot-dièse du réseau.",
+    "label": "Chercher dans DIASPORA",
+    "placeholder": "Un nom, une page, un groupe, un mot…",
+    "hint": "Saisissez au moins deux caractères. Vos mots ne sont ni dans l’adresse de la page ni gardés par DIASPORA.",
+    "tabsLabel": "Que cherchez-vous ?",
+    "tab": {
+      "all": "Tout",
+      "members": "Membres",
+      "pages": "Pages",
+      "groups": "Groupes",
+      "posts": "Publications",
+      "tags": "Mots-dièse"
+    },
+    "seeAll": "Voir tout : {{nature}}",
+    "recent": {
+      "title": "Recherches récentes",
+      "hint": "Gardées dans ce navigateur seulement, et effacées à la déconnexion.",
+      "search": "Chercher à nouveau « {{query}} »",
+      "remove": "Retirer « {{query}} » des recherches récentes",
+      "clear": "Tout effacer"
+    },
+    "pages": {
+      "emptyTitle": "Aucune page pour « {{query}} »",
+      "emptyBody": "Essayez un autre nom. Seules les pages que vous pouvez lire apparaissent.",
+      "loadMore": "Voir plus de pages"
+    },
+    "groups": {
+      "emptyTitle": "Aucun groupe pour « {{query}} »",
+      "emptyBody": "Essayez un autre nom. Seuls les groupes que vous pouvez découvrir apparaissent.",
+      "wholeNetwork": "Tout le réseau"
+    },
+    "tags": {
+      "label": "#{{tag}}",
+      "emptyTitle": "Aucun mot-dièse pour « {{query}} »",
+      "emptyBody": "Un mot-dièse s’écrit d’un seul tenant : lettres, chiffres ou « _ », sans espace. Seuls ceux de publications que vous pouvez lire sont proposés."
+    }
+  },
+  "tagPage": {
+    "metaTitle": "Mot-dièse",
+    "title": "#{{tag}}",
+    "invalidHeading": "Mot-dièse",
+    "lead": "Les publications publiques du réseau qui portent ce mot-dièse, les plus récentes d’abord. Seules celles que vous pouvez lire apparaissent.",
+    "navLabel": "Autour de ce mot-dièse",
+    "backToFeed": "Retour au fil",
+    "searchOther": "Chercher un autre mot-dièse",
+    "resultsLabel": "Publications avec #{{tag}}",
+    "loadMore": "Voir plus de publications",
+    "emptyTitle": "Aucune publication avec #{{tag}}",
+    "emptyBody": "Aucune publication que vous pouvez lire ne porte encore ce mot-dièse.",
+    "invalidTitle": "Ce n’est pas un mot-dièse",
+    "invalidBody": "Un mot-dièse s’écrit d’un seul tenant, de deux à trente lettres, chiffres ou « _ ».",
+    "unavailableTitle": "Les mots-dièse ne sont pas disponibles",
+    "unavailableBody": "Cette version de DIASPORA ne sert pas encore la page d’un mot-dièse."
+  }
+}

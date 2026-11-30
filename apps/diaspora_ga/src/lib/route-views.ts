@@ -34,6 +34,8 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   "/communautes": "stream",
   "/pays/[iso]": "stream",
   "/explorer": "stream",
+  // SD-12 (30/11/2026) : la page d'un mot-dièse, un fil.
+  "/tags/[tag]": "stream",
   "/membres": "stream",
   "/pages": "stream",
   "/pages/[handle]": "stream",

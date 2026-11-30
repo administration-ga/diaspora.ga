@@ -1,16 +1,9 @@
 {
   "postSearch": {
-    "title": "Chercher dans les publications",
-    "lead": "Un mot, un nom ou un #mot-dièse : seules les publications que vous pouvez lire dans DIASPORA sont cherchées.",
-    "label": "Mots à chercher dans les publications",
-    "placeholder": "Chercher dans les publications",
-    "hint": "Saisissez au moins deux caractères.",
+    "lead": "Rangées par pertinence : d’abord les publications où vos mots reviennent le plus. Seules celles que vous pouvez lire dans DIASPORA sont cherchées.",
     "resultsLabel": "Publications trouvées",
-    "count_one": "{{count}} publication trouvée",
-    "count_other": "{{count}} publications trouvées",
     "emptyTitle": "Aucune publication pour « {{query}} »",
     "emptyBody": "Essayez un autre mot, ou un mot plus court.",
-    "loadMore": "Voir plus de publications",
-    "capped": "Seules les premières publications trouvées s’affichent. Précisez votre recherche pour en voir d’autres."
+    "loadMore": "Voir plus de publications"
   }
 }

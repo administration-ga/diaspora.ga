@@ -8,6 +8,7 @@ import { useRef, useState } from "react"
 
 import { rememberExplicitSignOut } from "@/lib/explicit-sign-out"
 import { forgetPendingCode } from "@/lib/pending-code"
+import { forgetRecentSearches } from "@/lib/recent-searches"
 import { forgetReturnPath } from "@/lib/return-path"
 import { routes } from "@/lib/routes"
 import { clearOfflineReserves, offlineReservesSupported } from "@/lib/service-worker"
@@ -34,6 +35,8 @@ export function useSignOutEverywhere() {
     // d'un code (EA-08), quelle que soit la source.
     forgetReturnPath()
     forgetPendingCode()
+    // SD-11 : les recherches récentes d'Explorer ne survivent pas à la sortie, quelle que soit la source.
+    forgetRecentSearches()
     // CH-863 D2 : une sortie voulue par la personne. La porte d'arrivée ne demandera plus l'entrée
     // sans ressaisie jusqu'à la prochaine entrée réussie. Écrit AVANT la sortie de la source, sous une
     // clé que ni la purge du moteur ni celle des brouillons ne retirent (`lib/explicit-sign-out.ts`).

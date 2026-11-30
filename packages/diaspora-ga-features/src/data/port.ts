@@ -91,6 +91,8 @@ import type { NetworkFeature, NetworkFeaturesCapability } from "./network-featur
 import type { MemberBrowseCapability } from "./member-browse-port"
 import type { NotificationOpeningCapability } from "./notification-opening-port"
 import type { PostSearchCapability } from "./post-search-port"
+import type { GroupSearchCapability } from "./group-search-port"
+import type { TagCapability } from "./tag-port"
 
 export type ActionResult<T = null> =
   | { readonly ok: true; readonly value: T }
@@ -534,6 +536,16 @@ export interface DiasporaGaDataSource {
    * la même garde que le fil, une fenêtre de plus à chaque « Voir plus », jusqu'à la borne.
    */
   readonly postSearch?: PostSearchCapability
+  /**
+   * SD-11 : chercher un groupe thématique du réseau par son nom (`group-search-port.ts`), une liste
+   * bornée. Gouvernée par le module des groupes et évènements.
+   */
+  readonly groupSearch?: GroupSearchCapability
+  /**
+   * SD-12 : la page d'un mot-dièse et la suggestion de mots (`tag-port.ts`), lues dans l'index des
+   * mots-dièse du moteur ; aucun nombre.
+   */
+  readonly tags?: TagCapability
   /**
    * Posés par `gateSource` seulement : les fonctionnalités ouvertes de la source montée, et
    * si leur lecture a répondu. Absents : la source n'est pas gardée (elle sert tout ce qu'elle porte).

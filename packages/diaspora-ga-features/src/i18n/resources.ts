@@ -105,6 +105,7 @@ import enLive from "./locales/en/live.json"
 import enPostAuthorGestures from "./locales/en/post-author-gestures.json"
 import enPostSharing from "./locales/en/post-sharing.json"
 import enPostSearch from "./locales/en/post-search.json"
+import enExploreSearch from "./locales/en/explore-search.json"
 import enDemoGate from "./locales/en/demo-gate.json"
 import enPostAnnouncements from "./locales/en/post-announcements.json"
 import enConsulateGateway from "./locales/en/consulate-gateway.json"
@@ -202,6 +203,7 @@ import frLive from "./locales/fr/live.json"
 import frPostAuthorGestures from "./locales/fr/post-author-gestures.json"
 import frPostSharing from "./locales/fr/post-sharing.json"
 import frPostSearch from "./locales/fr/post-search.json"
+import frExploreSearch from "./locales/fr/explore-search.json"
 import frDemoGate from "./locales/fr/demo-gate.json"
 import frPostAnnouncements from "./locales/fr/post-announcements.json"
 import frConsulateGateway from "./locales/fr/consulate-gateway.json"
@@ -318,6 +320,7 @@ export const LOCALE_PARTS = {
     "post-sharing": frPostSharing,
     // CH-817 (DS-11, volet recherche) : chercher dans les publications depuis « Membres ».
     "post-search": frPostSearch,
+    "explore-search": frExploreSearch,
     // CH-817 (lot A1) : la pastille « Compte démo » et la porte des comptes de démonstration (numéro, code, acteurs).
     "demo-gate": frDemoGate,
     // Lot A5 : le direct et l’évènement annoncés dans la carte de publication.
@@ -428,6 +431,7 @@ export const LOCALE_PARTS = {
     "post-sharing": enPostSharing,
     // CH-817 (DS-11, volet recherche) : chercher dans les publications depuis « Membres ».
     "post-search": enPostSearch,
+    "explore-search": enExploreSearch,
     // CH-817 (lot A1) : la pastille « Compte démo » et la porte des comptes de démonstration (numéro, code, acteurs).
     "demo-gate": enDemoGate,
     // Lot A5 : le direct et l’évènement annoncés dans la carte de publication.

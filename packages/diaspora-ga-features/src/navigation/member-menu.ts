@@ -27,7 +27,7 @@ import { MEMBERS_APP_CODE_SWITCH_STATES, type CodeSwitchState, type MembersAppCo
 // Les entrées
 // ═══════════════════════════════════════════════════════════════
 
-/** La barre, dans l'ordre du rendu (DG-005) : cinq entrées au plus. `explore` s'affiche « Membres ». */
+/** La barre, dans l'ordre du rendu (DG-005) : cinq entrées au plus. `explore` s'affiche « Explorer » (SD-11). */
 export const MEMBER_BAR_ENTRIES = ["feed", "explore", "services", "communities", "messages"] as const
 /** « Mon espace » : les entrées personnelles du menu du compte, dans leur ordre… */
 export const MEMBER_PERSONAL_ENTRIES = ["myRequests", "myActivity", "myAssociations", "myApplications", "myMentoring", "relations", "bookmarks", "sponsor"] as const
@@ -153,7 +153,7 @@ export const MEMBER_HUB_TAB_FEATURES: readonly NetworkFeature[] = ["pages", "gro
  * adresse rangée sous elle, ou d'un volet du hub du pays. Décision D-1 du 29/11/2026 (vague 1, lot
  * N-01) : avec les seules pages ouvertes, le hub du pays montre déjà ses associations et ses
  * entreprises ; « Communautés » lui donne une entrée, au téléphone aussi. L'annuaire des pages et la
- * page d'une association restent sous Membres (décision 5 du plan 02).
+ * page d'une association restent sous Explorer (décision 5 du plan 02).
  */
 export const MEMBER_COMMUNITY_OFFERING_FEATURES: readonly NetworkFeature[] = NETWORK_FEATURES.filter(
   (feature) => MEMBER_HUB_TAB_FEATURES.includes(feature) || MEMBER_COMMUNITY_FEATURES.includes(feature),
@@ -162,11 +162,12 @@ export const MEMBER_COMMUNITY_OFFERING_FEATURES: readonly NetworkFeature[] = NET
 const CORE = null
 
 export const MEMBER_MENU_ENTRIES: Readonly<Record<MemberMenuEntryId, MemberMenuEntryRule>> = {
-  // La barre (menu léger, CH-816) : Fil et Membres toujours ; Services avec son module ;
+  // La barre (menu léger, CH-816) : Fil et Explorer toujours ; Services avec son module ;
   // Communautés dès qu'un module a de quoi y montrer (une adresse rangée sous elle, ou un volet du
   // hub du pays : les pages suffisent, N-01) ; Messages avec iCom.
   feed: { routeKey: "feed", labelKey: "nav.feed", feature: CORE, audience: "everyone" },
-  explore: { routeKey: "explore", labelKey: "nav.members", feature: CORE, audience: "everyone" },
+  // SD-11 : « Membres » devient « Explorer » (la recherche par nature) ; aucune entrée de barre ajoutée.
+  explore: { routeKey: "explore", labelKey: "nav.explore", feature: CORE, audience: "everyone" },
   services: { routeKey: "services", labelKey: "nav.services", feature: "services", audience: "everyone" },
   communities: { routeKey: "communities", labelKey: "nav.communities", feature: CORE, audience: "everyone", offeredWith: MEMBER_COMMUNITY_OFFERING_FEATURES },
   messages: { routeKey: "messages", labelKey: "nav.messages", feature: CORE, audience: "icom" },

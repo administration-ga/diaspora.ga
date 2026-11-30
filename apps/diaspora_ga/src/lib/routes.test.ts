@@ -2,7 +2,7 @@ import { HOME_COUNTRY } from "@diaspora-ga/domain"
 import { moderationDeskPath } from "@diaspora-ga/features/navigation"
 import { describe, expect, it } from "vitest"
 
-import { normalizeFeedTag, routes } from "./routes"
+import { EXPLORE_TAB_SLUGS, exploreTabOfSlug, normalizeFeedTag, routes } from "./routes"
 
 describe("routes du fil — mots-dièse", () => {
   it("préserve les adresses existantes sans filtre", () => {
@@ -29,6 +29,23 @@ describe("routes du fil — mots-dièse", () => {
     expect(normalizeFeedTag(null)).toBeUndefined()
     expect(normalizeFeedTag(" \n\t ")).toBeUndefined()
     expect(routes.feed("recents", " ")).toBe("/fil?scope=recents")
+  })
+})
+
+describe("SD-11 et SD-12 — Explorer par nature et la page d'un mot-dièse", () => {
+  it("l'onglet d'Explorer vit dans l'adresse en mots du site ; « Tout » ne s'écrit pas ; les mots cherchés jamais", () => {
+    expect(routes.explore()).toBe("/explorer")
+    expect(routes.explore("all")).toBe("/explorer")
+    expect(routes.explore("tags")).toBe("/explorer?onglet=mots-diese")
+    expect(routes.explore("posts")).toBe("/explorer?onglet=publications")
+    for (const tab of ["members", "pages", "groups", "posts", "tags"] as const) expect(exploreTabOfSlug(EXPLORE_TAB_SLUGS[tab])).toBe(tab)
+    expect(exploreTabOfSlug("inconnu")).toBeNull()
+    expect(exploreTabOfSlug(null)).toBeNull()
+  })
+
+  it("la page d'un mot-dièse encode le mot une fois", () => {
+    expect(routes.tag("recette")).toBe("/tags/recette")
+    expect(routes.tag("numérique")).toBe("/tags/num%C3%A9rique")
   })
 })
 

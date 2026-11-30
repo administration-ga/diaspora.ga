@@ -170,6 +170,9 @@ describe("table des destinations — chemins", () => {
     ["/services/offre-coiffure", "services"],
     ["/pays/ca", "communities"],
     ["/actus/nouvelle", "feed"],
+    // SD-12 : la page d'un mot-dièse, sous « Fil » ; Explorer reste « Explorer », onglet compris.
+    [routes.tag("numérique"), "feed"],
+    [routes.explore("posts"), "explore"],
     ["/fil/", "feed"],
     [routes.settingsData(), "settings"],
     [routes.attestation(), "settings"],
