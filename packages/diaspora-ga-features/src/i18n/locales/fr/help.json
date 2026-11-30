@@ -1,0 +1,219 @@
+{
+  "help": {
+    "topics": {
+      "entrer": {
+        "title": "Entrer et être vérifié",
+        "questions": {
+          "entrer": {
+            "q": "Comment entrer dans DIASPORA ?",
+            "a": "Sur la page d'entrée, choisissez « Continuer avec Identité.ga » ou recevez un code à usage unique, selon ce qui vous est proposé : aucun mot de passe à créer. Vous choisissez ensuite votre pays de résidence, votre nom affiché et votre identifiant. Entrer dans DIASPORA vous fait aussi membre d'ANTSIA, le réseau public, avec le même profil ; vos contextes restent séparés.",
+            "link": "Ouvrir la page d'entrée"
+          },
+          "compte_en_attente": {
+            "q": "Mon compte est « en attente » : que puis-je faire ?",
+            "a": "Vous lisez déjà votre hub, le fil et les pages du réseau. Publier, commenter, réagir et écrire des messages s'ouvrent dès que votre compte est parrainé ou vérifié. La rubrique « Parrainage » de vos réglages vous montre vos chemins.",
+            "link": "Ouvrir le parrainage"
+          },
+          "parrainage": {
+            "q": "Comment obtenir un parrainage ?",
+            "a": "Demandez-le à un membre vérifié que vous connaissez. Envoyez-lui votre lien de demande de parrainage, à copier, partager ou montrer en code QR : il ne porte que votre identifiant public. S'il vous a transmis son code de parrainage, saisissez-le dans « Code reçu de mon parrain ».",
+            "link": "Ouvrir le parrainage"
+          },
+          "verification_consulaire": {
+            "q": "Comment faire vérifier mon inscription consulaire ?",
+            "a": "Si vous êtes inscrit dans un poste consulaire, demandez la vérification en donnant votre accord : DIASPORA demande à consulat.ga une confirmation, et rien d'autre. DIASPORA reçoit oui ou non, le pays, le poste de rattachement et la date de l'inscription ; jamais votre passeport, votre numéro d'identification, votre état civil, vos enfants ni votre dossier. Une inscription confirmée rend votre compte vérifié.",
+            "link": "Vérifier mon inscription"
+          }
+        }
+      },
+      "publier": {
+        "title": "Publier",
+        "questions": {
+          "publier": {
+            "q": "Comment publier ?",
+            "a": "Ouvrez « Créer » puis « Poster », ou touchez « Quoi de neuf de votre côté ? » en haut du fil. Écrivez votre message, joignez si vous voulez des photos ou une vidéo, puis choisissez où et pour qui. « Créer » propose aussi une actu : une photo ou une courte vidéo, dans le bandeau des actus.",
+            "link": "Ouvrir le fil"
+          },
+          "portee": {
+            "q": "Mon pays ou toute la diaspora : quelle différence ?",
+            "a": "En publiant, « Où publier » vous laisse choisir le hub d'un pays, le vôtre par défaut, ou « Pour toute la diaspora », qui touche tous les pays. Dans le fil, la portée « Mon pays » montre votre pays et ce qui concerne toute la diaspora ; « Toute la diaspora » montre ce qui concerne toute la diaspora, quel que soit le pays.",
+            "link": "Ouvrir le fil"
+          },
+          "qui_lit": {
+            "q": "Qui peut lire ma publication ?",
+            "a": "Sous « Qui peut lire », choisissez tous les membres de DIASPORA ou seulement vos relations. Par défaut, elle ne se lit que dans DIASPORA ; pour une publication lisible par tous les membres, « Publier aussi sur ANTSIA » la fait lire aussi dans le réseau public. « Retirer d'ANTSIA… », dans le menu de la publication, l'en retire définitivement.",
+            "link": "Ouvrir le fil"
+          },
+          "modifier_retirer": {
+            "q": "Puis-je modifier ou retirer ma publication ?",
+            "a": "Oui, depuis « Plus d'actions » sur votre publication. « Modifier ma publication… » change le texte seulement : la portée, l'audience et la visibilité restent. « Retirer ma publication… » la fait disparaître des fils et de votre profil, avec ses commentaires.",
+            "link": "Ouvrir le fil"
+          }
+        }
+      },
+      "pays": {
+        "title": "Votre pays",
+        "questions": {
+          "hub": {
+            "q": "Que trouve-t-on dans « Communautés » ?",
+            "a": "« Communautés » ouvre le hub de votre pays de résidence : ses actualités et, selon ce que le réseau a ouvert, ses associations, ses entreprises et ses rubriques pratiques.",
+            "link": "Ouvrir Communautés"
+          },
+          "autre_pays": {
+            "q": "Comment lire ce qui se passe dans un autre pays ?",
+            "a": "Sur le hub, « Changer de pays » ouvre le hub de n'importe quel pays. Votre pays de résidence ne change pas pour autant : « Revenir à mon pays » vous ramène au vôtre.",
+            "link": "Ouvrir Communautés"
+          },
+          "changer_residence": {
+            "q": "Comment changer mon pays de résidence ?",
+            "a": "Dans vos réglages, rubrique « Pays et visibilité », modifiez « Pays de résidence » puis enregistrez. Vous y choisissez aussi, champ par champ, qui voit votre ville et vos autres informations.",
+            "link": "Ouvrir mes réglages"
+          }
+        }
+      },
+      "pages": {
+        "title": "Pages et associations",
+        "questions": {
+          "trouver_suivre": {
+            "q": "Comment trouver et suivre une association ou une entreprise ?",
+            "a": "L'annuaire « Pages de la diaspora » se parcourt par nom, par pays ou par nature (associations, entreprises). Sur la fiche d'une page, « Suivre » vous donne son actualité dès que votre adhésion est déclarée ; vos pages suivies s'y retrouvent.",
+            "link": "Voir l'annuaire des pages"
+          },
+          "adherer": {
+            "q": "Suivre ou adhérer : quelle différence ?",
+            "a": "Suivre une page vous donne son actualité. Adhérer, c'est demander à rejoindre l'association avec « Devenir adhérent » : ses responsables acceptent ou non votre demande, et vous la suivez dans « Mes associations ». Adhérer sur DIASPORA est gratuit.",
+            "link": "Voir mes associations"
+          },
+          "inscrire": {
+            "q": "Comment inscrire mon association ou mon entreprise ?",
+            "a": "Ouvrez « Créer » puis « Inscrire une association » ou « Inscrire une entreprise ». L'inscription est réservée aux membres vérifiés ; la page paraît dans l'annuaire et dans le hub de son pays dès son inscription, avec le badge « Communauté ».",
+            "link": "Inscrire une organisation"
+          },
+          "verifier_page": {
+            "q": "Comment obtenir le badge « Vérifié » pour une page ?",
+            "a": "Un administrateur de la page choisit « Demander la vérification » ; si la page de votre organisation existe déjà sans vous, choisissez « Revendiquer cette page » sur sa fiche. Vous joignez des pièces, qui restent privées, et la modération rend une décision motivée ; vos demandes se suivent dans « Mes pages ».",
+            "link": "Ouvrir Mes pages"
+          }
+        }
+      },
+      "services": {
+        "title": "Services",
+        "questions": {
+          "trouver_service": {
+            "q": "Comment trouver un service ?",
+            "a": "Le catalogue « Services » réunit les offres des entreprises et des associations du réseau. Cherchez par mot, pays, ville, catégorie ou mode de prestation (présentiel ou à distance) ; la ville se saisit, aucune localisation n'est demandée.",
+            "link": "Parcourir les services"
+          },
+          "demander_service": {
+            "q": "Comment demander un service et suivre ma demande ?",
+            "a": "Sur l'offre, choisissez « Demander ce service », décrivez votre besoin et donnez vos disponibilités ; il faut une adhésion déclarée. La page vous fait une proposition, que vous acceptez ou non, et tout se suit dans « Mes demandes ».",
+            "link": "Voir mes demandes"
+          },
+          "paiement": {
+            "q": "Est-ce que je paie quelque chose sur DIASPORA ?",
+            "a": "Non : aucun paiement ne passe par DIASPORA, qui met seulement en relation. Le tarif affiché est celui qu'annonce le professionnel, et vous convenez directement avec lui de sa prestation.",
+            "link": "Parcourir les services"
+          },
+          "proposer_services": {
+            "q": "Comment proposer mes services ?",
+            "a": "Les offres sont publiées au nom d'une page d'entreprise ou d'association. Si vous faites partie de l'équipe d'une page, vous gérez ses offres et ses demandes reçues dans « Mes pages ».",
+            "link": "Ouvrir Mes pages"
+          }
+        }
+      },
+      "messages": {
+        "title": "Messages",
+        "questions": {
+          "a_qui_ecrire": {
+            "q": "À qui puis-je écrire ?",
+            "a": "Une conversation se commence avec une de vos relations. Proposez d'abord la relation avec « Se connecter » sur le profil de la personne ; vos relations et vos demandes se retrouvent dans « Mes relations ».",
+            "link": "Ouvrir Mes relations"
+          },
+          "ecrire_indisponible": {
+            "q": "Pourquoi ne puis-je pas encore écrire ?",
+            "a": "Échanger demande une adhésion déclarée : un compte en attente lit, mais n'écrit pas encore. Obtenez un parrainage ou faites vérifier votre inscription consulaire.",
+            "link": "Ouvrir le parrainage"
+          },
+          "coordonnees": {
+            "q": "Mon adresse ou mon numéro sont-ils visibles ?",
+            "a": "Non : vos coordonnées ne sont jamais montrées aux autres membres, et l'on vous contacte seulement par la messagerie. Dans l'annuaire des membres, masqué par défaut, vous choisissez qui peut vous trouver.",
+            "link": "Régler l'annuaire"
+          },
+          "mise_en_relation": {
+            "q": "Qu'est-ce qu'une conversation de « mise en relation » ?",
+            "a": "Quand vous demandez un service, une conversation s'ouvre dans « Messages » avec la page concernée, qui y écrit en premier. N'y donnez pas d'adresse exacte : un quartier ou un lieu public suffit.",
+            "link": "Ouvrir Messages"
+          }
+        }
+      },
+      "donnees": {
+        "title": "Mes données",
+        "questions": {
+          "exporter": {
+            "q": "Comment télécharger mes données ?",
+            "a": "Dans « Mes données », « Télécharger mes données » prépare un fichier de ce que votre compte ANTSIA conserve à votre sujet, dans tous ses réseaux. Il ne contient que vos propres données ; il est assemblé dans votre navigateur, puis enregistré sur votre appareil.",
+            "link": "Ouvrir Mes données"
+          },
+          "effacer": {
+            "q": "Comment effacer mon compte ?",
+            "a": "« Effacer mon compte », dans « Mes données », vise tout votre compte ANTSIA, dans tous ses réseaux, DIASPORA compris. Rien n'est effacé tout de suite : la date de début s'affiche, et vous pouvez annuler d'ici là depuis la même page ; ensuite, l'effacement est définitif.",
+            "link": "Ouvrir Mes données"
+          },
+          "consentements": {
+            "q": "Où voir et retirer mes consentements ?",
+            "a": "La rubrique « Consentements » de vos réglages liste chacun d'eux avec sa date et la version du texte accepté. Ceux qui se règlent ici se retirent d'un interrupteur, et chaque modification est horodatée.",
+            "link": "Gérer mes consentements"
+          },
+          "quitter": {
+            "q": "Puis-je quitter DIASPORA sans effacer mon compte ?",
+            "a": "Oui : « Quitter DIASPORA », sous vos consentements, met fin à votre seule adhésion à DIASPORA. Votre compte, votre profil commun et votre adhésion à ANTSIA restent ; vous pourrez revenir, et un nouveau parrainage pourra être nécessaire.",
+            "link": "Gérer mes consentements"
+          }
+        }
+      },
+      "signalements": {
+        "title": "Signalements",
+        "questions": {
+          "signaler": {
+            "q": "Comment signaler un contenu ?",
+            "a": "Ouvrez « Plus d'actions » sur le contenu (publication, commentaire, profil…), choisissez de le signaler et indiquez un motif. Le contenu est aussitôt masqué pour vous, la modération l'examine et son auteur ne sait pas qui l'a signalé. Un signalement n'alerte pas les secours : en cas de danger, contactez les secours du pays où vous vous trouvez.",
+            "link": "Lire les règles de la communauté"
+          },
+          "suivre_signalements": {
+            "q": "Où suivre mes signalements ?",
+            "a": "« Mes signalements », dans « Mes données », montre chaque signalement que vous avez transmis : accusé de réception, échéance et décision. L'accusé de réception et la décision arrivent aussi dans vos notifications.",
+            "link": "Voir mes signalements"
+          },
+          "recours": {
+            "q": "Une mesure me concerne : comment la contester ?",
+            "a": "« Décisions de modération », dans « Mes données », liste les mesures prises sur vos contenus ou sur votre compte, avec leur motif. Quand un recours est proposé, « Contester cette décision » l'envoie, motivé, à une autre personne que celle qui a décidé ; la réponse s'affiche au même endroit.",
+            "link": "Voir mes décisions"
+          },
+          "suspension": {
+            "q": "Mon compte est suspendu : que faire ?",
+            "a": "Pendant une suspension, vous ne pouvez plus publier. « Mes données » reste ouverte : vous y lisez la décision et son motif, et vous pouvez y faire recours.",
+            "link": "Ouvrir Mes données"
+          }
+        }
+      }
+    },
+    "title": "Aide",
+    "lead": "Les réponses aux questions les plus fréquentes, chacune avec le lien vers l'écran qui en parle.",
+    "list": "Thèmes de l'aide",
+    "detail": "Réponses",
+    "all": "Tous les thèmes",
+    "problem": {
+      "title": "Signaler un problème technique",
+      "body": "Un écran ne s'affiche pas, un bouton ne répond pas ? Écrivez à l'éditeur depuis la page Contact. Joignez l'adresse de la page concernée et la version ci-dessous ; n'y mettez aucun mot de passe ni aucun code reçu.",
+      "version": "Version servie : {{version}}",
+      "contact": "Écrire à l'éditeur"
+    }
+  },
+  "nav": {
+    "help": "Aide"
+  },
+  "featureClosed": {
+    "title": "Cette rubrique n'est pas encore ouverte.",
+    "body": "Elle n'est pas encore ouverte sur DIASPORA. Les autres rubriques restent à votre disposition."
+  }
+}

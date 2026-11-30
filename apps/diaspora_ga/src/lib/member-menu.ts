@@ -33,6 +33,7 @@ export const MEMBER_MENU_HREFS: { readonly [Key in Exclude<MemberMenuRouteKey, "
   terms: () => routes.terms(),
   communityRules: () => routes.communityRules(),
   contact: () => routes.contact(),
+  help: () => routes.help(),
   charte: () => routes.charte(),
   newStory: () => routes.newStory(),
 }

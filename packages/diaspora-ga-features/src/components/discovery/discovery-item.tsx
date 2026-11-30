@@ -130,7 +130,7 @@ function FullItem(props: DiscoveryItemProps) {
           aria-expanded={expanded}
           aria-controls={panelId}
           onClick={() => setExpanded((value) => !value)}
-          className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-md px-3 text-sm font-semibold text-primary hover:bg-muted focus-visible:shadow-focus"
+          className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-pill px-3 text-sm font-semibold text-primary hover:bg-muted focus-visible:shadow-focus"
         >
           {expanded ? <ChevronUpIcon className="size-4" aria-hidden /> : <ChevronDownIcon className="size-4" aria-hidden />}
           {t(expanded ? "discovery.item.collapse" : "discovery.item.expand")}

@@ -68,7 +68,7 @@ describe("menu des membres — le socle, modules tous fermés", () => {
     expect(ids(closed.personal)).toEqual(["relations", "bookmarks", "sponsor"])
     // C-01 : quatre entrées au menu du compte ; les entrées personnelles sont les cartes de « Mon espace ».
     expect(ids(closed.account)).toEqual(["profile", "settings", "mySpace", "myData"])
-    expect(ids(closed.information)).toEqual(["legalNotice", "privacy", "terms", "communityRules", "contact", "charte"])
+    expect(ids(closed.information)).toEqual(["help", "legalNotice", "privacy", "terms", "communityRules", "contact", "charte"])
     // Le live n'est pas un module : le direct ouvert par le code (CH-817), il reste au socle, en tête.
     expect(ids(closed.create)).toEqual(["live", "story"])
   })

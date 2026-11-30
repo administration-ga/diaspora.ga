@@ -23,6 +23,7 @@ import { type ReactNode, useId, useRef, useState } from "react"
 import { toast } from "sonner"
 
 import { AppShell } from "@/components/app-shell"
+import { Retryable } from "@/components/retryable"
 import { Gate } from "@/components/gate"
 import { IcomIsland, useEngineNetwork, useIcomState, useWriteTo } from "@/components/icom"
 import { ProfileAlbums } from "@/components/profile-albums"
@@ -39,18 +40,19 @@ import { routes } from "@/lib/routes"
 export function ProfileScreen(props: { handle: string }) {
   return (
     <Gate require="member">
-      {(session) =>
-        session.membership ? (
-          <AppShell membership={session.membership}>
-            <Profile handle={props.handle} membership={session.membership} />
+      {(session) => {
+        const membership = session.membership
+        return membership ? (
+          <AppShell membership={membership}>
+            <Retryable>{(retry) => <Profile handle={props.handle} membership={membership} retry={retry} />}</Retryable>
           </AppShell>
         ) : null
-      }
+      }}
     </Gate>
   )
 }
 
-function Profile(props: { handle: string; membership: MembershipView }) {
+function Profile(props: { handle: string; membership: MembershipView; retry: () => void }) {
   const { t, locale } = useDiasporaGaT()
   const searchParams = useSearchParams()
   const profile = useProfile(props.handle.replace(/^@/, "").toLowerCase())
@@ -65,7 +67,7 @@ function Profile(props: { handle: string; membership: MembershipView }) {
     <Card role="alert" className="flex flex-col items-start gap-3 p-4">
       <h1 className="font-display text-2xl font-bold">{t("profile.errorTitle")}</h1>
       <p className="text-sm text-muted-foreground">{t("profile.errorBody")}</p>
-      <Button variant="outline" onClick={() => window.location.reload()}>{t("profile.reload")}</Button>
+      <Button variant="outline" onClick={props.retry}>{t("profile.reload")}</Button>
     </Card>
   )
   if (profile.status !== "ready") return <Skeleton className="h-72 w-full rounded-xl" />

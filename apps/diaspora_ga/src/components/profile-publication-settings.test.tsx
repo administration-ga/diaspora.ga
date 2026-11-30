@@ -133,7 +133,7 @@ describe("ProfilePublicationSettings — profil commun et commandes personnelles
     expect(mocks.republish).not.toHaveBeenCalled()
   })
 
-  it("le chargement n'offre aucune commande ; une erreur reste générique et se recharge réellement", () => {
+  it("le chargement n'offre aucune commande ; une erreur reste générique et se relance sans recharger la page", () => {
     mocks.profile = { status: "loading" }
     const view = render(tree())
     expect(screen.getByRole("status")).toHaveTextContent(normalizeText(t("common.pleaseWait")))
@@ -143,11 +143,13 @@ describe("ProfilePublicationSettings — profil commun et commandes personnelles
     view.rerender(tree())
     expect(screen.getByRole("alert")).toHaveTextContent(normalizeText(t("settings.profilePublication.loadError")))
     expect(screen.queryByText(/diagnostic personnel/)).not.toBeInTheDocument()
-    vi.stubGlobal("window", new Proxy(window, {
-      get(target, property) { return property === "location" ? { reload: mocks.reload } : Reflect.get(target, property, target) },
-    }))
+    // UX-09 : « Réessayer » relance la lecture (un nouvel abonnement), jamais un rechargement de la page.
+    const reads = mocks.read.mock.calls.length
+    mocks.profile = { status: "ready", data: own }
     fireEvent.click(screen.getByRole("button", { name: t("settings.profilePublication.reload") }))
-    expect(mocks.reload).toHaveBeenCalledOnce()
+    expect(mocks.read.mock.calls.length).toBeGreaterThan(reads)
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
+    expect(mocks.reload).not.toHaveBeenCalled()
     expect(mocks.setPrivacy).not.toHaveBeenCalled()
   })
 

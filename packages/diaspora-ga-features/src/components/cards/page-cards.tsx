@@ -54,7 +54,7 @@ function PageCardFrame(props: { page: PageView; kindLabel: ReactNode; className?
           ) : null}
           <Link
             href={routes.page(page.handle)}
-            className="inline-flex min-h-10 items-center gap-1 rounded-md px-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:shadow-focus"
+            className="inline-flex min-h-10 items-center gap-1 rounded-pill px-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:shadow-focus"
           >
             {t("page.see")}
             <span className="sr-only">{page.name}</span>

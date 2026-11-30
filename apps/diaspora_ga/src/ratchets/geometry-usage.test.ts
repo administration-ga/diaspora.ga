@@ -60,7 +60,8 @@ describe("angles de la charte v4 — usage dans les primitives", () => {
   it("les puces lisent l'angle des puces (10) : aucune puce sur fond de puce ne reprend 4 px, les constantes « chip » lisent rounded-chip", () => {
     const offenders = sources.filter((file) => file.text.includes("rounded-[var(--radius-xs)] bg-[var(--esp-neutral-chip)]") && !file.path.endsWith("charte-screen.tsx")).map((file) => file.path)
     expect(offenders).toEqual([])
-    for (const path of ["apps/diaspora_ga/src/components/job-parts.tsx", "apps/diaspora_ga/src/components/arrival-kit-parts.tsx", "apps/diaspora_ga/src/components/mutual-aid-parts.tsx", "packages/diaspora-ga-features/src/components/cards/community-cards.tsx"]) {
+    // Les étiquettes de 11 px des cartes de communauté sont des badges (6), décision du 30/11 : hors de cette liste.
+    for (const path of ["apps/diaspora_ga/src/components/job-parts.tsx", "apps/diaspora_ga/src/components/arrival-kit-parts.tsx", "apps/diaspora_ga/src/components/mutual-aid-parts.tsx"]) {
       expect(read(path), path).toMatch(/const chip(Class)? = "[^"]*\brounded-chip\b/)
     }
   })
@@ -68,11 +69,29 @@ describe("angles de la charte v4 — usage dans les primitives", () => {
   it("les petites étiquettes de 11 px des cartes lisent l'angle des badges (6), décision du propriétaire du 30/11 (« Badge, 6 px »)", () => {
     const offenders = sources.flatMap((file) =>
       file.text.split("\n").map((line, index) => ({ line, at: `${file.path}:${index + 1}` }))
-        .filter(({ line }) => line.includes("text-[11px]") && line.includes("rounded-[var(--radius-xs)]")),
+        .filter(({ line }) => line.includes("text-[11px]") && (line.includes("rounded-[var(--radius-xs)]") || /\brounded-chip\b/.test(line))),
     ).map(({ at }) => at)
     expect(offenders).toEqual([])
+    expect(read("packages/diaspora-ga-features/src/components/cards/community-cards.tsx")).toMatch(/const chip = "rounded-badge\b/)
     const event = read("packages/diaspora-ga-features/src/components/cards/event-card.tsx")
     expect(event.match(/rounded-badge/g)?.length ?? 0).toBeGreaterThanOrEqual(3)
+  })
+
+  it("un bouton à libellé fait à la main a la forme des boutons de la charte : la pilule (décision du 30/11, « Boutons faits à la main : comme la charte aussi »)", () => {
+    // Un bouton fait à la main : une balise de bouton ou de lien, en ligne, avec sa marge et son fond au survol.
+    // Les lignes de menu et de sommaire (`flex`, pleine largeur) et les cartes cliquables n'en sont pas.
+    const tags = /<(button|a|Link|NextLink|DropdownMenu\.Trigger)\b/g
+    const offenders: string[] = []
+    for (const file of productSources([".tsx"], ["apps/diaspora_ga/src", "apps/admin_diaspora_ga/src", "packages/diaspora-ga-features/src"])) {
+      for (const match of file.text.matchAll(tags)) {
+        const opening = file.text.slice(match.index, file.text.indexOf(">", file.text.indexOf("className", match.index) + 1) + 1 || undefined).slice(0, 1500)
+        if (!/\binline-flex\b/.test(opening) || !/\bpx-[\d.]+\b/.test(opening) || !/\bhover:bg-/.test(opening)) continue
+        if (/\b(w-full|flex-col)\b/.test(opening)) continue
+        if (/\brounded-(pill|full|fab)\b/.test(opening)) continue
+        offenders.push(`${file.path}:${file.text.slice(0, match.index).split("\n").length}`)
+      }
+    }
+    expect(offenders).toEqual([])
   })
 
   // La case à cocher (4 px) et l'échantillon de la page charte gardent leur angle propre : hors du motif des champs.

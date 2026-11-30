@@ -201,6 +201,11 @@
   animation-delay: calc(var(--dg-stagger-step) * var(--dg-stagger-index, 0));
 }
 
+/* Une feuille (bas d'écran ou panneau centré) entre en 220 ms, comme son voile (charte §9). */
+@utility animate-sheet {
+  animation: dg-rise var(--dg-duration-base) var(--dg-ease-out) both;
+}
+
 /* C-02 : durées de transition lues dans les jetons de la charte, jamais écrites en dur
    (cliquet `motion-tokens`) ; le mouvement réduit les ramène à zéro. */
 @utility duration-fast {

@@ -21,6 +21,9 @@ export default async function NotFound() {
         <NextLink href={routes.home()} className={linkClass}>
           {t("notFound.back")}
         </NextLink>
+        <NextLink href={routes.help()} className={linkClass}>
+          {t("nav.help")}
+        </NextLink>
       </div>
     </main>
   )
