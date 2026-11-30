@@ -25,10 +25,12 @@ const mocks = vi.hoisted(() => ({
   direct: vi.fn(),
   /** La mise en page demandée à la coque (`stream` par défaut). */
   shell: vi.fn(),
+  replace: vi.fn(),
+  dock: { reattach: vi.fn(), back: vi.fn(), openCompose: vi.fn(), openComposeGroupe: vi.fn(), openChat: vi.fn(), openGroupe: vi.fn(), openDraft: vi.fn(), setOpen: vi.fn() },
 }))
 
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({}),
+  useRouter: () => ({ replace: mocks.replace }),
   usePathname: () => "/actus",
   useSearchParams: () => new URLSearchParams(),
   useParams: () => ({}),
@@ -53,7 +55,7 @@ vi.mock("@/components/app-shell", () => ({
 vi.mock("@antsia/social-features/shell", () => ({ CommunicationShell: () => null }))
 vi.mock("@antsia/social-features/messagerie", () => ({
   conversationHref: vi.fn(),
-  dockStore: {},
+  dockStore: mocks.dock,
   draftKey: vi.fn(),
   MessagesRoute: (props: MessagesRouteTarget) => {
     mocks.messages(props)
@@ -160,7 +162,7 @@ describe("Les statuts en pages — lecture et création distinctes", () => {
     if (state === "suspendue") mocks.membership = { ...membership, status: state, canPublish: false }
     render(storiesTree(true))
 
-    expect(screen.getByRole("heading", { level: 1, name: "Statuts" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { level: 1, name: "Actus" })).toBeInTheDocument()
     expect(screen.getByText("Messagerie indisponible")).toBeInTheDocument()
     expect(mocks.viewer).not.toHaveBeenCalled()
   })
@@ -234,6 +236,37 @@ describe("Les statuts en pages — lecture et création distinctes", () => {
     expect(screen.getByRole("group", { name: "Messagerie du moteur" })).toBeInTheDocument()
     // CC-6 : la messagerie reçoit aussi nos conversations de mise en relation.
     expect(mocks.messages).toHaveBeenLastCalledWith({ compose: "personne", contextual: mocks.contextual })
+  })
+
+  /** Le rail droit affiché (≥ 1 280 px), comme le mesure `matchMedia` au bureau. */
+  function withRail(visible: boolean, run: () => void) {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({ matches: visible, media: query, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia
+    try {
+      run()
+    } finally {
+      window.matchMedia = original
+    }
+  }
+
+  it("C-04 : au bureau, rail affiché, l'adresse ouvre la carte iCom ANCRÉE puis rend le fil, sans l'aiguillage du moteur", () => {
+    withRail(true, () => {
+      render(messagesTree())
+      expect(screen.queryByRole("group", { name: "Messagerie du moteur" })).toBeNull()
+      expect(screen.getByRole("status")).toHaveTextContent("Ouverture de la messagerie")
+    })
+    expect(mocks.dock.reattach).toHaveBeenCalledOnce()
+    expect(mocks.dock.openCompose).toHaveBeenCalledOnce()
+    expect(mocks.dock.setOpen).toHaveBeenCalledWith(true)
+    expect(mocks.replace).toHaveBeenCalledWith("/fil", { scroll: false })
+  })
+
+  it("C-04 : rail retiré (moins de 1 280 px), l'aiguillage du moteur décide, comme avant", () => {
+    withRail(false, () => {
+      render(messagesTree())
+      expect(screen.getByRole("group", { name: "Messagerie du moteur" })).toBeInTheDocument()
+    })
+    expect(mocks.dock.reattach).not.toHaveBeenCalled()
   })
 })
 

@@ -73,3 +73,20 @@ au propriétaire.
 Vérification complète sous le verrou commun, du 30/11 0 h 10 à 0 h 32 (heure de Paris) : moteur `c9874669` et
 application `deac67c`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
 fichiers suivis). Couple inscrit à `engine-compat.json`.
+
+## Suite de la vague 1 — C-04 et N-07 (30/11/2026)
+
+Lots confirmés par le propriétaire le 30/11 (« Oui, poursuis »). Commits `c3ac187` (C-04) et `0f8f3f5` (N-07) sur
+la branche `vague-1/suite-coque`.
+
+- **C-04** : au bureau, rail droit affiché (≥ 1 280 px), une adresse de messagerie ouvre la carte iCom ANCRÉE au rail
+  puis rend le fil ; sans rail, comportement du moteur inchangé. Constat de départ (29/11, 1 440 px) : fenêtre
+  détachée de 385 × 836 px par-dessus le rail.
+- **N-07** : glossaire dans les surfaces du moteur (33 clés surchargées) — Messages, Discussions, Actus, Appels ;
+  test du glossaire.
+- N-10 abandonné (décision du propriétaire : déconnexion partout seulement) ; N-09 fait avec N-03 ; N-06 sans
+  objet (alias assumés).
+
+Vérification complète sous le verrou commun, fin le 30/11 à 7 h 25 (heure de Paris) : moteur `c9874669` et
+application `0f8f3f5`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
+fichiers suivis). Couple inscrit à `engine-compat.json`.

@@ -1,7 +1,7 @@
 {
   "sms": {
     "title": "SMS",
-    "messages": "iCom messages",
+    "messages": "Messages",
     "invite": "Invite a contact",
     "label": "Contact name",
     "pair": "Create invitation",

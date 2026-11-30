@@ -2,19 +2,21 @@
 
 import type { Id } from "@antsia/api/engine"
 import { DirectPage } from "@antsia/social-features/direct"
-import { MessagesRoute } from "@antsia/social-features/messagerie"
+import { dockStore, MessagesRoute } from "@antsia/social-features/messagerie"
 import { StoriesViewerPage } from "@antsia/social-features/stories"
 import { EmptyState } from "@diaspora-ga/features"
 import type { MembershipView } from "@diaspora-ga/features/data"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
 import { MessageCircleOffIcon } from "lucide-react"
-import { Suspense, type ReactNode } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { Suspense, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react"
 
 import { AppShell } from "@/components/app-shell"
 import { useDiasporaGaContextualMessages } from "@/components/contextual-conversations"
 import { Gate, GateSkeleton } from "@/components/gate"
-import { IcomIsland, useEngineNetwork, useIcomState, type IcomOffReason } from "@/components/icom"
-import type { MessagesRouteTarget } from "@/lib/messages-route"
+import { IcomIsland, RAIL_VISIBLE_QUERY, useEngineNetwork, useIcomState, type IcomOffReason } from "@/components/icom"
+import { anchoredIcomIntent, type AnchoredIcomIntent, type MessagesRouteTarget } from "@/lib/messages-route"
+import { routes } from "@/lib/routes"
 
 // ═══════════════════════════════════════════════════════════════
 // iCom en pages (PD7) — la messagerie, les statuts et le direct du moteur
@@ -40,7 +42,71 @@ export function MessagesScreen(props: { route: MessagesRouteTarget }) {
 /** CC-6 : la messagerie du moteur avec nos conversations de mise en relation (filtre « Mises en relation », conversation en page). */
 function ContextualMessagesRoute(props: { route: MessagesRouteTarget }) {
   const contextual = useDiasporaGaContextualMessages()
+  const search = useSearchParams()
+  const railVisible = useRailVisible()
+  const intent = anchoredIcomIntent(props.route, new URLSearchParams(search.toString()))
+  // Avant la mesure de la fenêtre, rien : ni l'aiguillage du moteur (qui détacherait la carte), ni la carte ancrée.
+  if (railVisible === null) return null
+  if (railVisible && intent !== null) return <AnchoredIcomEntry intent={intent} />
   return <MessagesRoute {...props.route} contextual={contextual} />
+}
+
+/** Sans `matchMedia` (environnement sans mise en page), aucun rail : l'aiguillage du moteur décide. */
+const hasMatchMedia = () => typeof window.matchMedia === "function"
+
+function subscribeRail(onChange: () => void): () => void {
+  if (!hasMatchMedia()) return () => {}
+  const query = window.matchMedia(RAIL_VISIBLE_QUERY)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
+
+/** Le rail droit est-il affiché ? `null` tant que la page n'est pas mesurée (rendu serveur). */
+function useRailVisible(): boolean | null {
+  return useSyncExternalStore(subscribeRail, () => hasMatchMedia() && window.matchMedia(RAIL_VISIBLE_QUERY).matches, () => null)
+}
+
+/**
+ * C-04 (vague 1, 30/11/2026) : au bureau, rail affiché, l'adresse ouvre la carte iCom ANCRÉE dans le rail,
+ * sur la conversation ou le composeur demandé, puis rend le fil — la fenêtre détachée du moteur
+ * recouvrait le rail droit (constaté le 29/11 à 1 440 px). Les brouillons restent dans le magasin du moteur.
+ */
+function AnchoredIcomEntry(props: { intent: AnchoredIcomIntent }) {
+  const { t } = useDiasporaGaT()
+  const router = useRouter()
+  const opened = useRef(false)
+  useEffect(() => {
+    if (opened.current) return
+    opened.current = true
+    openAnchoredIcom(props.intent)
+    router.replace(routes.feed(), { scroll: false })
+  }, [props.intent, router])
+  return <p role="status" className="sr-only">{t("messages.openingDock")}</p>
+}
+
+function openAnchoredIcom(intent: AnchoredIcomIntent): void {
+  dockStore.reattach()
+  switch (intent.op) {
+    case "list":
+      dockStore.back()
+      break
+    case "compose":
+      dockStore.openCompose()
+      break
+    case "composeGroup":
+      dockStore.openComposeGroupe()
+      break
+    case "chat":
+      dockStore.openChat(intent.id)
+      break
+    case "group":
+      dockStore.openGroupe(intent.id)
+      break
+    case "draft":
+      dockStore.openDraft(intent.handle)
+      break
+  }
+  dockStore.setOpen(true)
 }
 
 /** `/actus` — le lecteur plein écran des statuts ; sur `…/nouvelle`, le composeur ouvert. */

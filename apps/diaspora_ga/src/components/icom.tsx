@@ -46,7 +46,8 @@ import { routes } from "@/lib/routes"
 export type { IcomNetwork, IcomOffReason, IcomState } from "@/lib/icom-state"
 
 /** Le palier `xl` où la coque montre son rail droit, donc la carte iCom ancrée (`xl:flex` d'`AppShell`). */
-const RAIL_VISIBLE_QUERY = "(min-width: 80rem)"
+/** Le rail droit est affiché (dès 1 280 px) : la carte iCom y vit ancrée. */
+export const RAIL_VISIBLE_QUERY = "(min-width: 80rem)"
 
 function CarrierSmsEntry() {
   const { t } = useDiasporaGaT()
