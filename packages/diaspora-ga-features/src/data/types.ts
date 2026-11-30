@@ -585,6 +585,10 @@ export const SERVICE_NOTIFICATION_KINDS = [
   "association_membership_declined",
   "association_membership_removed",
   "service_review_replied",
+  // IM-06 suite du moteur : la prise de contact avec une page — arrivée (équipe), acceptation et refus (demandeur).
+  "page_contact_received",
+  "page_contact_accepted",
+  "page_contact_declined",
 ] as const
 export type ServiceNotificationKind = (typeof SERVICE_NOTIFICATION_KINDS)[number]
 

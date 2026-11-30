@@ -16,7 +16,10 @@
       "association_membership_accepted": "Your membership request was accepted.",
       "association_membership_declined": "Your membership request was not accepted.",
       "association_membership_removed": "The officers of an association have ended your membership.",
-      "service_review_replied": "The page replied to your review."
+      "service_review_replied": "The page replied to your review.",
+      "page_contact_received": "Your page received a contact request.",
+      "page_contact_accepted": "The page accepted your contact request.",
+      "page_contact_declined": "The page declined your contact request."
     },
     "serviceLink": {
       "requester": "View request",
@@ -24,6 +27,8 @@
       "responsible": "View membership requests",
       "member": "View my associations"
     },
-    "serviceLinkPage": "View page"
+    "serviceLinkPage": "View page",
+    "openPageContacts": "View contact requests",
+    "openPageContact": "View the page"
   }
 }

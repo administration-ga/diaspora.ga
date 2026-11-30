@@ -9,7 +9,8 @@
       "diasporaKitResource": "Report abuse",
       "diasporaJobOffer": "Report the offer",
       "diasporaTalentProfile": "Report the profile",
-      "diasporaJobApplication": "Report the application"
+      "diasporaJobApplication": "Report the application",
+      "diasporaPageContact": "Report the message"
     },
     "title": {
       "diasporaAidQuestion": "Report this question",
@@ -20,7 +21,8 @@
       "diasporaKitResource": "Report abuse or false information",
       "diasporaJobOffer": "Report this job offer",
       "diasporaTalentProfile": "Report this talent profile",
-      "diasporaJobApplication": "Report this application"
+      "diasporaJobApplication": "Report this application",
+      "diasporaPageContact": "Report this contact request message"
     },
     "description": "Choose a reason. The content is hidden for you right away and the network's moderation team reviews it. Its author doesn't learn who reported it.",
     "descriptionDemo": "Choose a reason. The content is hidden for you right away, in this browser.",

@@ -29,6 +29,7 @@ export const BELL_DESTINATION_KINDS = [
   "myReports",
   "page",
   "pageTeam",
+  "pageContact",
   "associationGroup",
   "album",
   "agenda",
@@ -76,6 +77,11 @@ export const BELL_DESTINATIONS: Readonly<Record<NotificationKind, BellDestinatio
   association_membership_declined: "serviceNotice",
   association_membership_removed: "serviceNotice",
   service_review_replied: "serviceNotice",
+  // IM-06 suite du moteur : l'équipe ouvre l'onglet « Prises de contact » de la page ; le demandeur, la fiche de la page
+  // (l'état de sa prise de contact et, acceptée, l'entrée de la conversation y sont).
+  page_contact_received: "pageContact",
+  page_contact_accepted: "pageContact",
+  page_contact_declined: "pageContact",
   aid_answer_received: "communityNotice",
   aid_answer_retained: "communityNotice",
   aid_mission_signup: "communityNotice",
@@ -240,6 +246,12 @@ export function noticeLink(item: NoticeTarget, routes: FeatureRoutes): NoticeLin
       if (!handle) return null
       const href = routes.associationGroup?.(handle)
       return href ? { href, label: "bell.openAssociationGroup" } : { href: routes.page(handle), label: "bell.openPage" }
+    }
+    case "pageContact": {
+      const handle = item.serviceNotice?.pageHandle ?? null
+      if (handle === null) return null
+      const href = item.serviceNotice?.audience === "provider" ? routes.pageContacts?.(handle) : undefined
+      return href ? { href, label: "bell.openPageContacts" } : { href: routes.page(handle), label: "bell.openPageContact" }
     }
     case "pageTeam": {
       const handle = item.governancePageHandle
