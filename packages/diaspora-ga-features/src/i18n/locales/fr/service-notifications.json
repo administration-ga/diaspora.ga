@@ -16,7 +16,10 @@
       "association_membership_accepted": "Votre demande d’adhésion a été acceptée.",
       "association_membership_declined": "Votre demande d’adhésion n’a pas été retenue.",
       "association_membership_removed": "Les responsables d’une association ont mis fin à votre adhésion.",
-      "service_review_replied": "La page a répondu à votre avis."
+      "service_review_replied": "La page a répondu à votre avis.",
+      "page_contact_received": "Votre page a reçu une prise de contact.",
+      "page_contact_accepted": "Votre prise de contact a été acceptée par la page.",
+      "page_contact_declined": "Votre prise de contact n’a pas été retenue par la page."
     },
     "serviceLink": {
       "requester": "Voir la demande",
@@ -24,6 +27,8 @@
       "responsible": "Voir les demandes d’adhésion",
       "member": "Voir mes associations"
     },
-    "serviceLinkPage": "Voir la page"
+    "serviceLinkPage": "Voir la page",
+    "openPageContacts": "Voir les prises de contact",
+    "openPageContact": "Voir la page"
   }
 }

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 /**
  * AS-03 et AS-08 — le groupe d'une association au moteur : réouverture versionnée, mur au
- * format du fil, épingle relue avec sa garde, publication avec médias.
+ * format du fil, épingle relue avec sa garde, publication avec médias. antsia#182 : désépingler
+ * cite l'épingle lue. NP-14 : la sourdine des annonces de l'association.
  */
 import type { EngineAuthClient } from "@antsia/api/auth-client"
 import type { PublishMediaInput } from "@diaspora-ga/features/data"
@@ -30,6 +31,9 @@ const mocks = vi.hoisted(() => ({
   membership: undefined as unknown,
   queries: new Map<string, unknown>(),
   calls: [] as [string, unknown][],
+  /** Les réponses des lectures `useLoaded` (`useQueries`), par nom de fonction, et leurs arguments. */
+  loaded: new Map<string, unknown>(),
+  loadedArgs: [] as [string, unknown][],
 }))
 vi.mock("@antsia/api/hooks", () => ({
   useStableConvexAuth: () => mocks.auth,
@@ -47,7 +51,8 @@ vi.mock("convex/react", () => ({
     const name = getFunctionName(queries.value.query)
     if (name === "modules/networks/networks:getBySlug") return { value: mocks.network }
     if (name === "modules/diaspora/membership:myMembership") return { value: mocks.membership }
-    return {}
+    mocks.loadedArgs.push([name, queries.value.args])
+    return mocks.loaded.has(name) ? { value: mocks.loaded.get(name) } : {}
   },
 }))
 
@@ -106,6 +111,8 @@ beforeEach(() => {
   mocks.membership = { ...MEMBER }
   mocks.queries.clear()
   mocks.calls.length = 0
+  mocks.loaded.clear()
+  mocks.loadedArgs.length = 0
 })
 afterEach(cleanup)
 
@@ -159,7 +166,7 @@ describe("groupe d'une association — gestes au moteur (AS-03, AS-08)", () => {
     mutation.mockResolvedValueOnce({ postId: "post-groupe-2", created: true, moderation: "published" })
     expect(await groups.publish({ groupId: "group-1", body: "Photos de samedi.", idempotencyKey: "cle-media", media: [MEDIA] })).toEqual({ ok: true, value: { postId: "post-groupe-2", created: true, moderation: "published" } })
     expect(await wall.pin({ groupId: "group-1", postId: "post-groupe-2" })).toEqual({ ok: true, value: null })
-    expect(await wall.unpin("group-1")).toEqual({ ok: true, value: null })
+    expect(await wall.unpin({ groupId: "group-1", expectedPinnedPostId: "post-groupe-2" })).toEqual({ ok: true, value: null })
     expect(mutation.mock.calls.map(([ref, args]) => [getFunctionName(ref as never), args])).toEqual([
       ["modules/diaspora/associationGroups:reopenGroupForPage", { networkId: NETWORK, groupId: "group-1", expectedClosedAt: 42 }],
       ["modules/posts/posts:publish", {
@@ -167,7 +174,20 @@ describe("groupe d'une association — gestes au moteur (AS-03, AS-08)", () => {
         media: [{ storageId: "storage-photo", kind: "image", mimeType: "image/jpeg", sizeBytes: 1024, width: 800, height: 600, altText: "Le buffet de la rencontre" }],
       }],
       ["modules/thematicGroups/thematicGroups:pinGroupPost", { networkId: NETWORK, groupId: "group-1", postId: "post-groupe-2" }],
-      ["modules/thematicGroups/thematicGroups:unpinGroupPost", { networkId: NETWORK, groupId: "group-1" }],
+      // antsia#182 : le geste cite l'épingle lue.
+      ["modules/thematicGroups/thematicGroups:unpinGroupPost", { networkId: NETWORK, groupId: "group-1", expectedPinnedPostId: "post-groupe-2" }],
+    ])
+  })
+
+  it("antsia#182 : une épingle changée entre-temps se dit « l'épingle a changé » ; rien d'autre n'est inventé", async () => {
+    const { wall, mutation } = setup()
+    mutation.mockRejectedValueOnce(new ConvexError({ code: "conflict" }))
+    expect(await wall.unpin({ groupId: "group-1", expectedPinnedPostId: "post-groupe-1" })).toEqual({ ok: false, code: "association_group_pin_changed" })
+    mutation.mockRejectedValueOnce(new ConvexError({ code: "notFound" }))
+    expect(await wall.unpin({ groupId: "group-1", expectedPinnedPostId: null })).toEqual({ ok: false, code: "not_found" })
+    expect(mutation.mock.calls.map(([, args]) => args)).toEqual([
+      { networkId: NETWORK, groupId: "group-1", expectedPinnedPostId: "post-groupe-1" },
+      { networkId: NETWORK, groupId: "group-1", expectedPinnedPostId: null },
     ])
   })
 
@@ -177,5 +197,36 @@ describe("groupe d'une association — gestes au moteur (AS-03, AS-08)", () => {
     expect(await groups.reopen({ groupId: "group-1", expectedClosedAt: 42 })).toEqual({ ok: false, code: "association_group_changed" })
     mutation.mockRejectedValueOnce(new ConvexError({ code: "notFound" }))
     expect(await groups.reopen({ groupId: "group-1", expectedClosedAt: 42 })).toEqual({ ok: false, code: "not_found" })
+  })
+})
+
+describe("NP-14 — sourdine des annonces de l'association au moteur", () => {
+  const MUTE = "modules/diaspora/associationAnnouncements:announcementMute"
+  const MUTES = "modules/diaspora/associationAnnouncements:myAnnouncementMutes"
+
+  it("lit la sourdine du groupe, liste mes associations en sourdine (nom et adresse seuls), coupe et rétablit par la page", async () => {
+    const { groups, mutation } = setup()
+    const announcements = groups.announcements
+    if (!announcements?.useMute || !announcements.setMute || !announcements.useMutedAssociations) throw new Error("Sourdine absente de l'adaptateur")
+    const { useMute, useMutedAssociations, setMute } = announcements
+    mocks.loaded.set(MUTE, { canMute: true, muted: true })
+    const mute = renderHook(() => useMute("group-1"))
+    expect(mute.result.current).toEqual({ status: "ready", data: { canMute: true, muted: true } })
+    expect([...mocks.loadedArgs].reverse().find(([name]) => name === MUTE)?.[1]).toEqual({ networkId: NETWORK, groupId: "group-1" })
+    mocks.loaded.set(MUTES, {
+      page: [{ pageId: "page-1", mutedAt: 42, page: { pageId: "page-1", handle: "amicale-lyon", name: "Amicale de Lyon", ownerKind: "association", trust: "community", avatarUrl: null } }, { pageId: "page-2", mutedAt: 41, page: null }],
+      isDone: false, continueCursor: "curseur-2",
+    })
+    const muted = renderHook(() => useMutedAssociations(null))
+    expect(muted.result.current).toEqual({ status: "ready", data: {
+      items: [{ pageId: "page-1", mutedAt: 42, page: { name: "Amicale de Lyon", handle: "amicale-lyon" } }, { pageId: "page-2", mutedAt: 41, page: null }],
+      continueCursor: "curseur-2", isDone: false,
+    } })
+    expect([...mocks.loadedArgs].reverse().find(([name]) => name === MUTES)?.[1]).toEqual({ networkId: NETWORK, paginationOpts: { cursor: null, numItems: 20 } })
+    mutation.mockResolvedValueOnce({ muted: false })
+    expect(await setMute({ pageId: "page-1", muted: false })).toEqual({ ok: true, value: { muted: false } })
+    expect(mutation.mock.calls.map(([ref, args]) => [getFunctionName(ref as never), args])).toEqual([
+      ["modules/diaspora/associationAnnouncements:setAnnouncementMute", { networkId: NETWORK, pageId: "page-1", muted: false }],
+    ])
   })
 })

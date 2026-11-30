@@ -25,6 +25,8 @@ export interface FeatureRoutes {
   pageDecisions?(handle: string): string
   /** AS-10 du moteur : l'onglet « Équipe » de la gestion d'une page (avis d'un changement de rôle), droits relus à l'ouverture. */
   pageTeam?(handle: string): string
+  /** IM-06 suite du moteur : l'onglet « Prises de contact » de la gestion d'une page (avis d'une prise de contact reçue), droits relus à l'ouverture. */
+  pageContacts?(handle: string): string
   /** AS-09 du moteur : le groupe d'une association (avis d'une annonce aux adhérents), droits relus à l'ouverture. */
   associationGroup?(handle: string): string
   /** Accusé de réception et avis de décision d'un signalement (cloche, SU01d) : « Mes signalements ». */

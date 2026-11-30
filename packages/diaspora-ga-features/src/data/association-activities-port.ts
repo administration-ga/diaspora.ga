@@ -22,6 +22,8 @@ export const ASSOCIATION_ACTIVITY_ERROR_CODES = [
   "association_event_gallery_not_open", "association_event_gallery_media_required",
   // AS-09 : deux annonces aux adhérents par semaine et par association au plus.
   "association_announcement_limit",
+  // antsia#182 : l'épingle du groupe a changé depuis sa lecture (un autre animateur l'a déplacée ou retirée).
+  "association_group_pin_changed",
 ] as const
 
 /**
@@ -82,7 +84,11 @@ export interface AssociationGroupWallCapability {
   usePinned(groupId: string): PagePinnedQuery
   /** Épingler une publication du groupe : qui anime le groupe (responsable, animateur). */
   pin(input: { readonly groupId: string; readonly postId: string }): Promise<ActionResult>
-  unpin(groupId: string): Promise<ActionResult>
+  /**
+   * Désépingler, en citant l'épingle LUE (antsia#182) : si un autre animateur l'a changée entre-temps,
+   * le fournisseur refuse (`association_group_pin_changed`) sans rien retirer.
+   */
+  unpin(input: { readonly groupId: string; readonly expectedPinnedPostId: string | null }): Promise<ActionResult>
 }
 
 /** AS-09 : ce que devient une annonce aux adhérents — publiée et annoncée, ou retenue par la relecture. */
@@ -94,6 +100,22 @@ export interface AssociationAnnouncementResult {
   readonly announced: boolean
 }
 
+/** NP-14 : la sourdine des annonces de l'association d'un groupe, pour le lecteur. */
+export interface AssociationAnnouncementMuteView {
+  /** Le lecteur est adhérent du groupe : les annonces le préviennent, il peut les couper. */
+  readonly canMute: boolean
+  /** Il a coupé les annonces de cette association. */
+  readonly muted: boolean
+}
+
+/** NP-14 : une association dont j'ai coupé les annonces (ligne des réglages des avis). */
+export interface MutedAssociationView {
+  readonly pageId: string
+  readonly mutedAt: number
+  /** La carte publique de l'association ; `null` quand elle ne se lit plus d'ici (la sourdine se rétablit quand même). */
+  readonly page: { readonly name: string; readonly handle: string } | null
+}
+
 /**
  * AS-09 (administration-ga/antsia#179) : « Annoncer aux adhérents ». Le bureau (signataire vivant
  * de la page, membre du groupe) écrit une fois dans le groupe ; chaque adhérent entré dans le groupe
@@ -103,6 +125,15 @@ export interface AssociationAnnouncementsCapability {
   /** Le lecteur peut-il annoncer ? (mêmes gardes que le fournisseur ; aucun quota révélé). */
   useStanding(groupId: string): Loadable<{ readonly canAnnounce: boolean }>
   announce(input: { readonly groupId: string; readonly body: string; readonly idempotencyKey: string }): Promise<ActionResult<AssociationAnnouncementResult>>
+  /**
+   * NP-14 (sourdine par association) : un adhérent coupe les annonces d'UNE association, sans couper
+   * ses autres avis ni quitter le groupe. Facultatif : sans lui, ni geste ni ligne de réglage.
+   */
+  useMute?(groupId: string): Loadable<AssociationAnnouncementMuteView>
+  /** NP-14 : couper (`muted: true`) ou rétablir les annonces d'une association, pour soi ; idempotent. */
+  setMute?(input: { readonly pageId: string; readonly muted: boolean }): Promise<ActionResult<{ readonly muted: boolean }>>
+  /** NP-14 : mes associations en sourdine, les plus récentes d'abord, par fenêtre (`cursor` : `null` pour la première). */
+  useMutedAssociations?(cursor: string | null): Loadable<AssociationActivityPage<MutedAssociationView>>
 }
 
 export interface AssociationGroupsCapability {

@@ -9,6 +9,8 @@
  * inscrits et aux personnes en attente, et l'avis « place confirmée » à la
  * personne promue, sont SIMULÉS dans la cloche du magasin commun
  * (`notifySystem`), jamais à l'auteur du geste — l'écran le dit.
+ * NP-14 : la sourdine des annonces d'une association est un choix de la personne, gardé dans ce
+ * navigateur ; la démonstration ne prévient de toute façon personne d'une annonce.
  */
 import { isProfilePublished, PERSONAL_POST_MAX_LENGTH } from "@antsia/social-domain/content"
 import { assertPersonalEventDescription, assertPersonalEventLocation, assertPersonalEventTimeZone, assertPersonalEventTitle, assertPersonalEventWindow } from "@antsia/social-domain/events"
@@ -29,6 +31,8 @@ import {
   type AssociationGroupsCapability,
   type AssociationGroupPostView,
   type AssociationGroupView,
+  type AssociationAnnouncementMuteView,
+  type MutedAssociationView,
   type CountryEventsPage,
   type CountryEventView,
   countryEventsPageSize,
@@ -51,6 +55,8 @@ type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">
 type Moderation = AssociationGroupPostView["moderation"]
 interface GroupRow { readonly id: string; readonly pageId: string; readonly name: string; readonly createdById: string; readonly idempotencyKey: string; readonly closedAt: number | null; readonly createdAt: number }
 interface GroupMemberRow { readonly groupId: string; readonly personId: string; readonly leftAt: number | null }
+/** NP-14 : une association dont la personne a coupé les annonces. */
+interface AnnouncementMuteRow { readonly personId: string; readonly pageId: string; readonly createdAt: number }
 interface PostRow { readonly id: string; readonly groupId: string; readonly authorId: string; readonly body: string; readonly idempotencyKey: string; readonly moderation: Moderation; readonly createdAt: number; readonly removedAt: number | null }
 interface EventRow extends AssociationEventInput { readonly id: string; readonly idempotencyKey: string; readonly status: "scheduled" | "cancelled"; readonly version: number; readonly moderation: Moderation; readonly createdAt: number; readonly updatedAt?: number; readonly cancelledAt?: number | null; readonly capacity: number | null; readonly registrationClosesAt: number | null; readonly cancellationReason?: AssociationEventCancellationReason | null }
 interface GalleryRow { readonly id: string; readonly eventId: string; readonly body: string; readonly media: readonly DemoMedia[]; readonly mediaKey: string; readonly createdAt: number; readonly idempotencyKey: string; readonly removedAt?: number | null; readonly moderation: Moderation }
@@ -80,13 +86,14 @@ export interface DemoAssociationActivitiesState {
   readonly events: readonly EventRow[]
   readonly registrations: readonly RegistrationRow[]
   readonly gallery: readonly GalleryRow[]
+  readonly announcementMutes: readonly AnnouncementMuteRow[]
 }
 export interface DemoAssociationActivitiesDeps {
   readonly associations: Pick<DemoAssociationsContext, "membershipOf" | "subscribe" | "getVersion">
   readonly teams?: ReturnType<typeof demoPageAdminContext>
   readonly storage?: StorageLike | null
 }
-type StoredActivitiesState = Omit<DemoAssociationActivitiesState, "events" | "gallery"> & { readonly events: readonly (Omit<EventRow, "capacity" | "registrationClosesAt"> & { readonly capacity?: number | null; readonly registrationClosesAt?: number | null })[]; readonly gallery?: readonly GalleryRow[] }
+type StoredActivitiesState = Omit<DemoAssociationActivitiesState, "events" | "gallery" | "announcementMutes"> & { readonly events: readonly (Omit<EventRow, "capacity" | "registrationClosesAt"> & { readonly capacity?: number | null; readonly registrationClosesAt?: number | null })[]; readonly gallery?: readonly GalleryRow[]; readonly announcementMutes?: readonly AnnouncementMuteRow[] }
 const OK: ActionResult = { ok: true, value: null }
 const LOADING = { status: "loading" } as const
 const fail = (code: ActionErrorCode): ActionResult<never> => ({ ok: false, code })
@@ -114,11 +121,12 @@ function isState(value: unknown): value is StoredActivitiesState {
       && (row.attendanceExpiresAt === undefined || Number.isSafeInteger(row.attendanceExpiresAt)))
     && (value.gallery === undefined || Array.isArray(value.gallery) && value.gallery.every((row: unknown) => record(row) && typeof row.id === "string" && typeof row.eventId === "string" && typeof row.body === "string" && typeof row.mediaKey === "string" && typeof row.idempotencyKey === "string" && Number.isSafeInteger(row.createdAt) && moderation(row.moderation) && (row.removedAt === undefined || row.removedAt === null || Number.isSafeInteger(row.removedAt))
       && Array.isArray(row.media) && row.media.every((item: unknown) => record(item) && item.kind === "image" && typeof item.url === "string" && (item.altText === null || typeof item.altText === "string") && typeof item.width === "number" && typeof item.height === "number")))
+    && (value.announcementMutes === undefined || Array.isArray(value.announcementMutes) && value.announcementMutes.every((row: unknown) => record(row) && typeof row.personId === "string" && typeof row.pageId === "string" && Number.isSafeInteger(row.createdAt)))
 }
 /** Migration v1 en mémoire : conserver toutes les activités et les anciennes participations. */
 function migrateState(value: StoredActivitiesState): DemoAssociationActivitiesState {
   const sequence = value.registrations.reduce((next, row) => Math.max(next, (row.sequence ?? 0) + 1), value.sequence)
-  return { ...value, sequence, gallery: value.gallery ?? [], events: value.events.map((row) => ({ ...row, updatedAt: row.updatedAt ?? row.createdAt, cancelledAt: row.cancelledAt ?? null, capacity: row.capacity ?? null, registrationClosesAt: row.registrationClosesAt ?? null })) }
+  return { ...value, sequence, gallery: value.gallery ?? [], announcementMutes: value.announcementMutes ?? [], events: value.events.map((row) => ({ ...row, updatedAt: row.updatedAt ?? row.createdAt, cancelledAt: row.cancelledAt ?? null, capacity: row.capacity ?? null, registrationClosesAt: row.registrationClosesAt ?? null })) }
 }
 function defaultStorage(): StorageLike | null {
   try { return typeof window === "undefined" ? null : window.localStorage } catch { return null }
@@ -149,7 +157,7 @@ export function createDemoAssociationActivities(store: DemoStore, deps: DemoAsso
   let state: DemoAssociationActivitiesState | null = null
   let version = 0
   const listeners = new Set<() => void>()
-  const empty = (seedCreatedAt: number): DemoAssociationActivitiesState => ({ version: 1, seedCreatedAt, sequence: 1, groups: [], members: [], posts: [], events: [], registrations: [], gallery: [] })
+  const empty = (seedCreatedAt: number): DemoAssociationActivitiesState => ({ version: 1, seedCreatedAt, sequence: 1, groups: [], members: [], posts: [], events: [], registrations: [], gallery: [], announcementMutes: [] })
   function current(): DemoAssociationActivitiesState {
     const seed = store.getState().createdAt
     if (state !== null) {
@@ -807,6 +815,51 @@ export function createDemoAssociationActivities(store: DemoStore, deps: DemoAsso
           if (published.value.created) announcedAt.set(group.pageId, [...(announcedAt.get(group.pageId) ?? []), store.now()])
           const moderation = published.value.moderation === "published" ? "published" : "pending_review"
           return { ok: true, value: { postId: published.value.postId, created: published.value.created, moderation, announced: false } }
+        },
+        // NP-14 : la sourdine, un choix de la personne gardé dans ce navigateur (aucune annonce n'y prévient personne).
+        useMute(groupId) {
+          const tick = useSnapshot()
+          return useMemo<Loadable<AssociationAnnouncementMuteView>>(() => {
+            if (tick === "") return LOADING
+            const code = refusal()
+            if (code) return failed(code)
+            const group = current().groups.find((row) => row.id === groupId)
+            if (!group || !pageOf(group.pageId)) return ready({ canMute: false, muted: false })
+            const muted = current().announcementMutes.some((row) => row.personId === viewerId() && row.pageId === group.pageId)
+            return ready({ canMute: group.closedAt === null && groupRole(group) !== null, muted })
+          }, [tick, groupId])
+        },
+        async setMute({ pageId, muted }) {
+          const code = refusal()
+          if (code) return fail(code)
+          const data = current()
+          const me = viewerId()
+          const existing = data.announcementMutes.some((row) => row.personId === me && row.pageId === pageId)
+          if (!muted) {
+            if (existing) commit({ ...data, announcementMutes: data.announcementMutes.filter((row) => !(row.personId === me && row.pageId === pageId)) })
+            return { ok: true, value: { muted: false } }
+          }
+          if (!pageOf(pageId)) return fail("not_found")
+          if (!existing) commit({ ...data, announcementMutes: [...data.announcementMutes, { personId: me, pageId, createdAt: store.now() }] })
+          return { ok: true, value: { muted: true } }
+        },
+        useMutedAssociations(cursor) {
+          const tick = useSnapshot()
+          return useMemo<Loadable<AssociationActivityPage<MutedAssociationView>>>(() => {
+            if (tick === "") return LOADING
+            const code = refusal()
+            if (code) return failed(code)
+            const rows = current().announcementMutes.filter((row) => row.personId === viewerId()).sort((a, b) => b.createdAt - a.createdAt)
+            const offset = cursor === null ? 0 : Number(cursor)
+            if (!Number.isSafeInteger(offset) || offset < 0) return failed("unknown")
+            const window = rows.slice(offset, offset + ASSOCIATION_ACTIVITY_PAGE_SIZE)
+            const next = offset + window.length
+            const items = window.map((row): MutedAssociationView => {
+              const page = pageOf(row.pageId)
+              return { pageId: row.pageId, mutedAt: row.createdAt, page: page ? { name: page.name, handle: page.handle } : null }
+            })
+            return ready({ items, continueCursor: next < rows.length ? String(next) : null, isDone: next >= rows.length })
+          }, [tick, cursor])
         },
       },
       async removePost({ groupId, postId }) {

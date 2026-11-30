@@ -60,6 +60,9 @@ import {
   UserXIcon,
   AtSignIcon,
   UserMinusIcon,
+  MailIcon,
+  MailCheckIcon,
+  MailXIcon,
 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -125,6 +128,10 @@ const KIND_ICONS: Readonly<Record<NotificationKind, LucideIcon>> = {
   association_membership_declined: UserRoundXIcon,
   association_membership_removed: UserMinusIcon,
   service_review_replied: MessageSquareReplyIcon,
+  // IM-06 suite : une prise de contact reçue par la page, acceptée ou déclinée.
+  page_contact_received: MailIcon,
+  page_contact_accepted: MailCheckIcon,
+  page_contact_declined: MailXIcon,
   // Vie communautaire (vague H : entraide, mentorat, emploi, kit d'arrivée).
   aid_answer_received: MessagesSquareIcon,
   aid_answer_retained: CircleCheckIcon,

@@ -9,7 +9,8 @@
       "diasporaKitResource": "Signaler un abus",
       "diasporaJobOffer": "Signaler l'offre",
       "diasporaTalentProfile": "Signaler le profil",
-      "diasporaJobApplication": "Signaler la candidature"
+      "diasporaJobApplication": "Signaler la candidature",
+      "diasporaPageContact": "Signaler le message"
     },
     "title": {
       "diasporaAidQuestion": "Signaler cette question",
@@ -20,7 +21,8 @@
       "diasporaKitResource": "Signaler un abus ou une fausse information",
       "diasporaJobOffer": "Signaler cette offre d'emploi",
       "diasporaTalentProfile": "Signaler ce profil de talent",
-      "diasporaJobApplication": "Signaler cette candidature"
+      "diasporaJobApplication": "Signaler cette candidature",
+      "diasporaPageContact": "Signaler ce message de prise de contact"
     },
     "description": "Choisissez un motif. Le contenu est aussitôt masqué pour vous et l'équipe de modération du réseau l'examine. Son auteur ne sait pas qui l'a signalé.",
     "descriptionDemo": "Choisissez un motif. Le contenu est aussitôt masqué pour vous, dans ce navigateur.",

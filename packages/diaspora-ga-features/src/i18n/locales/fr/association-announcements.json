@@ -8,6 +8,12 @@
       "submit": "Annoncer aux adhérents",
       "sent": "Annonce publiée : les adhérents du groupe sont prévenus.",
       "pending": "Votre annonce attend la relecture : les adhérents ne sont pas prévenus."
+    },
+    "mute": {
+      "mute": "Couper les annonces",
+      "unmute": "Rétablir les annonces",
+      "mutedToast": "Les annonces de cette association ne vous seront plus signalées. Vos autres avis ne changent pas.",
+      "unmutedToast": "Les annonces de cette association vous seront de nouveau signalées."
     }
   },
   "bell": {
@@ -21,5 +27,17 @@
   },
   "errors": {
     "association_announcement_limit": "Deux annonces par semaine au plus pour l’association : la prochaine sera possible dans quelques jours."
+  },
+  "settings": {
+    "announcementMutes": {
+      "title": "Annonces des associations",
+      "lead": "Les associations dont vous avez coupé les annonces. Vous restez dans leur groupe et vos autres avis ne changent pas.",
+      "unnamed": "Association qui ne se lit plus d’ici",
+      "since": "Coupées le {{date}}",
+      "restore": "Rétablir",
+      "restoreOf": "Rétablir les annonces {{name, de}}",
+      "restored": "Les annonces de cette association vous seront de nouveau signalées.",
+      "more": "Afficher plus"
+    }
   }
 }

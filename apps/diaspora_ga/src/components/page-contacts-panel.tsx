@@ -8,16 +8,20 @@
  * membre (il y a consenti), et les gestes que le serveur ouvre — accepter (la conversation s'ouvre,
  * la page y répond d'une seule voix), décliner par un motif fermé, clore. Le moteur relit le
  * signataire vivant à chaque lecture : qui ne signe plus pour la page lit l'onglet fermé.
+ * IM-06 suite : l'équipe signale un premier message abusif par le circuit de modération du réseau
+ * (nature `diasporaPageContact`) ; il est aussitôt masqué pour qui l'a signalé, et la modération
+ * décide (un message retiré décline la prise de contact encore en attente).
  */
 import { PAGE_CONTACT_DECLINE_REASONS, type PageContactDeclineReason } from "@diaspora-ga/domain"
 import { Button, Card, EmptyState, Skeleton } from "@diaspora-ga/features"
-import { usePageContacts, type PageContactsCapability, type PageContactView } from "@diaspora-ga/features/data"
+import { usePageContacts, type ContentReportTarget, type PageContactsCapability, type PageContactView } from "@diaspora-ga/features/data"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
 import { InboxIcon, UnplugIcon } from "lucide-react"
 import { useId, useState } from "react"
 import { toast } from "sonner"
 
 import { ObjectConversationEntry } from "@/components/contextual-conversations"
+import { ReportContentAction, ReportedContent } from "@/components/report-content-sheet"
 
 const selectClass = "h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus"
 
@@ -131,29 +135,33 @@ function PageContactCard(props: { readonly capability: PageContactsCapability; r
       setBusy(false)
     }
   }
+  const reportTarget: ContentReportTarget = { kind: "diasporaPageContact", id: contact.id }
   return (
-    <Card className="flex min-w-0 flex-col gap-2 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-semibold">{t("pageContacts.team.from", { name })}</p>
-        <span className="rounded-full bg-muted px-2 py-0.5 text-[12px] font-semibold">{t(`pageContacts.entry.state.${contact.status}`)}</span>
-      </div>
-      <p className="text-[13px] text-muted-foreground">{t(`pageContacts.reason.${contact.reason}`)}</p>
-      <p className="whitespace-pre-line break-words text-[15px]">{contact.message}</p>
-      {contact.status === "declined" && contact.declineReason !== null ? <p className="text-[13px]">{t("pageContacts.declinedWith", { reason: t(`pageContacts.declineReason.${contact.declineReason}`) })}</p> : null}
-      <div className="flex flex-wrap items-end gap-2">
-        <ObjectConversationEntry object={{ kind: "diasporaPageContact", id: contact.id }} phase={contact.status === "accepted" ? "open" : contact.acceptedAt !== null ? "closed" : "not_open"} />
-        {contact.actions.includes("accept") ? <Button size="sm" className="min-h-11" disabled={busy} onClick={() => void act("accept")}>{t("pageContacts.team.accept")}</Button> : null}
-        {contact.actions.includes("decline") ? (
-          <div className="flex flex-wrap items-end gap-2">
-            <label htmlFor={`${id}-motif`} className="sr-only">{t("pageContacts.team.declineReasonLabel")}</label>
-            <select id={`${id}-motif`} className={selectClass} value={declineReason} disabled={busy} onChange={(event) => setDeclineReason(event.target.value as PageContactDeclineReason)}>
-              {PAGE_CONTACT_DECLINE_REASONS.map((reason) => <option key={reason} value={reason}>{t(`pageContacts.declineReason.${reason}`)}</option>)}
-            </select>
-            <Button variant="outline" size="sm" className="min-h-11" disabled={busy} onClick={() => void act("decline")}>{t("pageContacts.team.decline")}</Button>
-          </div>
-        ) : null}
-        {contact.actions.includes("close") ? <Button variant="outline" size="sm" className="min-h-11" disabled={busy} onClick={() => void act("close")}>{t("pageContacts.team.close")}</Button> : null}
-      </div>
-    </Card>
+    <ReportedContent target={reportTarget}>
+      <Card className="flex min-w-0 flex-col gap-2 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-semibold">{t("pageContacts.team.from", { name })}</p>
+          <span className="rounded-full bg-muted px-2 py-0.5 text-[12px] font-semibold">{t(`pageContacts.entry.state.${contact.status}`)}</span>
+        </div>
+        <p className="text-[13px] text-muted-foreground">{t(`pageContacts.reason.${contact.reason}`)}</p>
+        <p className="whitespace-pre-line break-words text-[15px]">{contact.message}</p>
+        {contact.status === "declined" && contact.declineReason !== null ? <p className="text-[13px]">{t("pageContacts.declinedWith", { reason: t(`pageContacts.declineReason.${contact.declineReason}`) })}</p> : null}
+        <div className="flex flex-wrap items-end gap-2">
+          <ObjectConversationEntry object={{ kind: "diasporaPageContact", id: contact.id }} phase={contact.status === "accepted" ? "open" : contact.acceptedAt !== null ? "closed" : "not_open"} />
+          {contact.actions.includes("accept") ? <Button size="sm" className="min-h-11" disabled={busy} onClick={() => void act("accept")}>{t("pageContacts.team.accept")}</Button> : null}
+          {contact.actions.includes("decline") ? (
+            <div className="flex flex-wrap items-end gap-2">
+              <label htmlFor={`${id}-motif`} className="sr-only">{t("pageContacts.team.declineReasonLabel")}</label>
+              <select id={`${id}-motif`} className={selectClass} value={declineReason} disabled={busy} onChange={(event) => setDeclineReason(event.target.value as PageContactDeclineReason)}>
+                {PAGE_CONTACT_DECLINE_REASONS.map((reason) => <option key={reason} value={reason}>{t(`pageContacts.declineReason.${reason}`)}</option>)}
+              </select>
+              <Button variant="outline" size="sm" className="min-h-11" disabled={busy} onClick={() => void act("decline")}>{t("pageContacts.team.decline")}</Button>
+            </div>
+          ) : null}
+          {contact.actions.includes("close") ? <Button variant="outline" size="sm" className="min-h-11" disabled={busy} onClick={() => void act("close")}>{t("pageContacts.team.close")}</Button> : null}
+          <ReportContentAction target={reportTarget} />
+        </div>
+      </Card>
+    </ReportedContent>
   )
 }

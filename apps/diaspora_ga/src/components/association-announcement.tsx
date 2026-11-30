@@ -6,13 +6,17 @@
  * groupe et chaque adhérent entré dans le groupe est prévenu dans sa cloche, sans le texte. Deux
  * annonces par semaine et par association au plus ; une annonce que la relecture retient ne prévient
  * personne, et l'écran le dit. Le geste n'apparaît qu'aux responsables que le fournisseur admet.
+ *
+ * NP-14 (sourdine par association) : un adhérent coupe les annonces de CETTE association, sans
+ * quitter le groupe ni couper ses autres avis (« Couper les annonces », « Rétablir les annonces ») ;
+ * la liste de ses sourdines vit dans les réglages des avis.
  */
 import { Button, Card, Field, Textarea } from "@diaspora-ga/features"
-import type { ActionErrorCode, AssociationAnnouncementsCapability, AssociationGroupView } from "@diaspora-ga/features/data"
+import type { ActionErrorCode, AssociationAnnouncementMuteView, AssociationAnnouncementsCapability, AssociationGroupView, Loadable } from "@diaspora-ga/features/data"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { MegaphoneIcon } from "lucide-react"
-import { useId, useState } from "react"
+import { BellOffIcon, BellRingIcon, MegaphoneIcon } from "lucide-react"
+import { useEffect, useId, useRef, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
@@ -79,5 +83,53 @@ function AnnouncementForm(props: { readonly group: AssociationGroupView; readonl
         </Button>
       </form>
     </Card>
+  )
+}
+
+/**
+ * NP-14 : « Couper les annonces » de l'association de ce groupe, pour soi, ou les rétablir. Visible de
+ * l'adhérent que les annonces préviennent ; absent quand le fournisseur ne sert pas la sourdine.
+ */
+export function AssociationAnnouncementMuteToggle(props: { readonly group: AssociationGroupView; readonly announcements: AssociationAnnouncementsCapability }) {
+  const { useMute, setMute } = props.announcements
+  if (!useMute || !setMute) return null
+  return <MuteToggle group={props.group} useMute={useMute} setMute={setMute} />
+}
+
+function MuteToggle(props: {
+  readonly group: AssociationGroupView
+  readonly useMute: (groupId: string) => Loadable<AssociationAnnouncementMuteView>
+  readonly setMute: NonNullable<AssociationAnnouncementsCapability["setMute"]>
+}) {
+  const { t } = useDiasporaGaT()
+  const mute = props.useMute(props.group.groupId)
+  const [busy, setBusy] = useState(false)
+  const mounted = useRef(false)
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
+  if (mute.status !== "ready" || !mute.data.canMute) return null
+  const muted = mute.data.muted
+  const toggle = async () => {
+    if (busy) return
+    setBusy(true)
+    try {
+      const result = await props.setMute({ pageId: props.group.pageId, muted: !muted })
+      if (!mounted.current) return
+      if (!result.ok) toast.error(t(`errors.${result.code}`))
+      else toast.success(t(result.value.muted ? "associationActivities.mute.mutedToast" : "associationActivities.mute.unmutedToast"))
+    } catch {
+      if (mounted.current) toast.error(t("errors.unknown"))
+    } finally {
+      if (mounted.current) setBusy(false)
+    }
+  }
+  const Icon = muted ? BellRingIcon : BellOffIcon
+  return (
+    <Button variant="ghost" aria-pressed={muted} disabled={busy} aria-busy={busy} onClick={() => void toggle()} className="h-auto min-h-11 max-w-full whitespace-normal py-2 text-left">
+      <Icon aria-hidden />
+      <span className="min-w-0 break-words">{t(muted ? "associationActivities.mute.unmute" : "associationActivities.mute.mute")}</span>
+    </Button>
   )
 }

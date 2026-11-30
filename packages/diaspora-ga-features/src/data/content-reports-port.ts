@@ -12,6 +12,8 @@
  *     diasporaKitResource (abus ou fausse information, distinct d'une information
  *     périmée), diasporaJobOffer, diasporaTalentProfile, diasporaJobApplication
  *     (signalée par l'équipe recruteuse) ;
+ *   · IM-06 suite : diasporaPageContact (le premier message d'une prise de contact,
+ *     signalé par l'équipe de la page) ;
  *   · MD-02 : post (publication du mur d'un groupe d'association, ajout de la
  *     galerie d'un évènement), comment, page, event (évènement d'association), person
  *     (profil). Le moteur range le dossier d'un profil au réseau RACINE : le profil
@@ -47,6 +49,8 @@ export const CONTENT_REPORT_KINDS = [
   "diasporaJobOffer",
   "diasporaTalentProfile",
   "diasporaJobApplication",
+  // IM-06 suite : le premier message d'une prise de contact, signalable par l'équipe de la page.
+  "diasporaPageContact",
   // MD-02 : les objets communs du moteur, montrés par DIASPORA.GA.
   "post",
   "comment",

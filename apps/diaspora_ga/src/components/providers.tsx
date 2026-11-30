@@ -42,6 +42,8 @@ const featureRoutes: FeatureRoutes = {
   pageDecisions: routes.pageDecisions,
   // AS-10 du moteur : l'onglet « Équipe » de la gestion de la page (avis d'un changement de rôle).
   pageTeam: (handle) => routes.pageManage(handle, "equipe"),
+  // IM-06 suite du moteur : l'onglet « Prises de contact » de la gestion de la page (avis d'une prise de contact reçue).
+  pageContacts: (handle) => routes.pageManage(handle, "contacts"),
   // AS-09 du moteur : le groupe de l'association (avis d'une annonce aux adhérents).
   associationGroup: routes.associationGroup,
   // Avis de la vie communautaire (vague H) : chaque route relit les droits à l'ouverture.

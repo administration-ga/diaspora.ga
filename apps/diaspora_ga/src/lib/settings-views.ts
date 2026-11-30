@@ -23,7 +23,8 @@ export const SETTINGS_VIEW_ANCHORS = {
   pays: ["facette"],
   fil: ["mon-fil", "annuaire"],
   appels: ["messages-et-appels"],
-  affichage: ["apparence", "notifications-appareil"],
+  // NP-14 : la sourdine des annonces des associations, sous les notifications de l'appareil (section présente s'il y a à rétablir).
+  affichage: ["apparence", "notifications-appareil", "annonces-associations"],
   consentements: ["consentements"],
   parrainage: ["parrainage"],
   donnees: ["mes-donnees", "mes-decisions", "mes-signalements"],

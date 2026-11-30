@@ -807,3 +807,41 @@ describe("groupe d'une association — rouvrir (AS-03) et mur au format du fil (
     expect(mocks.groupPublish).toHaveBeenCalledWith({ groupId: "group-1", body: "Photos de samedi.", idempotencyKey: "cle-groupe", media })
   })
 })
+
+describe("NP-14 — couper les annonces de l'association, depuis son groupe", () => {
+  function withMute(view: { canMute: boolean; muted: boolean }, setMute = vi.fn(async (input: { pageId: string; muted: boolean }) => ({ ok: true as const, value: { muted: input.muted } }))) {
+    mocks.groups = {
+      ...GROUPS,
+      announcements: {
+        useStanding: () => ({ status: "ready", data: { canAnnounce: false } }),
+        announce: vi.fn(),
+        useMute: () => ({ status: "ready", data: view }),
+        setMute,
+      },
+    }
+    return setMute
+  }
+
+  it("l'adhérent coupe les annonces de l'association par la page du groupe ; le bouton dit l'état", async () => {
+    const setMute = withMute({ canMute: true, muted: false })
+    render(groupTree())
+    const button = screen.getByRole("button", { name: t("associationActivities.mute.mute") })
+    expect(button).toHaveAttribute("aria-pressed", "false")
+    await act(async () => { fireEvent.click(button) })
+    expect(setMute).toHaveBeenCalledWith({ pageId: "page-1", muted: true })
+    expect(mocks.success).toHaveBeenCalledWith(t("associationActivities.mute.mutedToast"))
+  })
+
+  it("déjà coupées : « Rétablir les annonces », pressé ; sans adhésion au groupe, aucun geste", async () => {
+    const setMute = withMute({ canMute: true, muted: true })
+    const { unmount } = render(groupTree())
+    const button = screen.getByRole("button", { name: t("associationActivities.mute.unmute") })
+    expect(button).toHaveAttribute("aria-pressed", "true")
+    await act(async () => { fireEvent.click(button) })
+    expect(setMute).toHaveBeenCalledWith({ pageId: "page-1", muted: false })
+    unmount()
+    withMute({ canMute: false, muted: false })
+    render(groupTree())
+    expect(screen.queryByRole("button", { name: t("associationActivities.mute.mute") })).not.toBeInTheDocument()
+  })
+})
