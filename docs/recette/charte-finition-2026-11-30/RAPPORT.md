@@ -132,3 +132,7 @@ flottante nouvelle (`bg-popover` et `shadow-float`) doit lire `rounded-float`.
   à la session principale.
 - Un code en mono sans graisse propre, posé dans un parent en gras, hérite encore du 700 : le cliquet ne lit que les
   classes posées sur le code.
+
+## Vérification de l'assemblage (30/11/2026)
+
+Après la fusion de `main` (diaspora.ga#164) dans la branche : vérification complète verte du couple moteur `e25a00f0` + application `b32518f` (journal `s17-charte-assemblage-verify.log`, fin 15 h 47, code 0).
