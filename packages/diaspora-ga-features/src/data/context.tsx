@@ -119,6 +119,10 @@ export const useMemberBrowse = () => useDataSource().memberBrowse ?? null
 export const useNotificationOpening = () => useDataSource().notificationOpening ?? null
 /** Chercher dans les publications lisibles du réseau (DS-11) ; `null` : le fournisseur ne la sert pas. */
 export const usePostSearchCapability = () => useDataSource().postSearch ?? null
+/** SD-11 : chercher un groupe thématique ; `null` : module fermé, ou le fournisseur ne la sert pas (démonstration). */
+export const useGroupSearchCapability = () => useDataSource().groupSearch ?? null
+/** SD-12 : la page d'un mot-dièse et la suggestion de mots ; `null` : le fournisseur ne les sert pas. */
+export const useTagCapability = () => useDataSource().tags ?? null
 
 /**
  * Les modules ouverts, pour la navigation et les adresses. Hors fournisseur, ou sur une

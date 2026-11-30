@@ -82,6 +82,7 @@ import { createDemoEntryPrefill } from "./entry-prefill"
 import { createDemoNetworkFeatures } from "./network-features"
 import { createDemoMemberBrowse } from "./member-browse"
 import { createDemoPostSearch } from "./post-search"
+import { createDemoTags } from "./tags"
 import type { DemoStore } from "./store"
 
 const LOADING = { status: "loading" } as const
@@ -206,6 +207,9 @@ export function createDemoDataSource(store: DemoStore): DiasporaGaDataSource {
     memberBrowse: createDemoMemberBrowse(store),
     // CH-817 (DS-11) : chercher dans les publications fictives lisibles, même garde que le fil.
     postSearch: createDemoPostSearch(store),
+    // SD-12 : la page d'un mot-dièse et la suggestion, sur les publications fictives publiques. La
+    // démonstration ne sert pas les groupes thématiques : la recherche de groupes y reste absente.
+    tags: createDemoTags(store),
 
     useSession() {
       const version = useVersion()

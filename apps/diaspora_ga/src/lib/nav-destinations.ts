@@ -11,7 +11,7 @@
  *  · hors de la coque : la porte, les pages publiques et « Mes données » hors adhésion.
  *
  * Menu léger (CH-816, lot P1) : la barre n'offre une destination que si elle a de quoi montrer.
- * Fil et Membres toujours (Membres est la destination `explore`, servie à `/explorer`) ;
+ * Fil et Explorer toujours (la destination `explore`, servie à `/explorer`, SD-11) ;
  * Services avec son module ; Communautés dès qu'un module a de quoi y montrer — une adresse rangée
  * sous elle (cette table et celle des fonctionnalités, `lib/network-features`) ou un volet du hub du
  * pays (`lib/hub-tabs` : les pages suffisent, lot N-01 du 29/11/2026) ; Messages avec iCom. Les
@@ -30,7 +30,7 @@ import { routes } from "./routes"
 
 /**
  * Les destinations de la barre, dans l'ordre du rendu (DG-005) : cinq au plus, chacune offerte
- * selon sa règle (la coque). `explore` s'affiche « Membres ».
+ * selon sa règle (la coque). `explore` s'affiche « Explorer » (SD-11).
  */
 export const PRIMARY_DESTINATIONS = ["feed", "explore", "services", "communities", "messages"] as const
 export type PrimaryDestination = (typeof PRIMARY_DESTINATIONS)[number]
@@ -120,6 +120,8 @@ export const ROUTE_DESTINATIONS: Readonly<Record<RouteKey, RouteHome>> = {
   feed: member("feed", routes.feed()),
   feedDiscovery: member("feed", routes.feedDiscovery()),
   post: member("feed", routes.post(SEGMENT)),
+  // SD-12 : la page d'un mot-dièse, une page de flux sous « Fil ».
+  tag: member("feed", routes.tag(SEGMENT)),
   stories: member("feed", routes.stories()),
   story: member("feed", routes.story(SEGMENT)),
   newStory: member("feed", routes.newStory()),
@@ -128,7 +130,7 @@ export const ROUTE_DESTINATIONS: Readonly<Record<RouteKey, RouteHome>> = {
   notifications: member("feed", routes.notifications()),
   // DS-14 : la porte d'ouverture d'une notification poussée, sous la page des notifications.
   openNotification: member("feed", routes.openNotification()),
-  // Membres (destination `explore`) : l'annuaire des membres et des pages, une page et ce qu'on y fait sans la gérer.
+  // Explorer (destination `explore`) : la recherche par nature, l'annuaire des membres et des pages, une page et ce qu'on y fait sans la gérer.
   explore: member("explore", routes.explore()),
   members: member("explore", routes.members()),
   pages: member("explore", routes.pages()),

@@ -7,6 +7,7 @@
 import { chatKey, contextualConversationKey, groupeKey } from "@antsia/social-features/features/messagerie/messagerie-dock"
 import { composeGroupeHref, composeHref, conversationHref } from "@antsia/social-features/features/messagerie/messagerie-routes"
 import { parseResidenceCountry, type CommunityRule, type CountryCode, type FeedScope } from "@diaspora-ga/domain"
+import type { ExploreTab } from "@diaspora-ga/features/data"
 import { moderationDeskPath, type ModerationDeskTab } from "@diaspora-ga/features/navigation"
 import { PAGE_ASSOCIATION_TYPES, PAGE_COMPANY_SECTORS, type PageAssociationType, type PageCompanySector } from "@antsia/social-domain/pagePresentation"
 
@@ -38,6 +39,24 @@ function feedHref(scope?: FeedScope, tag?: string, country?: CountryCode): strin
   if (residence.ok) query.set("country", residence.value)
   const search = query.toString()
   return search ? `/fil?${search}` : "/fil"
+}
+
+/**
+ * SD-11 — l'onglet d'Explorer dans l'adresse (`?onglet=`), en mots du site ; « Tout » ne s'écrit
+ * pas. Les MOTS cherchés, eux, n'entrent jamais dans l'adresse.
+ */
+export const EXPLORE_TAB_SLUGS = { all: null, members: "membres", pages: "pages", groups: "groupes", posts: "publications", tags: "mots-diese" } as const satisfies Readonly<Record<ExploreTab, string | null>>
+
+/** L'onglet d'Explorer nommé par l'adresse, ou `null` (absent ou inconnu : « Tout »). */
+export function exploreTabOfSlug(slug: string | null | undefined): ExploreTab | null {
+  if (!slug) return null
+  const found = (Object.entries(EXPLORE_TAB_SLUGS) as [ExploreTab, string | null][]).find(([, value]) => value === slug)
+  return found ? found[0] : null
+}
+
+function exploreHref(tab?: ExploreTab): string {
+  const slug = tab === undefined ? null : EXPLORE_TAB_SLUGS[tab]
+  return slug ? `/explorer?${new URLSearchParams({ onglet: slug })}` : "/explorer"
 }
 
 /** Une rubrique communautaire filtrée par pays (et ville saisie, sans GPS) : adresses partageables. */
@@ -330,8 +349,10 @@ export const routes = {
   newStory: () => `/actus/${STORIES_NEW_SEGMENT}`,
   /** La page d'un live (lot `live` du moteur, PD7 point 4) : servie par `app/direct/[id]` l'interrupteur du direct ouvert (`lib/live.ts`, CH-817). */
   conference: (sessionId: string) => `/direct/${encodeURIComponent(sessionId)}`,
-  /** Explorer : membres, pages et pays (destination principale, DG-005). */
-  explore: () => "/explorer",
+  /** Explorer : chercher par nature (membres, pages, groupes, publications, mots-dièse), destination principale (DG-005, SD-11). */
+  explore: exploreHref,
+  /** SD-12 : la page d'un mot-dièse, sous « Fil » ; le mot, déjà ramené à sa clé, encodé une fois. */
+  tag: (tag: string) => `/tags/${encodeURIComponent(tag)}`,
   /** Communautés : le hub de son pays, ses associations, groupes et évènements (DG-005). */
   communities: () => "/communautes",
   /** Agenda personnel et inscriptions associatives actuellement accessibles. */

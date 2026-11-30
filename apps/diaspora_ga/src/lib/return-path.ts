@@ -73,6 +73,7 @@ const DESTINATIONS: readonly DestinationRule[] = [
   rule(routes.profile(SEGMENT), "read_network"),
   rule(routes.album(SEGMENT, SEGMENT), "read_network"),
   rule(routes.post(SEGMENT), "read_network"),
+  rule(routes.tag(SEGMENT), "read_network"),
   rule(routes.pages(), "read_network"),
   rule(routes.page(SEGMENT), "read_network"),
   rule(routes.pageManage(SEGMENT), "read_network"),
