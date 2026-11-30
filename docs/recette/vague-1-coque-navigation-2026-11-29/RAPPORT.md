@@ -90,3 +90,19 @@ la branche `vague-1/suite-coque`.
 Vérification complète sous le verrou commun, fin le 30/11 à 7 h 25 (heure de Paris) : moteur `c9874669` et
 application `0f8f3f5`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
 fichiers suivis). Couple inscrit à `engine-compat.json`.
+
+## CH-832 lot 3, C-01 et angles puce et Créer (30/11/2026)
+
+Choix du 24/11 confirmés par le propriétaire le 30/11 ; C-01 confirmé ; angles décidés le 30/11 (« Puce 10 px et
+Créer 18 px, comme la charte »). Commits `58213ec` et `f52433f`.
+
+- **Lot 3** : la modération en vue (titre, capacité et onglets en tête, la file dans un volet nommé) ; les listes
+  de l'espace personnel en flux ; les surfaces du moteur en références ; « en attente » de 23 à 13.
+- **C-01** : « Mon espace », page en grille de cartes ; le menu du compte passe à Profil, Réglages, Mon espace,
+  Mes données ; l'aperçu d'admin.diaspora.ga montre le groupe et nomme l'endroit.
+- **Angles** : « Créer » à 18 px (téléphone et rail), puces à 10 px ; petites étiquettes de 11 px des cartes
+  laissées au propriétaire (badge ou puce).
+
+Vérification complète sous le verrou commun, fin le 30/11 à 8 h 08 (heure de Paris) : moteur `c9874669` et
+application `f52433f`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
+fichiers suivis). Couple inscrit à `engine-compat.json`.
