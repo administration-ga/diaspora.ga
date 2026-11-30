@@ -74,7 +74,7 @@ export function FloatingNotice({
             setDismissed(true)
             onDismiss?.()
           }}
-          className="absolute right-1 top-1 grid size-11 place-items-center rounded-full text-muted-foreground transition-colors duration-150 ease-charte hover:bg-[var(--esp-neutral-hover)] hover:text-foreground focus-visible:shadow-focus"
+          className="absolute right-1 top-1 grid size-11 place-items-center rounded-full text-muted-foreground transition-colors duration-fast ease-charte hover:bg-[var(--esp-neutral-hover)] hover:text-foreground focus-visible:shadow-focus"
         >
           <XIcon className="size-4" aria-hidden />
         </button>

@@ -40,7 +40,7 @@ export const DASHBOARD_DECISIONS = 5
 const ACCESS_ACTION = "network.admin_access"
 
 const TILE_CLASS =
-  "group flex min-w-0 flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors duration-150 ease-charte hover:bg-muted focus-visible:shadow-focus"
+  "group flex min-w-0 flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors duration-fast ease-charte hover:bg-muted focus-visible:shadow-focus"
 
 export function DashboardSection() {
   const { t } = useTranslation(APP_NAMESPACE)
@@ -73,7 +73,7 @@ function Tile(props: { readonly href: string; readonly icon: ReactNode; readonly
         <span className="flex min-w-0 items-center gap-2 text-sm font-semibold text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0">
           {props.icon}
           <span className="min-w-0 break-words">{props.title}</span>
-          <ArrowRightIcon aria-hidden="true" className="ml-auto transition-transform duration-150 ease-charte group-hover:translate-x-0.5" />
+          <ArrowRightIcon aria-hidden="true" className="ml-auto transition-transform duration-fast ease-charte group-hover:translate-x-0.5" />
         </span>
         {props.value !== undefined ? <span className="font-mono text-2xl font-semibold leading-none tracking-tight">{props.value}</span> : null}
         {props.children ? <span className="text-[13px] leading-snug text-muted-foreground">{props.children}</span> : null}

@@ -321,7 +321,7 @@ export function CharteScreen() {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="inline-flex min-h-10 shrink-0 items-center rounded-[var(--esp-r-chrome)] bg-[var(--esp-neutral-chip)] px-3.5 text-sm font-medium text-muted-foreground transition-colors duration-150 ease-charte hover:text-foreground focus-visible:shadow-focus"
+                className="inline-flex min-h-10 shrink-0 items-center rounded-[var(--esp-r-chrome)] bg-[var(--esp-neutral-chip)] px-3.5 text-sm font-medium text-muted-foreground transition-colors duration-fast ease-charte hover:text-foreground focus-visible:shadow-focus"
               >
                 {t(section.title)}
               </a>

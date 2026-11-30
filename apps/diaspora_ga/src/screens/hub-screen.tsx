@@ -287,7 +287,7 @@ function HubSections(props: {
   return (
     <>
       {pagesOpen && pages.status === "ready" && pages.data.officialPages.length > 0 ? (
-        <section aria-labelledby="hub-officiel" className="flex flex-col gap-3">
+        <section aria-labelledby="hub-officiel" className="stagger-rise flex flex-col gap-3">
           <h2 id="hub-officiel" className="font-display text-xl font-bold">
             {t("hub.official")}
           </h2>
@@ -321,7 +321,7 @@ function HubSections(props: {
           />
         </FolderTabsContent>
         {eventsOpen ? (
-        <FolderTabsContent value="evenements" className="flex flex-col gap-3">
+        <FolderTabsContent value="evenements" className="stagger-rise flex flex-col gap-3">
           {/* La démonstration joint au hub ses évènements fictifs, d'un autre modèle (catégorie, ville, portée) que EV-05 réunira. */}
           {hub.eventsSource === "demo" ? (
             hub.events.length === 0 ? (
@@ -340,7 +340,7 @@ function HubSections(props: {
         ) : null}
         {pagesOpen ? (
         <>
-        <FolderTabsContent value="associations" className="grid gap-3 sm:grid-cols-2">
+        <FolderTabsContent value="associations" className="stagger-rise grid gap-3 sm:grid-cols-2">
           <HubPageList
             pages={pages}
             pick={(data) => ({ rows: data.associations, more: data.more.associations })}
@@ -356,7 +356,7 @@ function HubSections(props: {
             }
           />
         </FolderTabsContent>
-        <FolderTabsContent value="entreprises" className="grid gap-3 sm:grid-cols-2">
+        <FolderTabsContent value="entreprises" className="stagger-rise grid gap-3 sm:grid-cols-2">
           <HubPageList
             pages={pages}
             pick={(data) => ({ rows: data.companies, more: data.more.companies })}

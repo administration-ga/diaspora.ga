@@ -284,11 +284,11 @@ export function LiquidWordmark(props: { text: string; areaRef: RefObject<HTMLEle
       <span
         ref={stageRef}
         aria-hidden
-        className="pointer-events-none absolute -z-10 opacity-0 transition-opacity duration-[var(--dg-duration-base)] group-data-[liquid=on]/liquid:opacity-100"
+        className="pointer-events-none absolute -z-10 opacity-0 transition-opacity duration-base group-data-[liquid=on]/liquid:opacity-100"
       />
       <span
         ref={labelRef}
-        className="transition-opacity duration-[var(--dg-duration-base)] group-data-[liquid=intro]/liquid:opacity-0 group-data-[liquid=on]/liquid:opacity-0"
+        className="transition-opacity duration-base group-data-[liquid=intro]/liquid:opacity-0 group-data-[liquid=on]/liquid:opacity-0"
       >
         {text}
       </span>

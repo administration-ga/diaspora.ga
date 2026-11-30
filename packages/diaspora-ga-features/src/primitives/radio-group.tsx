@@ -18,7 +18,7 @@ export function RadioCard({ className, children, ...props }: ComponentProps<type
     <RadioGroupPrimitive.Item
       data-slot="radio-card"
       className={cn(
-        "group flex min-h-11 w-full items-center gap-3 rounded-md bg-muted px-3.5 py-2.5 text-left transition-[box-shadow,background-color] duration-150 ease-charte focus-visible:shadow-focus data-[state=unchecked]:hover:bg-[var(--esp-neutral-chip)] data-[state=checked]:bg-[var(--primary-50)]",
+        "group flex min-h-11 w-full items-center gap-3 rounded-md bg-muted px-3.5 py-2.5 text-left transition-[box-shadow,background-color] duration-fast ease-charte focus-visible:shadow-focus data-[state=unchecked]:hover:bg-[var(--esp-neutral-chip)] data-[state=checked]:bg-[var(--primary-50)]",
         className,
       )}
       {...props}
@@ -27,7 +27,7 @@ export function RadioCard({ className, children, ...props }: ComponentProps<type
         aria-hidden
         className="grid size-5 shrink-0 place-items-center rounded-full border border-input bg-card group-data-[state=checked]:border-primary"
       >
-        <span className="size-2.5 rounded-full bg-primary opacity-0 transition-opacity duration-150 group-data-[state=checked]:opacity-100" />
+        <span className="size-2.5 rounded-full bg-primary opacity-0 transition-opacity duration-fast group-data-[state=checked]:opacity-100" />
       </span>
       <span className="min-w-0 flex-1">{children}</span>
     </RadioGroupPrimitive.Item>
