@@ -371,9 +371,9 @@ function publishRefusal(status: MembershipStatus): PublishRefusal {
  * (la page d'un live : la scène et sa discussion côte à côte).
  */
 type AppShellProps = { readonly membership: MembershipView; readonly children: ReactNode } & (
-  | { readonly layout?: "stream"; readonly rail?: ReactNode }
-  | { readonly layout: "view"; readonly rail?: never }
-  | { readonly layout: "wide"; readonly rail?: never }
+  | { readonly layout?: "stream"; readonly rail?: ReactNode; readonly immersiveOnPhone?: never }
+  | { readonly layout: "view"; readonly rail?: never; readonly immersiveOnPhone?: boolean }
+  | { readonly layout: "wide"; readonly rail?: never; readonly immersiveOnPhone?: never }
 )
 
 /**
@@ -407,6 +407,11 @@ type AppShellProps = { readonly membership: MembershipView; readonly children: R
  * colonne du rail droit, au même bord gauche que le fil ; le rail droit reste monté mais caché,
  * comme entre 960 et 1 279 px (la carte iCom s'ouvre alors détachée). Sous 600 px de haut, la page
  * redevient un document. Jamais d'`overflow-hidden` : un débordement doit rester visible.
+ *
+ * `immersiveOnPhone` (une vue seulement ; Messages dans la coque, 30/11/2026) : au téléphone
+ * (sous 960 px), l'en-tête, la barre basse et sa réserve se masquent EN CSS, sans changer d'arbre
+ * — la conversation et les composeurs de Messages prennent l'écran ; au bureau, rien ne change.
+ * Même modèle que les pages de membre d'antsia.ga (`member-chrome.tsx`).
  */
 export function AppShell(props: AppShellProps) {
   const { t } = useDiasporaGaT()
@@ -426,6 +431,7 @@ export function AppShell(props: AppShellProps) {
   const { membership } = props
   const view = props.layout === "view"
   const wide = props.layout === "wide"
+  const immersiveOnPhone = view && props.immersiveOnPhone === true
   const canPublish = membership.canPublish
   // Une seule entrée relève du chemin courant, rail et barre basse confondus (UX-05).
   const current = navDestinationOf(pathname, membership.handle)
@@ -537,6 +543,7 @@ export function AppShell(props: AppShellProps) {
 
           <div className={cn("min-w-0 flex-1", view && "flex flex-col tall:min-h-0")}>
             <MobileHeader
+              hiddenOnPhone={immersiveOnPhone}
               pathname={pathname}
               section={phoneBar.find((entry) => entry.active) ?? accountCurrent}
               membership={membership}
@@ -555,6 +562,8 @@ export function AppShell(props: AppShellProps) {
                 // Au téléphone, la réserve basse reste : la vue finit au-dessus de la barre flottante.
                 "mx-auto grid w-full gap-6 px-4 pb-[calc(var(--esp-reseau-tabbar-inset)+env(safe-area-inset-bottom)+1rem)] pt-4 min-[960px]:pt-6 xl:grid-cols-[minmax(0,792px)_312px] xl:justify-center",
                 view ? "min-[960px]:pb-6 tall:min-h-0 tall:flex-1 tall:grid-rows-[minmax(0,1fr)]" : "min-[960px]:pb-10",
+                // Immersive au téléphone : ni réserve basse ni gouttières, la vue prend l'écran (zone sûre gardée).
+                immersiveOnPhone && "max-[959px]:px-0 max-[959px]:pt-0 max-[959px]:pb-[env(safe-area-inset-bottom)]",
               )}
             >
               <ComposerContext.Provider value={{ open: openComposer, formats: create, canPublish, goLive }}>
@@ -605,7 +614,7 @@ export function AppShell(props: AppShellProps) {
           </div>
         </div>
 
-        <MobileTabBar entries={phoneBar} />
+        <MobileTabBar entries={phoneBar} hiddenOnPhone={immersiveOnPhone} />
         {/* Le lecteur des non-lus de Messages : sous l'îlot iCom, et seulement iCom ouvert
             (aucune lecture en démonstration ni pour un membre qui ne peut pas écrire). */}
         {icom ? (
@@ -1065,6 +1074,8 @@ function AccountMenu(props: {
 // ═══════════════════════════════════════════════════════════════
 
 function MobileHeader(props: {
+  /** Une vue immersive au téléphone (`immersiveOnPhone`) : l'en-tête se masque en CSS, l'arbre reste. */
+  hiddenOnPhone?: boolean
   pathname: string
   section: NavEntry | null
   membership: MembershipView
@@ -1096,7 +1107,7 @@ function MobileHeader(props: {
     return () => document.removeEventListener("click", record, true)
   }, [])
   return (
-    <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center justify-between gap-2 bg-card px-3 backdrop-blur min-[360px]:px-4 min-[960px]:hidden">
+    <header className={cn("sticky top-0 z-40 flex h-14 shrink-0 items-center justify-between gap-2 bg-card px-3 backdrop-blur min-[360px]:px-4 min-[960px]:hidden", props.hiddenOnPhone && "max-[959px]:hidden")}>
       <div className="flex min-w-0 items-center gap-2 max-[420px]:[&_[data-slot=demo-chip]>span]:sr-only">
         {root ? null : (
           <NextLink data-header-back="" href={parent} aria-label={t("common.back")}
@@ -1359,13 +1370,18 @@ function AccountSheet(props: {
  * prend la largeur de son libellé et partage le reste (« Communautés » ne tient pas dans un
  * cinquième de 320 px), et garde 44 px au moins ; un libellé trop long pour un très grand
  * texte se tronque, son nom accessible reste entier. Posée au-dessus de la zone sûre.
+ *
+ * `data-mobile-nav` : le REPÈRE que mesurent les surfaces flottantes du moteur (pilule d'appel,
+ * carte détachée — `use-surface-insets.ts`) pour se caler au-dessus de la barre ; masquée (vue
+ * immersive, bureau), elle ne mesure rien et ne réserve rien.
  */
-function MobileTabBar(props: { entries: readonly NavEntry[] }) {
+function MobileTabBar(props: { entries: readonly NavEntry[]; hiddenOnPhone?: boolean }) {
   const { t } = useDiasporaGaT()
   return (
     <nav
       aria-label={t("nav.label")}
-      className="fixed inset-x-2 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 rounded-dock bg-[var(--esp-mobilebar-bg)] shadow-[var(--esp-mobilebar-shadow)] backdrop-blur min-[360px]:inset-x-3 min-[960px]:hidden"
+      data-mobile-nav=""
+      className={cn("fixed inset-x-2 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 rounded-dock bg-[var(--esp-mobilebar-bg)] shadow-[var(--esp-mobilebar-shadow)] backdrop-blur min-[360px]:inset-x-3 min-[960px]:hidden", props.hiddenOnPhone && "max-[959px]:hidden")}
     >
       <ul className="flex h-16 items-stretch px-1">
         {props.entries.map((entry) => {

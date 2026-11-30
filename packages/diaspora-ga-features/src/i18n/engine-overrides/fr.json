@@ -270,6 +270,14 @@
     "icomPublicReminders": {
       "intro": "Vos échanges restent privés dans la messagerie. Ces publications publiques s'ouvrent et se consultent dans le réseau."
     },
+    "icomViews": {
+      "conversations": "Discussions",
+      "chooseConversation": "Choisissez une discussion",
+      "chooseConversationBody": "Retrouvez vos discussions à gauche, ou commencez un nouveau message avec une de vos relations.",
+      "loadedWindow": "Recherche et filtres sur les discussions chargées. Chargez la suite pour les discussions individuelles plus anciennes. Les groupes sont limités aux 50 premiers renvoyés par le serveur.",
+      "loadedGroupsWindow": "Recherche et filtres sur les discussions chargées. Les groupes sont limités aux 50 premiers renvoyés par le serveur.",
+      "noFilteredConversations": "Aucune discussion correspondant à ce filtre parmi celles déjà chargées."
+    },
     "icomRelationsPanel": {
       "titleCall": "Appels",
       "viewSwitch": "Vue des appels"

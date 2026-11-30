@@ -1096,8 +1096,7 @@
     }
   },
   "messages": {
-    "title": "Messages",
-    "openingDock": "Opening messages…"
+    "title": "Messages"
   },
   "stories": {
     "title": "Stories"

@@ -1096,8 +1096,7 @@
     }
   },
   "messages": {
-    "title": "Messages",
-    "openingDock": "Ouverture de la messagerie…"
+    "title": "Messages"
   },
   "stories": {
     "title": "Actus"

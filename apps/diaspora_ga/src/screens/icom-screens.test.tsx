@@ -25,6 +25,8 @@ const mocks = vi.hoisted(() => ({
   direct: vi.fn(),
   /** La mise en page demandée à la coque (`stream` par défaut). */
   shell: vi.fn(),
+  /** Messages dans la coque : l'option immersive au téléphone demandée à la coque. */
+  immersive: vi.fn(),
   replace: vi.fn(),
   dock: { reattach: vi.fn(), back: vi.fn(), openCompose: vi.fn(), openComposeGroupe: vi.fn(), openChat: vi.fn(), openGroupe: vi.fn(), openDraft: vi.fn(), setOpen: vi.fn() },
 }))
@@ -44,8 +46,9 @@ vi.mock("@/components/gate", () => ({
   GateSkeleton: () => <div role="status" aria-label="Chargement du réseau" />,
 }))
 vi.mock("@/components/app-shell", () => ({
-  AppShell: (props: { children: ReactNode; layout?: string }) => {
+  AppShell: (props: { children: ReactNode; layout?: string; immersiveOnPhone?: boolean }) => {
     mocks.shell(props.layout ?? "stream")
+    mocks.immersive(props.immersiveOnPhone === true)
     return <>{props.children}</>
   },
 }))
@@ -57,6 +60,7 @@ vi.mock("@antsia/social-features/messagerie", () => ({
   conversationHref: vi.fn(),
   dockStore: mocks.dock,
   draftKey: vi.fn(),
+  IcomListSessionBoundary: () => null,
   MessagesRoute: (props: MessagesRouteTarget) => {
     mocks.messages(props)
     return <div role="group" aria-label="Messagerie du moteur" />
@@ -114,8 +118,8 @@ function storiesTree(openCreate = false) {
   return <I18nProvider locale="fr"><StoriesScreen openCreate={openCreate} /></I18nProvider>
 }
 
-function messagesTree() {
-  return <I18nProvider locale="fr"><MessagesScreen route={{ compose: "personne" }} /></I18nProvider>
+function messagesTree(route: MessagesRouteTarget = { compose: "personne" }) {
+  return <I18nProvider locale="fr"><MessagesScreen route={route} /></I18nProvider>
 }
 
 beforeEach(() => {
@@ -237,11 +241,19 @@ describe("Les statuts en pages — lecture et création distinctes", () => {
     // CC-6 : la messagerie reçoit aussi nos conversations de mise en relation.
     expect(mocks.messages).toHaveBeenLastCalledWith({ compose: "personne", contextual: mocks.contextual })
   })
+})
 
-  /** Le rail droit affiché (≥ 1 280 px), comme le mesure `matchMedia` au bureau. */
-  function withRail(visible: boolean, run: () => void) {
+/**
+ * Messages dans la coque (vague 1 bis, 30/11/2026) : la page du moteur est une VUE de la coque, à
+ * toute largeur — la barre de DIASPORA.GA reste, « Messages » y est courante ; conversation et
+ * composeurs sont immersifs au téléphone. Le détour C-04 (carte ancrée puis retour au fil) n'existe
+ * plus : aucune adresse de messagerie ne renvoie au fil ni ne touche à la carte.
+ */
+describe("Messages dans la coque — la page du moteur, une vue de la coque", () => {
+  /** La largeur de la fenêtre, comme la mesure `matchMedia` (rail droit affiché ou non). */
+  function atWidth(wide: boolean, run: () => void) {
     const original = window.matchMedia
-    window.matchMedia = ((query: string) => ({ matches: visible, media: query, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia
+    window.matchMedia = ((query: string) => ({ matches: wide, media: query, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia
     try {
       run()
     } finally {
@@ -249,24 +261,58 @@ describe("Les statuts en pages — lecture et création distinctes", () => {
     }
   }
 
-  it("C-04 : au bureau, rail affiché, l'adresse ouvre la carte iCom ANCRÉE puis rend le fil, sans l'aiguillage du moteur", () => {
-    withRail(true, () => {
-      render(messagesTree())
-      expect(screen.queryByRole("group", { name: "Messagerie du moteur" })).toBeNull()
-      expect(screen.getByRole("status")).toHaveTextContent("Ouverture de la messagerie")
-    })
-    expect(mocks.dock.reattach).toHaveBeenCalledOnce()
-    expect(mocks.dock.openCompose).toHaveBeenCalledOnce()
-    expect(mocks.dock.setOpen).toHaveBeenCalledWith(true)
-    expect(mocks.replace).toHaveBeenCalledWith("/fil", { scroll: false })
-  })
-
-  it("C-04 : rail retiré (moins de 1 280 px), l'aiguillage du moteur décide, comme avant", () => {
-    withRail(false, () => {
-      render(messagesTree())
+  it.each([true, false])("la liste : une vue de la coque, non immersive, sans détour par le fil ni la carte (bureau large : %s)", (wide) => {
+    atWidth(wide, () => {
+      render(messagesTree({}))
       expect(screen.getByRole("group", { name: "Messagerie du moteur" })).toBeInTheDocument()
     })
+    expect(mocks.shell).toHaveBeenLastCalledWith("view")
+    expect(mocks.immersive).toHaveBeenLastCalledWith(false)
+    expect(mocks.messages).toHaveBeenLastCalledWith({ contextual: mocks.contextual })
+    expect(mocks.replace).not.toHaveBeenCalled()
+    for (const gesture of Object.values(mocks.dock)) expect(gesture).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    [{ kind: "chat", id: "c-1" }],
+    [{ kind: "groupe", id: "g-1" }],
+    [{ kind: "a", id: "awa.demo" }],
+    [{ kind: "mise-en-relation", id: "fil-1" }],
+    [{ compose: "personne" }],
+    [{ compose: "groupe" }],
+  ] as const)("%j : immersif au téléphone, dans la même vue, l'adresse servie par le moteur", (route) => {
+    atWidth(true, () => render(messagesTree(route)))
+    expect(mocks.shell).toHaveBeenLastCalledWith("view")
+    expect(mocks.immersive).toHaveBeenLastCalledWith(true)
+    expect(mocks.messages).toHaveBeenLastCalledWith({ ...route, contextual: mocks.contextual })
+    expect(mocks.replace).not.toHaveBeenCalled()
     expect(mocks.dock.reattach).not.toHaveBeenCalled()
+  })
+
+  it("le cadre de la vue porte la page du moteur, sous un seul `main` (celui de la coque)", () => {
+    render(messagesTree({}))
+    const engine = screen.getByRole("group", { name: "Messagerie du moteur" })
+    expect(engine.closest("[data-view-frame]")).not.toBeNull()
+    // La coque (simulée ici) porte le `main` : l'écran n'en rend plus.
+    expect(screen.queryByRole("main")).toBeNull()
+  })
+
+  it("iCom fermé : inchangé — la coque de flux et la page qui dit pourquoi", () => {
+    mocks.icom = { status: "off", reason: "demo" }
+    render(messagesTree({ kind: "chat", id: "c-1" }))
+    expect(mocks.shell).toHaveBeenLastCalledWith("stream")
+    expect(mocks.immersive).toHaveBeenLastCalledWith(false)
+    expect(screen.getByRole("heading", { level: 1, name: "Messages" })).toBeInTheDocument()
+    expect(screen.getByText("Messagerie indisponible")).toBeInTheDocument()
+    expect(mocks.messages).not.toHaveBeenCalled()
+  })
+
+  it("attend la résolution d'iCom sans coque ni messagerie", () => {
+    mocks.icom = { status: "loading" }
+    render(messagesTree({}))
+    expect(screen.getByRole("status", { name: "Chargement du réseau" })).toBeInTheDocument()
+    expect(mocks.shell).not.toHaveBeenCalled()
+    expect(mocks.messages).not.toHaveBeenCalled()
   })
 })
 

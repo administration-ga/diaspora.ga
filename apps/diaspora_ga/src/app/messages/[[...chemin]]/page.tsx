@@ -11,9 +11,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * La messagerie (iCom, PD7) en pages : liste, conversation, composeurs. Au
- * bureau, ces adresses ouvrent la carte iCom détachée sur le fil ; au
- * téléphone, elles rendent la page iCom du moteur.
+ * La messagerie (iCom, PD7) en pages : liste, conversation, composeurs. Depuis la
+ * vague 1 bis (30/11/2026), la page Messages du moteur DANS la coque, en vue :
+ * liste et détail selon la largeur ; au téléphone, conversation et composeurs immersifs.
  */
 export default async function MessagesPage(props: { params: Promise<{ chemin?: string[] }> }) {
   const { chemin = [] } = await props.params

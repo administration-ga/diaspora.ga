@@ -26,6 +26,8 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   "/mon-espace": "view",
   // UX-04 (30/11/2026) : l'aide, un thème par sous-vue.
   "/aide": "view",
+  // Vague 1 bis (30/11/2026) : Messages dans la coque — la page en vues du moteur, liste et détail.
+  "/messages/[[...chemin]]": "view",
 
   // ── Flux : le document défile (à confirmer au lot 6) ──
   "/fil": "stream",
@@ -76,8 +78,7 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   "/evenements": "reference",
   // Le transit d'une notification poussée.
   "/notifications/ouvrir": "reference",
-  // Lot 3 : les trois surfaces du moteur, plein écran ou montées telles quelles, ne portent pas nos volets.
-  "/messages/[[...chemin]]": "reference",
+  // Lot 3 : les surfaces du moteur, plein écran ou montées telles quelles, ne portent pas nos volets.
   "/actus/[[...chemin]]": "reference",
   "/direct/[id]": "reference",
 
