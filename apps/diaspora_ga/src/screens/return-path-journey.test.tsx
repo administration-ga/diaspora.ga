@@ -21,7 +21,7 @@ import { CodeScreen } from "./enter-screens"
  */
 
 const navigation = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }))
-vi.mock("next/navigation", () => ({ useRouter: () => navigation }))
+vi.mock("next/navigation", () => ({ useRouter: () => navigation, usePathname: () => "/fil" }))
 
 const t = getFixedT("fr")
 const EVENT = routes.associationEvent("amicale-lyon", "evt-42")

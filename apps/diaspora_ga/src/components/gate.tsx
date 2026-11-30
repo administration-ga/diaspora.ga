@@ -2,12 +2,13 @@
 
 import { Skeleton } from "@diaspora-ga/features"
 import { useSession, type MembershipView, type SessionView } from "@diaspora-ga/features/data"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useState, type ReactNode } from "react"
 
 import { forgetExplicitSignOut } from "@/lib/explicit-sign-out"
 import { forgetPendingCode } from "@/lib/pending-code"
 import { entryExit, forgetReturnPath, liveMember, peekReturnPath, rememberReturnPath, type ReturnDestination } from "@/lib/return-path"
+import { routeViewOf } from "@/lib/route-views"
 import { routes } from "@/lib/routes"
 
 import { Wordmark } from "./wordmark"
@@ -92,13 +93,47 @@ export function Gate(props: {
   return <>{props.children(ready)}</>
 }
 
+/**
+ * Le squelette d'attente, à la forme de la page qui vient (C-03, nature lue dans `ROUTE_VIEWS`) :
+ *   · `stream` (et toute page sans nature encore) : un titre, sa rangée de filtres, puis des cartes ;
+ *   · `view` : un titre et un cadre à la hauteur de l'écran, son sommaire à gauche au bureau ;
+ *   · `reference` : la porte, le mot-symbole et deux blocs.
+ * Le squelette ne dit rien d'autre que « ça vient » (`aria-busy`) ; aucune carte n'est inventée.
+ */
 export function GateSkeleton() {
+  const pathname = usePathname()
+  const kind = (pathname ? routeViewOf(pathname) : null) ?? "stream"
+  if (kind === "reference") {
+    return (
+      <div data-skeleton="reference" className="mx-auto flex w-full max-w-[792px] flex-col gap-4 px-4 py-6" aria-busy="true">
+        <Wordmark className="w-32" />
+        <Skeleton className="h-28 w-full rounded-card" />
+        <Skeleton className="h-40 w-full rounded-card" />
+      </div>
+    )
+  }
+  if (kind === "view") {
+    return (
+      <div data-skeleton="view" className="mx-auto flex h-dvh w-full max-w-[1080px] flex-col gap-4 px-4 py-6" aria-busy="true">
+        <Skeleton className="h-9 w-56 rounded-field" />
+        <div className="grid min-h-0 flex-1 gap-4 md:grid-cols-[220px_minmax(0,1fr)]">
+          <div className="hidden flex-col gap-2 md:flex">
+            {[0, 1, 2, 3, 4].map((row) => <Skeleton key={row} className="h-10 w-full rounded-field" />)}
+          </div>
+          <Skeleton className="h-full min-h-64 w-full rounded-card" />
+        </div>
+      </div>
+    )
+  }
   return (
-    <div className="mx-auto flex w-full max-w-[792px] flex-col gap-4 px-4 py-6" aria-busy="true">
-      <Wordmark className="w-32" />
-      <Skeleton className="h-28 w-full rounded-xl" />
-      <Skeleton className="h-40 w-full rounded-xl" />
-      <Skeleton className="h-40 w-full rounded-xl" />
+    <div data-skeleton="stream" className="mx-auto flex w-full max-w-[792px] flex-col gap-4 px-4 py-6" aria-busy="true">
+      <Skeleton className="h-9 w-48 rounded-field" />
+      <div className="flex gap-2">
+        {[0, 1, 2].map((chip) => <Skeleton key={chip} className="h-10 w-24 rounded-chip" />)}
+      </div>
+      <Skeleton className="h-40 w-full rounded-card" />
+      <Skeleton className="h-40 w-full rounded-card" />
+      <Skeleton className="h-40 w-full rounded-card" />
     </div>
   )
 }
