@@ -12,6 +12,15 @@ export function incoming(link: string | null): string | null {
   try {
     const url = new URL(link)
     if (url.origin !== ORIGIN || url.username || url.password) return null
+    if (url.pathname === "/notifications/ouvrir") {
+      // La session embarquée relit l'avis et les droits. Seule une référence opaque lui est transmise.
+      const references = url.searchParams.getAll("reference")
+      const reference = references[0]
+      const entry = ORIGIN + url.pathname
+      return references.length === 1 && reference && reference.length <= 64 && !/[^a-zA-Z0-9_-]/.test(reference)
+        ? entry + "?reference=" + reference
+        : entry
+    }
     if (url.pathname === "/mobile/ouvrir") return ORIGIN + "/passerelle/consulat?mode=app"
     if (url.pathname === "/mobile/retour") {
       const values = new URLSearchParams(url.hash.slice(1))
