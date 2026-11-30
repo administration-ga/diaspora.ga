@@ -1470,14 +1470,16 @@ describe("réseau simple (ADR-0041 du moteur) : la coque ne monte que les module
     expect(hrefs).not.toContain(routes.myMentoring())
   })
 
-  it("l'adresse d'un module fermé dit « introuvable » dans la coque, comme une page qui n'existe pas", () => {
+  it("l'adresse d'un module fermé dit « pas encore ouverte » dans la coque, avec le fil et l'aide (D-9)", () => {
     renderShell({ pathname: routes.jobs(), features: [] })
-    expect(screen.getByRole("heading", { level: 1, name: t("notFound.title") })).toBeTruthy()
+    expect(screen.getByRole("heading", { level: 1, name: t("featureClosed.title") })).toBeTruthy()
+    expect(screen.queryByRole("heading", { level: 1, name: t("notFound.title") })).toBeNull()
     expect(screen.queryByRole("button", { name: "Quoi de neuf ?" })).toBeNull()
     expect(screen.getByRole("link", { name: t("appError.backToFeed") }).getAttribute("href")).toBe(routes.feed())
+    expect(screen.getAllByRole("link", { name: t("nav.help") }).map((link) => link.getAttribute("href"))).toContain(routes.help())
     cleanup()
     renderShell({ pathname: routes.jobs(), features: ["pages", "jobs"] })
-    expect(screen.queryByRole("heading", { level: 1, name: t("notFound.title") })).toBeNull()
+    expect(screen.queryByRole("heading", { level: 1, name: t("featureClosed.title") })).toBeNull()
     expect(screen.getByRole("button", { name: "Quoi de neuf ?" })).toBeTruthy()
   })
 
@@ -1486,7 +1488,7 @@ describe("réseau simple (ADR-0041 du moteur) : la coque ne monte que les module
     expect(screen.getByRole("button", { name: "Quoi de neuf ?" })).toBeTruthy()
     cleanup()
     renderShell({ pathname: routes.mentoring(), features: "loading" })
-    expect(screen.queryByRole("heading", { level: 1, name: t("notFound.title") })).toBeNull()
+    expect(screen.queryByRole("heading", { level: 1, name: t("featureClosed.title") })).toBeNull()
     expect(screen.queryByRole("button", { name: "Quoi de neuf ?" })).toBeNull()
   })
 })

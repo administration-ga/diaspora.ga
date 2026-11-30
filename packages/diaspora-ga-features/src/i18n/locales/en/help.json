@@ -211,5 +211,9 @@
   },
   "nav": {
     "help": "Help"
+  },
+  "featureClosed": {
+    "title": "This section is not open yet.",
+    "body": "It is not open on DIASPORA yet. The other sections remain available to you."
   }
 }

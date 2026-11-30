@@ -211,5 +211,9 @@
   },
   "nav": {
     "help": "Aide"
+  },
+  "featureClosed": {
+    "title": "Cette rubrique n'est pas encore ouverte.",
+    "body": "Elle n'est pas encore ouverte sur DIASPORA. Les autres rubriques restent à votre disposition."
   }
 }
