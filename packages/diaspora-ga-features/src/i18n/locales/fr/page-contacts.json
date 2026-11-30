@@ -50,7 +50,7 @@
       "lead": "Les membres qui écrivent à la page. Acceptée, une prise de contact ouvre une conversation où la page répond d'une seule voix.",
       "unavailable": "Les prises de contact ne sont pas disponibles ici.",
       "empty": "Aucune prise de contact pour l'instant.",
-      "from": "De {{name}}",
+      "from": "{{name, de(capital: true)}}",
       "anonymous": "Membre au profil retiré",
       "accept": "Accepter",
       "decline": "Décliner",
