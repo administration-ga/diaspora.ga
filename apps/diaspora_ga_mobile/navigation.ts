@@ -3,6 +3,9 @@ import { publicShareUrl } from "./share-links"
 export const ORIGIN = "https://diaspora.ga"
 export const feed = ORIGIN + "/fil"
 
+/** Les vues de Messages qu'une adresse peut demander (`?brique=`) ; les Discussions gardent l'adresse nue. */
+const MESSAGES_BRIQUES: ReadonlySet<string> = new Set(["iappel", "icontact", "actus"])
+
 export function incoming(link: string | null): string | null {
   if (link === "diasporaga:///ouvrir") return ORIGIN + "/passerelle/consulat?mode=app&ouvrir=1"
   if (!link) return null
@@ -15,7 +18,12 @@ export function incoming(link: string | null): string | null {
       if (["state", "code"].every(key => /^[a-f0-9]{64}$/.test(values.get(key) ?? ""))) return ORIGIN + "/mobile/retour" + url.hash
     }
     // Android associates the inbox path, including links without a group invitation.
-    if (url.pathname === "/messages" && !url.searchParams.has("invitation-groupe")) return ORIGIN + "/messages"
+    // Messages dans la coque (30/11/2026) : la vue demandée (`?brique=iappel`, d'une notification
+    // d'appel manqué) survit à la normalisation ; tout autre paramètre (traceurs) tombe.
+    if (url.pathname === "/messages" && !url.searchParams.has("invitation-groupe")) {
+      const brique = url.searchParams.get("brique")
+      return ORIGIN + "/messages" + (brique !== null && MESSAGES_BRIQUES.has(brique) ? `?brique=${brique}` : "")
+    }
     const target = publicShareUrl(url)
     if (target && url.pathname.startsWith("/publication/") && url.hash === "#commenter") return target + "#commenter"
     return target

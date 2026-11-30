@@ -270,6 +270,14 @@
     "icomPublicReminders": {
       "intro": "Your conversations stay private in Messages. These public posts open and are read on the network."
     },
+    "icomViews": {
+      "conversations": "Chats",
+      "chooseConversation": "Choose a chat",
+      "chooseConversationBody": "Find your chats on the left, or start a new message with one of your connections.",
+      "loadedWindow": "Search and filters cover loaded chats. Load more for older direct chats. Groups are limited to the first 50 returned by the server.",
+      "loadedGroupsWindow": "Search and filters cover loaded chats. Groups are limited to the first 50 returned by the server.",
+      "noFilteredConversations": "No matching chat among those already loaded."
+    },
     "icomRelationsPanel": {
       "titleCall": "Calls",
       "viewSwitch": "Calls view"

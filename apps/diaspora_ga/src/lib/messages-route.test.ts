@@ -1,7 +1,7 @@
 // Dupliqué de ANTSIA/apps/antsia_ga/src/lib/messages-route.test.ts @ f1eed7f — adaptations : segment contextuel `mise-en-relation` accepté (CC-6), conversation commerciale toujours refusée ; en-tête de provenance.
 import { describe, expect, it } from "vitest"
 
-import { parseMessagesSegments } from "./messages-route"
+import { messagesRouteIsDetail, parseMessagesSegments } from "./messages-route"
 
 describe("parseMessagesSegments — l'adresse de la messagerie vers son aiguillage", () => {
   it("la liste, les deux composeurs et une conversation", () => {
@@ -26,5 +26,24 @@ describe("parseMessagesSegments — l'adresse de la messagerie vers son aiguilla
     expect(parseMessagesSegments(["inconnu"])).toBeNull()
     expect(parseMessagesSegments(["poste", "x"])).toBeNull()
     expect(parseMessagesSegments(["chat", "x", "y"])).toBeNull()
+  })
+})
+
+describe("messagesRouteIsDetail — Messages dans la coque : ce qui est immersif au téléphone", () => {
+  it("la liste n'est pas un détail : la coque garde son en-tête et sa barre", () => {
+    expect(messagesRouteIsDetail({})).toBe(false)
+  })
+
+  it.each([
+    [["nouveau"]],
+    [["nouveau-groupe"]],
+    [["chat", "c-1"]],
+    [["groupe", "g-1"]],
+    [["a", "awa.demo"]],
+    [["mise-en-relation", "fil-1"]],
+  ])("%j est un détail : conversation ou composeur", (segments) => {
+    const route = parseMessagesSegments(segments)
+    expect(route).not.toBeNull()
+    expect(messagesRouteIsDetail(route!)).toBe(true)
   })
 })

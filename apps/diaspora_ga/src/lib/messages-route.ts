@@ -28,6 +28,15 @@ export function parseMessagesSegments(segments: readonly string[]): MessagesRout
 }
 
 /**
+ * Messages dans la coque (30/11/2026) : l'adresse montre-t-elle un DÉTAIL — une conversation
+ * (`<genre>/<identifiant>`) ou un composeur (`nouveau`, `nouveau-groupe`) — plutôt que la liste ?
+ * Au téléphone, un détail est immersif : la coque masque son en-tête et sa barre basse.
+ */
+export function messagesRouteIsDetail(route: MessagesRouteTarget): boolean {
+  return route.compose !== undefined || (route.kind !== undefined && route.id !== undefined)
+}
+
+/**
  * C-04 (vague 1, 30/11/2026) — l'intention qu'une adresse de messagerie porte au bureau, quand le rail
  * droit est affiché (≥ 1 280 px) : la carte iCom s'ouvre ANCRÉE dans le rail, sur la conversation ou le
  * composeur demandé, au lieu de la fenêtre détachée du moteur qui recouvrait le rail (constaté le 29/11 à
