@@ -8,7 +8,7 @@ import { explicitSignOutHappened, rememberExplicitSignOut } from "@/lib/explicit
 import { parseReturnPath, peekReturnPath, rememberReturnPath } from "@/lib/return-path"
 import { routes } from "@/lib/routes"
 
-import { Gate, gateRedirect, type GateRequirement } from "./gate"
+import { Gate, gateRedirect, GateSkeleton, type GateRequirement } from "./gate"
 
 /**
  * La garde de session, côté client (confort de navigation : l'autorité reste au moteur).
@@ -17,8 +17,8 @@ import { Gate, gateRedirect, type GateRequirement } from "./gate"
  * n'a pas d'adhésion ou l'a quittée.
  */
 
-const mocks = vi.hoisted(() => ({ session: { status: "loading" } as unknown, replace: vi.fn() }))
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: mocks.replace, push: vi.fn() }) }))
+const mocks = vi.hoisted(() => ({ session: { status: "loading" } as unknown, replace: vi.fn(), pathname: "/fil" }))
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: mocks.replace, push: vi.fn() }), usePathname: () => mocks.pathname }))
 vi.mock("@diaspora-ga/features/data", async (original) => ({
   ...(await original<typeof import("@diaspora-ga/features/data")>()),
   useSession: () => mocks.session,
@@ -192,5 +192,25 @@ describe("CH-863 D2 — une entrée réussie oublie la déconnexion explicite", 
     cleanup()
     renderGate("member", SESSIONS["déclarée"])
     expect(explicitSignOutHappened()).toBe(false)
+  })
+})
+
+describe("C-03 — le squelette d'attente a la forme de la page qui vient", () => {
+  it.each([
+    ["/fil", "stream"],
+    ["/services", "stream"],
+    ["/parametres", "view"],
+    ["/moderation", "view"],
+    ["/entrer", "reference"],
+    ["/messages/conversation/42", "reference"],
+    ["/verification", "stream"],
+    ["/adresse-inconnue", "stream"],
+  ])("%s : squelette %s", (pathname, kind) => {
+    mocks.pathname = pathname
+    const { container } = render(<GateSkeleton />)
+    const skeleton = container.querySelector("[data-skeleton]")
+    expect(skeleton?.getAttribute("data-skeleton")).toBe(kind)
+    expect(skeleton?.getAttribute("aria-busy")).toBe("true")
+    mocks.pathname = "/fil"
   })
 })

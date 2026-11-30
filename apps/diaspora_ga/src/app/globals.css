@@ -30,7 +30,7 @@
 /* Keep the touch target stationary as the partner tab briefly peeks out. */
 @media (prefers-reduced-motion: no-preference) {
   [data-consulate-ticket]:not(:hover):not(:focus-visible) > span {
-    animation: consulate-peek 4s ease-in-out 2;
+    animation: consulate-peek var(--dg-duration-peek) ease-in-out 2;
   }
 }
 @keyframes consulate-peek {

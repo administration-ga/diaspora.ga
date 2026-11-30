@@ -170,6 +170,21 @@ describe("/services — le catalogue", () => {
     expect((screen.getByLabelText("Ville") as HTMLInputElement).value).toBe("Paris")
   })
 
+  it("CH-832 lot 6 : les filtres fins se replient ; l'adresse qui en porte les ouvre et les compte", () => {
+    mocks.searchPages.set("first", ready([card("o1")]))
+    const { unmount } = render(tree(<ServicesScreen />))
+    const closed = screen.getByText("Filtres").closest("details")
+    expect(closed?.open).toBe(false)
+    expect(within(closed as HTMLElement).getByLabelText("Ville")).toBeTruthy()
+    expect(screen.getByRole("searchbox", { name: "Rechercher" })).toBeTruthy()
+    unmount()
+    mocks.params = new URLSearchParams("ville=Lyon&mode=remote")
+    render(tree(<ServicesScreen />))
+    const opened = screen.getByText("Filtres").closest("details")
+    expect(opened?.open).toBe(true)
+    expect(within(opened as HTMLElement).getByText("2 filtres actifs")).toBeTruthy()
+  })
+
   it("met les filtres dans l'adresse et garde le budget dans l'écran", async () => {
     mocks.searchPages.set("first", ready([card("o1", { budgetFit: "quote", pricing: { mode: "quote" } })]))
     render(tree(<ServicesScreen />))

@@ -38,6 +38,7 @@ import { toast } from "sonner"
 import { routes } from "@/lib/routes"
 
 import { ConfirmSheet, ErrorNotice, RoleChip } from "./page-admin-parts"
+import { LegalTextLink } from "./legal-text-link"
 
 // ═══════════════════════════════════════════════════════════════
 // Mettre la page en sommeil
@@ -184,10 +185,10 @@ function PlatformContactLink(props: { readonly page: SleepingPageView }) {
   const { t } = useDiasporaGaT()
   return (
     <Button asChild variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal">
-      <NextLink href={routes.contact()} aria-label={t("pageSleep.expired.contactLabel", { name: props.page.name })}>
+      <LegalTextLink kind="contact" aria-label={t("pageSleep.expired.contactLabel", { name: props.page.name })}>
         <MailIcon aria-hidden />
         {t("pageSleep.expired.contact")}
-      </NextLink>
+      </LegalTextLink>
     </Button>
   )
 }

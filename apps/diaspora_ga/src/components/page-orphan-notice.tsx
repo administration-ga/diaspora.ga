@@ -23,6 +23,7 @@ import type { ReactNode } from "react"
 import { routes } from "@/lib/routes"
 
 import { usePageManagement } from "./page-admin-parts"
+import { LegalTextLink } from "./legal-text-link"
 
 export function PageOrphanNotice(props: { readonly pageId: string; readonly handle: string; readonly claimable: boolean }) {
   const management = usePageManagement()
@@ -54,10 +55,10 @@ function ContactNotice() {
   return (
     <Notice body={t("pageSleep.orphan.contactBody")}>
       <Button asChild variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal">
-        <NextLink href={routes.contact()}>
+        <LegalTextLink kind="contact">
           <MailIcon aria-hidden />
           {t("pageSleep.orphan.contact")}
-        </NextLink>
+        </LegalTextLink>
       </Button>
     </Notice>
   )

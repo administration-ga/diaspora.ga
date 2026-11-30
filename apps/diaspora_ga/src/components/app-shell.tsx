@@ -90,7 +90,8 @@ import { CreationActions } from "./creation-actions"
 import { ConsulateGatewaySheet } from "./consulate-gateway-sheet"
 import { FirstChoicesPrompt } from "./first-choices-prompt"
 import { IcomIsland, useEngineNetwork, useIcomNetwork } from "./icom"
-import { InformationSheet } from "./information-sheet"
+import { InformationReaderContext } from "./information-reader"
+import { InformationSheet, type InformationTarget } from "./information-sheet"
 import { MessagesUnreadReader } from "./messages-unread"
 import { NetworkStatusNotice } from "./network-status"
 import { useSignOutEverywhere } from "./sign-out-settings"
@@ -115,22 +116,8 @@ export function useComposer(): ComposerControl {
   return useContext(ComposerContext)
 }
 
-interface InformationReader {
-  /** La coque offre la page flottante « Informations » ; hors de la coque, non : un lien reste un lien. */
-  readonly available: boolean
-  /** Ouvre la page flottante ; à sa fermeture, le focus revient à `returnFocus` (le lien qui l'a ouverte). */
-  readonly open: (returnFocus: HTMLElement | null) => void
-}
-
-const InformationReaderContext = createContext<InformationReader>({ available: false, open: () => {} })
-
-/**
- * Ouvre la page flottante « Informations » de la coque depuis un écran (la ligne « Informations »
- * des réglages, une page = une vue, lot 2a) : la même feuille que le menu du compte.
- */
-export function useInformationReader(): InformationReader {
-  return useContext(InformationReaderContext)
-}
+// Le lecteur « Informations » vit dans son module ; la coque le réexporte pour ses écrans.
+export { useInformationReader } from "./information-reader"
 
 // ═══════════════════════════════════════════════════════════════
 // Arborescence (DG-005, menu léger CH-816) — une barre de cinq entrées au plus, le menu du compte
@@ -433,7 +420,6 @@ export function AppShell(props: AppShellProps) {
   // iCom (PD7) : en mode moteur, pour un membre qui peut écrire ; le dock se monte au bureau seulement
   // (seuil du moteur, 960 px ; inconnu au rendu serveur, donc rien avant le premier passage client).
   const icom = useIcomNetwork()
-  const network = useEngineNetwork()
   const desktop = useIsReseauMobile() === false
   // Les non-lus de Messages, remontés par le lecteur monté sous l'îlot iCom (UX-06) ; rien quand iCom est fermé.
   const [messagesUnread, setMessagesUnread] = useState(0)
@@ -486,8 +472,10 @@ export function AppShell(props: AppShellProps) {
   // du navigateur) ne la rouvre pas. État ajusté pendant le rendu, sans effet.
   if (informationAt !== null && informationAt !== pathname) setInformationAt(null)
   const informationReturn = useRef<HTMLElement | null>(null)
-  const openInformation = (returnFocus: HTMLElement | null) => {
+  const [informationTarget, setInformationTarget] = useState<InformationTarget | null>(null)
+  const openInformation = (returnFocus: HTMLElement | null, target?: InformationTarget) => {
     informationReturn.current = returnFocus
+    setInformationTarget(target ?? null)
     setInformationAt(pathname)
   }
 
@@ -650,6 +638,7 @@ export function AppShell(props: AppShellProps) {
             onOpenChange={(next) => setInformationAt(next ? pathname : null)}
             entries={information}
             returnFocus={() => informationReturn.current}
+            initial={informationTarget}
           />
         ) : null}
         {consulateLinks !== null && consulateEntry !== undefined && consulateState !== "attested" ? (

@@ -18,7 +18,7 @@ import { cn } from "../lib/cn"
 const trackClass =
   "flex w-full gap-1 overflow-x-auto rounded-[var(--esp-r-chrome)] bg-[var(--esp-neutral-chip)] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 const tabClass =
-  "inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-[var(--esp-r-chrome)] px-4 text-sm font-medium text-muted-foreground transition-[background-color,color,box-shadow] duration-150 ease-charte hover:text-foreground focus-visible:shadow-focus"
+  "inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-[var(--esp-r-chrome)] px-4 text-sm font-medium text-muted-foreground transition-[background-color,color,box-shadow] duration-base ease-charte hover:text-foreground focus-visible:shadow-focus"
 // Le curseur est la surface la plus claire de la piste, dans les deux thèmes (v3.2).
 const activeClass = "bg-thumb text-[var(--primary-700)] shadow-card"
 

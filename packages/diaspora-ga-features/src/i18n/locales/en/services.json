@@ -25,7 +25,10 @@
       "budgetHint": "Offers above it are left out; quote-based offers and offers in another currency stay listed, flagged.",
       "currency": "Budget currency",
       "submit": "Search",
-      "reset": "Clear filters"
+      "reset": "Clear filters",
+      "filters": "Filters",
+      "filtersActive_one": "{{count}} active filter",
+      "filtersActive_other": "{{count}} active filters"
     },
     "deliveryFilter": {
       "any": "All",

@@ -105,6 +105,10 @@
   --dg-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dg-duration-fast: 160ms;
   --dg-duration-base: 220ms;
+  /* Cascade d'entrée des cartes d'une liste (charte §9 : 30 ms dans le hub). */
+  --dg-stagger-step: 30ms;
+  /* Le coup d'œil de l'onglet consulat.ga : lent et rare, coupé par le mouvement réduit. */
+  --dg-duration-peek: 4s;
 }
 
 .dark[data-charte="diaspora-ga"],
@@ -121,5 +125,6 @@
   [data-charte="diaspora-ga"], [data-charte="diaspora-ga-gaboma"] {
     --dg-duration-fast: 0ms;
     --dg-duration-base: 0ms;
+    --dg-stagger-step: 0ms;
   }
 }

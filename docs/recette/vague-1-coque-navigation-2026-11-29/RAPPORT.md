@@ -106,3 +106,37 @@ Créer 18 px, comme la charte »). Commits `58213ec` et `f52433f`.
 Vérification complète sous le verrou commun, fin le 30/11 à 8 h 08 (heure de Paris) : moteur `c9874669` et
 application `f52433f`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
 fichiers suivis). Couple inscrit à `engine-compat.json`.
+
+## CH-832 lots 4 à 6, C-02 et C-03 (30/11/2026)
+
+Choix du 24/11 confirmés par le propriétaire le 30/11 (« Oui, confirme les choix du 24/11 et fais CH-832 ») ;
+C-02 et C-03 confirmés (« Oui, enchaîne aussi C-01, C-02 et C-03 »). Commits `cdb4cfc` (lot 5), `0d8ab68`
+(lot 4), `708f5e4` (lot 6), `5cfd273` (C-02) et `b2a59c3` (C-03), sur la branche `vague-1/ch-832-lots-4-6`.
+
+- **Lot 4** : dans la coque du membre, un lien vers les règles, le contact ou une rubrique ouvre la page flottante
+  « Informations » sur ce texte et rend le focus à la fermeture ; hors de la coque, ou par un clic modifié, il reste
+  un lien. Le lecteur se lit par rubrique ou d'un trait (« Lire tout le texte à la suite »).
+- **Lot 5** : une feuille ouverte pose une entrée d'historique ; le retour du navigateur la ferme ou remonte d'un
+  niveau. Constaté en tests et au navigateur ; **le constat sur un vrai iPhone et un vrai Android reste à faire**.
+- **Lot 6** : premier élément de la collection, démonstration locale avec tous les modules ouverts.
+
+  | Page | Modules de la démonstration | 390 × 844 avant | 390 × 844 après | 1 280 × 800 après | 320 × 640 après |
+  |---|---|---|---|---|---|
+  | `/communautes` | fermés (par défaut) | 61 % | 40 % | 46 % | 55 % |
+  | `/communautes` | tous ouverts | — | 57 % | 57 % | 88 % |
+  | `/services` | ouverts | 132 % | 59 % | 47 % | 87 % |
+  | `/membres` | sans effet | 32 % | 32 % | 28 % | 49 % |
+
+  Hub : en-tête resserré, « Changer de pays » en icône sous 420 px, « À propos du hub » dans l'en-tête avec la
+  portée des compteurs. Services : recherche et bouton sur une ligne, filtres fins dans un volet « Filtres »,
+  ouvert d'office et compté quand l'adresse en porte. Le critère de 60 % tient à 390 × 844 et 1 280 × 800 ; à
+  320 × 640, le hub et les services restent au-dessus.
+- **C-02** : les durées écrites en dur lisent les jetons de la charte (160 ms, 220 ms) ; les listes du hub entrent
+  en cascade de 30 ms (charte §9 ; la proposition disait 40 ms, la charte prévaut) ; le mouvement réduit ramène
+  tout à zéro. Cliquet `apps/diaspora_ga/src/ratchets/motion-tokens.test.ts`.
+- **C-03** : trois squelettes d'attente choisis par la nature de la page (flux, vue, référence) ; constaté dans le
+  HTML du serveur (`/fil` et `/communautes` en flux, `/parametres` et `/moderation` en vue).
+
+Vérification complète sous le verrou commun, du 30/11 8 h 49 à 9 h 02 (heure de Paris) : moteur `c9874669` et
+application `b2a59c3`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
+fichiers suivis). Couple inscrit à `engine-compat.json`.

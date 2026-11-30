@@ -86,7 +86,7 @@ function Hub(props: { iso: string; membership: MembershipView }) {
   return <HubContent country={parsed.value} membership={props.membership} locale={locale} />
 }
 
-function CountryJump(props: { membership: MembershipView; label: string; current?: CountryCode }) {
+function CountryJump(props: { membership: MembershipView; label: string; current?: CountryCode; compact?: boolean }) {
   const { t } = useDiasporaGaT()
   const router = useRouter()
   return (
@@ -98,9 +98,9 @@ function CountryJump(props: { membership: MembershipView; label: string; current
       rememberKey="diaspora-ga:hubs:recents"
       home={props.membership.facet.countryOfResidence}
       trigger={
-        <Button variant="outline">
+        <Button variant="outline" className={props.compact ? "max-[419px]:size-11 max-[419px]:px-0" : undefined}>
           <ArrowLeftRightIcon aria-hidden />
-          {props.label}
+          <span className={props.compact ? "max-[419px]:sr-only" : undefined}>{props.label}</span>
         </Button>
       }
     />
@@ -157,35 +157,31 @@ function HubBody(props: HubContentProps & { readonly pages: HubPagesQuery | null
   return (
     <>
       <header className="overflow-hidden rounded-2xl bg-card shadow-card">
-        <div className="flex flex-col gap-5 p-5 md:flex-row md:items-end md:justify-between md:p-6">
-          <div className="flex items-end gap-4">
-            <CountryMonument country={props.country} />
-            <div className="pb-1">
-              <h1 className="font-display text-2xl font-bold leading-tight min-[420px]:text-3xl md:text-4xl">{t("hub.title", { country: name })}</h1>
-              {hub.status === "ready" ? (
-                <p className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold">
-                  <span aria-hidden className={hub.data.open ? "size-2 rounded-full bg-[var(--success)]" : "size-2 rounded-full bg-[var(--warning)]"} />
-                  {hub.data.open ? t("hub.open") : t("hub.notOpen")}
-                </p>
-              ) : null}
-            </div>
+        {/* CH-832 lot 6 : au téléphone, l'en-tête se resserre pour laisser le contenu dans le premier écran. */}
+        <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-end gap-3 p-4 min-[420px]:grid-cols-[auto_minmax(0,1fr)] md:flex md:flex-row md:items-end md:gap-4 md:p-6">
+          <CountryMonument country={props.country} className="text-[48px] min-[420px]:text-[64px]" />
+          <div className="min-w-0 pb-1">
+            <h1 className="font-display text-xl font-bold leading-tight min-[360px]:text-2xl min-[420px]:text-3xl md:text-4xl">{t("hub.title", { country: name })}</h1>
+            {hub.status === "ready" ? (
+              <p className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold">
+                <span aria-hidden className={hub.data.open ? "size-2 rounded-full bg-[var(--success)]" : "size-2 rounded-full bg-[var(--warning)]"} />
+                {hub.data.open ? t("hub.open") : t("hub.notOpen")}
+              </p>
+            ) : null}
           </div>
-          <div className="flex flex-wrap gap-2">
-            <CountryJump membership={props.membership} label={t("hub.switch")} current={props.country} />
+          {/* Sous 420 px, le bouton se replie en icône à côté du titre ; son nom reste « Changer de pays ». */}
+          <div className="flex flex-wrap gap-2 self-start min-[420px]:col-span-2 min-[420px]:self-auto md:ml-auto md:self-end">
+            <CountryJump membership={props.membership} label={t("hub.switch")} current={props.country} compact />
           </div>
         </div>
         {/* HB-05 : un compteur du moteur sans date de passage n'est pas mesuré ; il ne s'affiche pas. */}
         {hub.status === "ready" && !hub.data.counters.dormant && hubCountersMeasured(hub.data) ? (
-          <div className={cn("grid grid-cols-2 gap-4 border-t border-border bg-[var(--ink-50)] px-5 py-4 md:px-6", counterColumns === 4 ? "sm:grid-cols-4" : counterColumns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+          <div className={cn("grid gap-x-4 gap-y-3 border-t border-border bg-[var(--ink-50)] px-4 py-3 md:gap-4 md:px-6 md:py-4", counterColumns === 1 ? "grid-cols-1" : "grid-cols-2", counterColumns === 4 ? "sm:grid-cols-4" : counterColumns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
             <StatCounter value={hub.data.counters.members} label={t("hub.counters.members")} />
             {pagesOpen ? <StatCounter value={hub.data.counters.associations} label={t("hub.counters.associations")} /> : null}
             {pagesOpen ? <StatCounter value={hub.data.counters.companies} label={t("hub.counters.companies")} /> : null}
             {/* Non mesurés (EV-02), les évènements n'ont pas de nombre : jamais un zéro de façade. */}
             {eventsCounted ? <StatCounter value={hub.data.counters.upcomingEvents} label={t("hub.counters.events")} /> : null}
-            {hub.data.countersSource === "demo" ? (
-              <p className="col-span-full text-[11px] text-muted-foreground">{t("hub.countersDemo")}</p>
-            ) : null}
-            <HubCountersNote computedAt={hub.data.countersComputedAt} />
           </div>
         ) : null}
         {/* HB-04 : les rubriques du pays du hub, le pays consulté compris ; la résidence ne change pas.
@@ -195,9 +191,23 @@ function HubBody(props: HubContentProps & { readonly pages: HubPagesQuery | null
             <CommunityShortcuts country={props.country} />
           </div>
         ) : null}
+        {/* CH-832 lot 6 : « À propos » ferme l'en-tête ; la date et la portée des compteurs s'y lisent. */}
+        {hub.status === "ready" ? (
+          <HubAbout
+            inHeader
+            open={hub.data.open}
+            countryLabel={name}
+            countersNote={
+              !hub.data.counters.dormant && hubCountersMeasured(hub.data) ? (
+                <div className="flex flex-col gap-0.5">
+                  {hub.data.countersSource === "demo" ? <p className="text-[11px] text-muted-foreground">{t("hub.countersDemo")}</p> : null}
+                  <HubCountersNote computedAt={hub.data.countersComputedAt} />
+                </div>
+              ) : null
+            }
+          />
+        ) : null}
       </header>
-
-      {hub.status === "ready" ? <HubAbout open={hub.data.open} countryLabel={name} /> : null}
 
       {searchParams.get("bienvenue") === "1" && isHome ? (
         <FloatingNotice
@@ -277,7 +287,7 @@ function HubSections(props: {
   return (
     <>
       {pagesOpen && pages.status === "ready" && pages.data.officialPages.length > 0 ? (
-        <section aria-labelledby="hub-officiel" className="flex flex-col gap-3">
+        <section aria-labelledby="hub-officiel" className="stagger-rise flex flex-col gap-3">
           <h2 id="hub-officiel" className="font-display text-xl font-bold">
             {t("hub.official")}
           </h2>
@@ -311,7 +321,7 @@ function HubSections(props: {
           />
         </FolderTabsContent>
         {eventsOpen ? (
-        <FolderTabsContent value="evenements" className="flex flex-col gap-3">
+        <FolderTabsContent value="evenements" className="stagger-rise flex flex-col gap-3">
           {/* La démonstration joint au hub ses évènements fictifs, d'un autre modèle (catégorie, ville, portée) que EV-05 réunira. */}
           {hub.eventsSource === "demo" ? (
             hub.events.length === 0 ? (
@@ -330,7 +340,7 @@ function HubSections(props: {
         ) : null}
         {pagesOpen ? (
         <>
-        <FolderTabsContent value="associations" className="grid gap-3 sm:grid-cols-2">
+        <FolderTabsContent value="associations" className="stagger-rise grid gap-3 sm:grid-cols-2">
           <HubPageList
             pages={pages}
             pick={(data) => ({ rows: data.associations, more: data.more.associations })}
@@ -346,7 +356,7 @@ function HubSections(props: {
             }
           />
         </FolderTabsContent>
-        <FolderTabsContent value="entreprises" className="grid gap-3 sm:grid-cols-2">
+        <FolderTabsContent value="entreprises" className="stagger-rise grid gap-3 sm:grid-cols-2">
           <HubPageList
             pages={pages}
             pick={(data) => ({ rows: data.companies, more: data.more.companies })}

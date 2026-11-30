@@ -33,6 +33,17 @@ type Level =
 
 const INDEX: Level = { level: "index" }
 
+/** CH-832 lot 4 : un lien interne ouvre la page flottante sur un texte, voire une rubrique. */
+export interface InformationTarget {
+  readonly kind: LegalTextKind
+  readonly section?: string | null
+}
+
+function levelOf(target: InformationTarget | null | undefined): Level {
+  if (target === null || target === undefined) return INDEX
+  return target.section ? { level: "section", kind: target.kind, section: target.section } : { level: "text", kind: target.kind }
+}
+
 /** Le texte qu'ouvre une entrée ; `null` : la charte graphique, une page vivante, reste un lien ordinaire. */
 function textOf(entry: InformationSheetEntry): LegalTextKind | null {
   return (INFORMATION_ENTRY_TEXTS as Readonly<Partial<Record<MemberMenuEntryId, LegalTextKind | null>>>)[entry.id] ?? null
@@ -52,7 +63,7 @@ function textOf(entry: InformationSheetEntry): LegalTextKind | null {
  * page publique ; la charte reste un lien ordinaire qui quitte la feuille. Le focus va, à chaque
  * niveau, sur son titre ; à la fermeture, il revient à l'avatar qui a ouvert le menu du compte.
  *
- * Limite assumée (lot 5) : le retour du téléphone ne remonte pas d'un niveau.
+ * Le retour du téléphone remonte d'un niveau, puis ferme (lot 5, primitive `Sheet`).
  */
 export function InformationSheet(props: {
   readonly open: boolean
@@ -60,6 +71,8 @@ export function InformationSheet(props: {
   readonly entries: readonly InformationSheetEntry[]
   /** Où rendre le focus à la fermeture : l'avatar qui a ouvert le menu ou la feuille du compte. */
   readonly returnFocus: () => HTMLElement | null
+  /** Le texte, voire la rubrique, qu'ouvre un lien interne ; absent : l'index. */
+  readonly initial?: InformationTarget | null
 }) {
   return (
     <Sheet open={props.open} onOpenChange={props.onOpenChange}>
@@ -73,10 +86,11 @@ function InformationPanel(props: {
   readonly onOpenChange: (open: boolean) => void
   readonly entries: readonly InformationSheetEntry[]
   readonly returnFocus: () => HTMLElement | null
+  readonly initial?: InformationTarget | null
 }) {
   const { t, locale } = useDiasporaGaT()
   const router = useRouter()
-  const [level, setLevel] = useState<Level>(INDEX)
+  const [level, setLevel] = useState<Level>(() => levelOf(props.initial))
   const contentId = useId()
   const describedBy = useId()
   // Un changement de niveau voulu par la feuille (index → texte, « Retour ») pose le focus sur le
@@ -123,6 +137,12 @@ function InformationPanel(props: {
       // montrer sommaire et rubrique côte à côte.
       className={cn("h-[min(88dvh,780px)]", kind === null ? "md:h-auto" : "md:h-[min(680px,88dvh)] md:w-[min(920px,calc(100vw-2rem))]")}
       bodyClassName={cn("flex flex-col", kind !== null && "tall:overflow-hidden")}
+      // Lot 5 : le retour du téléphone remonte d'un niveau (rubrique → texte → index), puis ferme.
+      onBack={() => {
+        if (up === null) return false
+        go(up)
+        return true
+      }}
       onOpenAutoFocus={(event) => {
         event.preventDefault()
         titleElement()?.focus()

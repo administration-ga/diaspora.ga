@@ -303,6 +303,16 @@ describe("HubScreen — à propos du hub (HB-05)", () => {
     expect(details).not.toHaveTextContent(/ouvert le|ouvert depuis/i)
   })
 
+  it("CH-832 lot 6 : ferme l'en-tête, et la portée des compteurs s'y lit au lieu d'allonger la bande", () => {
+    mocks.hub = { status: "ready", data: hub }
+    render(tree())
+
+    const { details } = about()
+    expect(details.closest("header")).not.toBeNull()
+    expect(details).toHaveTextContent("Membres visibles : ceux qui ont choisi l'annuaire.")
+    expect(screen.getAllByText("Membres visibles : ceux qui ont choisi l'annuaire.")).toHaveLength(1)
+  })
+
   it("un pays pas encore ouvert : ce que l'on peut y faire, sans promesse de relecture", () => {
     mocks.hub = { status: "ready", data: { ...hub, country: "ES", open: false } }
     render(tree("es"))

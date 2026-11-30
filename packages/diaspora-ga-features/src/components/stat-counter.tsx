@@ -23,7 +23,7 @@ export function StatCounter(props: { value: CounterPresentation; label: string; 
       <span
         className={cn(
           "font-mono font-semibold leading-none tracking-tight text-foreground",
-          props.value.kind === "value" ? "text-2xl" : "text-base",
+          props.value.kind === "value" ? "text-xl sm:text-2xl" : "text-base",
         )}
       >
         {shown}

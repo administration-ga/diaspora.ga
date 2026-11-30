@@ -94,3 +94,32 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   "/mentorat/[mentorId]": "pending",
   "/kit-arrivee/[resourceId]": "pending",
 }
+
+// Un segment de page en motif d'adresse : `[[...x]]` facultatif, `[...x]` un ou plusieurs, `[x]` un seul.
+function pagePattern(page: string): RegExp {
+  const body = page
+    .split("/")
+    .filter(Boolean)
+    .map((segment) => {
+      if (/^\[\[\.\.\..+\]\]$/.test(segment)) return "(?:/.*)?"
+      if (/^\[\.\.\..+\]$/.test(segment)) return "/.+"
+      if (/^\[.+\]$/.test(segment)) return "/[^/]+"
+      return `/${segment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`
+    })
+    .join("")
+  return new RegExp(`^${body.length > 0 ? body : "/"}/?$`)
+}
+
+// Les pages fixes avant les pages à paramètres : `/mon-activite` n'est pas lue comme `/mon-activite/demandes/[requestId]`.
+const PAGE_PATTERNS = Object.entries(ROUTE_VIEWS)
+  .map(([page, view]) => ({ pattern: pagePattern(page), view, dynamic: (page.match(/\[/g) ?? []).length }))
+  .sort((a, b) => a.dynamic - b.dynamic)
+
+/**
+ * C-03 : la nature de la page qu'une adresse affiche (son chemin, sans requête ni ancre), pour
+ * choisir le squelette de chargement ; `null` pour une adresse qu'aucune page ne sert.
+ */
+export function routeViewOf(pathname: string): RouteView | null {
+  const path = pathname.split(/[?#]/)[0] || "/"
+  return PAGE_PATTERNS.find((entry) => entry.pattern.test(path))?.view ?? null
+}
