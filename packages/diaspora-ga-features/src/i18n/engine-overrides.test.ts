@@ -100,3 +100,31 @@ describe("textes du moteur — le « live » de DIASPORA", () => {
     expect(engine.direct.create.title).toBe("Créer")
   })
 })
+
+/**
+ * N-07 (vague 1, 30/11/2026) — le glossaire de DIASPORA.GA : « Messages » et « Discussions » pour la
+ * messagerie, « Actus » pour les publications de vingt-quatre heures, « Appels » pour les appels. Les
+ * noms de produit de l'espace agent (iCom, iChat, iAppel, « Statuts ») ne s'affichent jamais dans
+ * les surfaces du moteur que DIASPORA.GA monte. « iCom Pro » reste hors du glossaire : fermé ici.
+ */
+describe("textes du moteur — le glossaire de DIASPORA (N-07)", () => {
+  const PRODUCT_NAMES = /\biCom\b(?! Pro)|\biChat\b|\biAppel\b/
+  /** « Statuts » au sens des actus (et non le statut d'une adhésion, d'une présence ou d'une demande). */
+  const STORY_STATUS_KEYS = ["messagerie.icomDock.tabs.actus", "messagerie.icomMobileTabs.unseenStatuses", "messagerie.icomActusPanel"]
+
+  it.each(["fr", "en"] as const)("%s : aucun nom de produit de l'espace agent dans les espaces du moteur servis", (locale) => {
+    const composed = DIASPORA_GA_ENGINE_RESOURCES[locale] as Record<string, Tree>
+    const offenders: string[] = []
+    for (const namespace of ["messagerie", "reseau"]) {
+      for (const [key, text] of flatten(composed[namespace]!, namespace)) if (PRODUCT_NAMES.test(text)) offenders.push(`${key} : ${text}`)
+    }
+    expect(offenders).toEqual([])
+  })
+
+  it.each(["fr", "en"] as const)("%s : les actus ne s'appellent jamais « statuts »", (locale) => {
+    const composed = DIASPORA_GA_ENGINE_RESOURCES[locale] as Record<string, Tree>
+    const story = /\b[Ss]tatut|\b[Ss]tatus/
+    const offenders = [...flatten(composed.messagerie!, "messagerie")].filter(([key, text]) => STORY_STATUS_KEYS.some((prefix) => key.startsWith(prefix)) && story.test(text))
+    expect(offenders).toEqual([])
+  })
+})

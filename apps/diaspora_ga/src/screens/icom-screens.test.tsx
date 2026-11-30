@@ -162,7 +162,7 @@ describe("Les statuts en pages — lecture et création distinctes", () => {
     if (state === "suspendue") mocks.membership = { ...membership, status: state, canPublish: false }
     render(storiesTree(true))
 
-    expect(screen.getByRole("heading", { level: 1, name: "Statuts" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { level: 1, name: "Actus" })).toBeInTheDocument()
     expect(screen.getByText("Messagerie indisponible")).toBeInTheDocument()
     expect(mocks.viewer).not.toHaveBeenCalled()
   })

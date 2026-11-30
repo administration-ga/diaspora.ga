@@ -175,6 +175,22 @@
       "text": {
         "conferencesEnDirectAvecRediffusions": "No live right now; replays are further down."
       }
+    },
+    "reseauDesktopIcomLink": {
+      "label": "Messages",
+      "open": "Open messages",
+      "openWithUnread_one": "Open messages — {{count}} unread conversation",
+      "openWithUnread_many": "Open messages — {{count}} unread conversations",
+      "openWithUnread_other": "Open messages — {{count}} unread conversations"
+    },
+    "reseauAgentPage": {
+      "railEndLabel": "Messages and network discovery"
+    },
+    "reseauMobileHeader": {
+      "icomOpen": "Open messages",
+      "icomOpenWithUnread_one": "Open messages — {{count}} unread conversation",
+      "icomOpenWithUnread_many": "Open messages — {{count}} unread conversations",
+      "icomOpenWithUnread_other": "Open messages — {{count}} unread conversations"
     }
   },
   "iappel": {
@@ -199,6 +215,64 @@
   "messagerie": {
     "groupCallInviteePicker": {
       "convoke": "Go live"
+    },
+    "icomBrickHeader": {
+      "detach": "Detach messages into a window"
+    },
+    "icomDock": {
+      "tabs": {
+        "actus": {
+          "description": "Stories from your network",
+          "label": "Stories"
+        },
+        "iappel": {
+          "label": "Calls"
+        },
+        "ichat": {
+          "label": "Chats"
+        }
+      }
+    },
+    "icomMobileTabBar": {
+      "navLabel": "Messages navigation",
+      "subtabsLabel": "Messages sections"
+    },
+    "icomMobileTabs": {
+      "unseenStatuses_one": "{{count}} unseen story",
+      "unseenStatuses_other": "{{count}} unseen stories"
+    },
+    "messagerieDesktopPage": {
+      "opening": "Opening messages…"
+    },
+    "messagerieDock": {
+      "collapse": "Collapse messages",
+      "detach": "Detach messages into a window",
+      "expand": "Expand messages",
+      "floatingLabel": "Messages — detached window",
+      "moveWindow": "Move the messages window",
+      "reattach": "Dock messages back into the column",
+      "title": "Messages"
+    },
+    "messagerieListPage": {
+      "title": "Messages"
+    },
+    "messagerieListView": {
+      "titleCompact": "Chats"
+    },
+    "icomSpace": {
+      "personal": "Messages"
+    },
+    "icomActusPanel": {
+      "title": "Stories",
+      "bodyLabel": "Stories — your connections' 24-hour posts",
+      "caption": "Your connections' stories last twenty-four hours, just like on the feed."
+    },
+    "icomPublicReminders": {
+      "intro": "Your conversations stay private in Messages. These public posts open and are read on the network."
+    },
+    "icomRelationsPanel": {
+      "titleCall": "Calls",
+      "viewSwitch": "Calls view"
     }
   },
   "rules": {

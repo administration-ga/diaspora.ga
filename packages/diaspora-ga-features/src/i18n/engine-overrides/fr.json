@@ -175,6 +175,22 @@
       "text": {
         "conferencesEnDirectAvecRediffusions": "Aucun live en direct ; les replays sont plus bas."
       }
+    },
+    "reseauDesktopIcomLink": {
+      "label": "Messages",
+      "open": "Ouvrir la messagerie",
+      "openWithUnread_one": "Ouvrir la messagerie — {{count}} conversation non lue",
+      "openWithUnread_many": "Ouvrir la messagerie — {{count}} conversations non lues",
+      "openWithUnread_other": "Ouvrir la messagerie — {{count}} conversations non lues"
+    },
+    "reseauAgentPage": {
+      "railEndLabel": "Messagerie et découverte du réseau"
+    },
+    "reseauMobileHeader": {
+      "icomOpen": "Ouvrir la messagerie",
+      "icomOpenWithUnread_one": "Ouvrir la messagerie — {{count}} conversation non lue",
+      "icomOpenWithUnread_many": "Ouvrir la messagerie — {{count}} conversations non lues",
+      "icomOpenWithUnread_other": "Ouvrir la messagerie — {{count}} conversations non lues"
     }
   },
   "iappel": {
@@ -199,6 +215,64 @@
   "messagerie": {
     "groupCallInviteePicker": {
       "convoke": "Lancer un live"
+    },
+    "icomBrickHeader": {
+      "detach": "Détacher la messagerie en fenêtre"
+    },
+    "icomDock": {
+      "tabs": {
+        "actus": {
+          "description": "Les actus de votre réseau",
+          "label": "Actus"
+        },
+        "iappel": {
+          "label": "Appels"
+        },
+        "ichat": {
+          "label": "Discussions"
+        }
+      }
+    },
+    "icomMobileTabBar": {
+      "navLabel": "Navigation de la messagerie",
+      "subtabsLabel": "Rubriques de la messagerie"
+    },
+    "icomMobileTabs": {
+      "unseenStatuses_one": "{{count}} actu non vue",
+      "unseenStatuses_other": "{{count}} actus non vues"
+    },
+    "messagerieDesktopPage": {
+      "opening": "Ouverture de la messagerie…"
+    },
+    "messagerieDock": {
+      "collapse": "Rétracter la messagerie",
+      "detach": "Détacher la messagerie en fenêtre",
+      "expand": "Déployer la messagerie",
+      "floatingLabel": "Messages — fenêtre détachée",
+      "moveWindow": "Déplacer la fenêtre de la messagerie",
+      "reattach": "Ré-ancrer la messagerie dans la colonne",
+      "title": "Messages"
+    },
+    "messagerieListPage": {
+      "title": "Messages"
+    },
+    "messagerieListView": {
+      "titleCompact": "Discussions"
+    },
+    "icomSpace": {
+      "personal": "Messages"
+    },
+    "icomActusPanel": {
+      "title": "Actus",
+      "bodyLabel": "Actus — les publications de 24 heures de vos relations",
+      "caption": "Les actus de vos relations vivent vingt-quatre heures, comme sur le fil."
+    },
+    "icomPublicReminders": {
+      "intro": "Vos échanges restent privés dans la messagerie. Ces publications publiques s'ouvrent et se consultent dans le réseau."
+    },
+    "icomRelationsPanel": {
+      "titleCall": "Appels",
+      "viewSwitch": "Vue des appels"
     }
   },
   "rules": {
