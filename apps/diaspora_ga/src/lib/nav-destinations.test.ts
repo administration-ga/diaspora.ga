@@ -43,6 +43,7 @@ const OUTSIDE_SHELL: readonly RouteKey[] = [
   "communityRules",
   "communityRule",
   "contact",
+  "help",
   "health",
   "healthApi",
   "appIcon",

@@ -386,6 +386,8 @@ export const routes = {
   /** Revendiquer une page existante (preuves privées, instruction). */
   pageClaim: (handle: string) => `/pages/${handle}/revendiquer`,
   settings: () => "/parametres",
+  /** Le pays de résidence, dans les réglages (rubrique « Pays »). */
+  settingsCountry: () => "/parametres#facette",
   /** Les choix privés de masquage et de sourdine dans le fil. */
   settingsFeed: () => "/parametres#mon-fil",
   /** Images du profil commun, sans commandes de retrait global de profil. */
@@ -431,6 +433,8 @@ export const routes = {
   /** Une règle de la communauté, à son ancre (MD-05) : celle que vise le motif d'un signalement. */
   communityRule: (rule: CommunityRule) => `/regles-communaute#${COMMUNITY_RULE_ANCHORS[rule]}`,
   contact: () => "/contact",
+  /** UX-04 — l'aide, lisible sans session ; un thème par ancre. */
+  help: () => "/aide",
   health: () => "/sante-fonctionnelle",
   healthApi: () => "/api/sante-fonctionnelle",
   /**
@@ -501,6 +505,8 @@ export const anchors = {
   legalSummary: "#sommaire",
   /** La liste des rubriques des réglages : au téléphone, la vue d'arrivée, que rouvre la ligne « Toutes les rubriques » (lot 2a). */
   settingsList: "#rubriques",
+  /** La liste des thèmes de l'aide (UX-04). */
+  helpList: "#aide-themes",
   /** Les deux onglets de « Mes données » (lot 2b) : liens natifs, valables dans les réglages comme à `/mes-donnees`. */
   dataRightsExport: "#mes-donnees",
   dataRightsDecisions: "#mes-decisions",

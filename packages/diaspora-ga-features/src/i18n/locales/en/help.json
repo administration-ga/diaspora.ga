@@ -1,0 +1,215 @@
+{
+  "help": {
+    "topics": {
+      "entrer": {
+        "title": "Joining and verification",
+        "questions": {
+          "entrer": {
+            "q": "How do I join DIASPORA?",
+            "a": "On the entry page, choose “Continue with Identité.ga” or get a one-time code, depending on what is offered: there is no password to create. You then choose your country of residence, your display name and your handle. Joining DIASPORA also makes you a member of ANTSIA, the public network, with the same profile; your contexts stay separate.",
+            "link": "Open the entry page"
+          },
+          "compte_en_attente": {
+            "q": "My account is “pending”: what can I do?",
+            "a": "You can already read your hub, the feed and the network's pages. Posting, commenting, reacting and sending messages open as soon as your account is sponsored or verified. The “Sponsorship” section of your settings shows you the ways forward.",
+            "link": "Open sponsorship"
+          },
+          "parrainage": {
+            "q": "How do I get sponsored?",
+            "a": "Ask a verified member who knows you. Send them your sponsorship request link, which you can copy, share or show as a QR code: it carries only your public handle. If they have given you their sponsorship code, enter it under “Code from my sponsor”.",
+            "link": "Open sponsorship"
+          },
+          "verification_consulaire": {
+            "q": "How do I have my consular registration verified?",
+            "a": "If you are registered with a consular post, request the check by giving your consent: DIASPORA asks consulat.ga for a confirmation, and nothing else. DIASPORA receives yes or no, the country, the consular post and the registration date; never your passport, your identification number, your civil status, your children or your file. A confirmed registration makes your account verified.",
+            "link": "Verify my registration"
+          }
+        }
+      },
+      "publier": {
+        "title": "Posting",
+        "questions": {
+          "publier": {
+            "q": "How do I post?",
+            "a": "Open “Create” then “Post”, or tap “What's new on your side?” at the top of the feed. Write your message, add photos or a video if you wish, then choose where and for whom. “Create” also offers a story: a photo or a short video in the stories bar.",
+            "link": "Open the feed"
+          },
+          "portee": {
+            "q": "My country or the whole diaspora: what's the difference?",
+            "a": "When you post, “Where to post” lets you choose a country's hub, yours by default, or “For the whole diaspora”, which reaches every country. In the feed, the “My country” view shows your country plus what concerns the whole diaspora; “The whole diaspora” shows what concerns the whole diaspora, whatever the country.",
+            "link": "Open the feed"
+          },
+          "qui_lit": {
+            "q": "Who can read my post?",
+            "a": "Under “Who can read”, choose all DIASPORA members or only your connections. By default it is read only in DIASPORA; for a post that all members can read, “Also post on ANTSIA” makes it readable in the public network too. “Remove from ANTSIA…”, in the post's menu, removes it from there for good.",
+            "link": "Open the feed"
+          },
+          "modifier_retirer": {
+            "q": "Can I edit or remove my post?",
+            "a": "Yes, from “More actions” on your post. “Edit my post…” changes the text only: reach, audience and visibility stay the same. “Remove my post…” takes it off the feeds and your profile, along with its comments.",
+            "link": "Open the feed"
+          }
+        }
+      },
+      "pays": {
+        "title": "Your country",
+        "questions": {
+          "hub": {
+            "q": "What is in “Communities”?",
+            "a": "“Communities” opens the hub of your country of residence: its news and, depending on what the network has opened, its associations, businesses and practical sections.",
+            "link": "Open Communities"
+          },
+          "autre_pays": {
+            "q": "How do I see what is happening in another country?",
+            "a": "On the hub, “Change country” opens the hub of any country. Your country of residence does not change: “Back to my country” takes you back to yours.",
+            "link": "Open Communities"
+          },
+          "changer_residence": {
+            "q": "How do I change my country of residence?",
+            "a": "In your settings, under “Country and visibility”, change “Country of residence” and save. There you also choose, field by field, who can see your city and your other details.",
+            "link": "Open my settings"
+          }
+        }
+      },
+      "pages": {
+        "title": "Pages and associations",
+        "questions": {
+          "trouver_suivre": {
+            "q": "How do I find and follow an association or a business?",
+            "a": "The “Diaspora pages” directory can be searched by name, by country or by kind (associations, businesses). On a page, “Follow” gives you its news once your membership is declared; your followed pages are listed there too.",
+            "link": "See the page directory"
+          },
+          "adherer": {
+            "q": "Following or joining: what's the difference?",
+            "a": "Following a page gives you its news. Joining means asking to become a member of the association with “Become a member”: its officers accept your request or not, and you track it in “My associations”. Joining on DIASPORA is free.",
+            "link": "See my associations"
+          },
+          "inscrire": {
+            "q": "How do I register my association or my business?",
+            "a": "Open “Create” then “Register an association” or “Register a business”. Registration is reserved for verified members; the page appears in the directory and in its country's hub as soon as it is registered, with the “Community” badge.",
+            "link": "Register an organisation"
+          },
+          "verifier_page": {
+            "q": "How do I get the “Verified” badge for a page?",
+            "a": "A page administrator chooses “Request verification”; if your organisation's page already exists without you, choose “Claim this page” on it. You attach supporting documents, which stay private, and moderation gives a reasoned decision; you can track your requests in “My pages”.",
+            "link": "Open My pages"
+          }
+        }
+      },
+      "services": {
+        "title": "Services",
+        "questions": {
+          "trouver_service": {
+            "q": "How do I find a service?",
+            "a": "The “Services” catalogue brings together the offers of the network's businesses and associations. Search by keyword, country, city, category or delivery mode (in person or remote); you type the city, no location is requested.",
+            "link": "Browse services"
+          },
+          "demander_service": {
+            "q": "How do I request a service and track my request?",
+            "a": "On the offer, choose “Request this service”, describe your need and give your availability; a declared membership is required. The page sends you a proposal, which you accept or not, and everything is tracked in “My requests”.",
+            "link": "See my requests"
+          },
+          "paiement": {
+            "q": "Do I pay anything on DIASPORA?",
+            "a": "No: no payment goes through DIASPORA, which only puts people in touch. The price shown is the one announced by the provider, and you agree on the service directly with them.",
+            "link": "Browse services"
+          },
+          "proposer_services": {
+            "q": "How do I offer my services?",
+            "a": "Offers are published on behalf of a business or association page. If you are on a page's team, you manage its offers and the requests it receives in “My pages”.",
+            "link": "Open My pages"
+          }
+        }
+      },
+      "messages": {
+        "title": "Messages",
+        "questions": {
+          "a_qui_ecrire": {
+            "q": "Who can I write to?",
+            "a": "A conversation starts with one of your connections. First offer to connect with “Connect” on the person's profile; your connections and requests are listed in “My connections”.",
+            "link": "Open My connections"
+          },
+          "ecrire_indisponible": {
+            "q": "Why can't I write yet?",
+            "a": "Messaging requires a declared membership: a pending account can read but cannot write yet. Get sponsored or have your consular registration verified.",
+            "link": "Open sponsorship"
+          },
+          "coordonnees": {
+            "q": "Are my address or my number visible?",
+            "a": "No: your contact details are never shown to other members, and people contact you only through messaging. In the member directory, hidden by default, you choose who can find you.",
+            "link": "Set up the directory"
+          },
+          "mise_en_relation": {
+            "q": "What is a “put in touch” conversation?",
+            "a": "When you request a service, a conversation opens in “Messages” with the page concerned, which writes first. Don't give an exact address there: a neighbourhood or a public place is enough.",
+            "link": "Open Messages"
+          }
+        }
+      },
+      "donnees": {
+        "title": "My data",
+        "questions": {
+          "exporter": {
+            "q": "How do I download my data?",
+            "a": "In “My data”, “Download my data” prepares a file of what your ANTSIA account holds about you, across all its networks. It contains only your own data; it is put together in your browser, then saved on your device.",
+            "link": "Open My data"
+          },
+          "effacer": {
+            "q": "How do I erase my account?",
+            "a": "“Erase my account”, in “My data”, covers your whole ANTSIA account, in all its networks, DIASPORA included. Nothing is erased straight away: the start date is shown, and you can cancel until then from the same page; after that, the erasure is final.",
+            "link": "Open My data"
+          },
+          "consentements": {
+            "q": "Where can I see and withdraw my consents?",
+            "a": "The “Consents” section of your settings lists each one with its date and the version of the text accepted. Those managed there are withdrawn with a switch, and every change is time-stamped.",
+            "link": "Manage my consents"
+          },
+          "quitter": {
+            "q": "Can I leave DIASPORA without erasing my account?",
+            "a": "Yes: “Leave DIASPORA”, below your consents, ends only your DIASPORA membership. Your account, your shared profile and your ANTSIA membership remain; you can come back, and a new sponsorship may be needed.",
+            "link": "Manage my consents"
+          }
+        }
+      },
+      "signalements": {
+        "title": "Reports",
+        "questions": {
+          "signaler": {
+            "q": "How do I report content?",
+            "a": "Open “More actions” on the content (post, comment, profile…), choose to report it and give a reason. The content is hidden for you right away, moderation reviews it and its author doesn't learn who reported it. A report does not alert emergency services: if someone is in danger, contact the emergency services of the country you are in.",
+            "link": "Read the community rules"
+          },
+          "suivre_signalements": {
+            "q": "Where can I follow my reports?",
+            "a": "“My reports”, in “My data”, shows every report you have sent: acknowledgement, deadline and decision. The acknowledgement and the decision also reach you in your notifications.",
+            "link": "See my reports"
+          },
+          "recours": {
+            "q": "A measure concerns me: how do I appeal?",
+            "a": "“Moderation decisions”, in “My data”, lists the measures taken on your content or your account, with their reason. When an appeal is offered, “Appeal this decision” sends it, with your reasons, to someone other than the person who decided; the answer appears in the same place.",
+            "link": "See my decisions"
+          },
+          "suspension": {
+            "q": "My account is suspended: what can I do?",
+            "a": "During a suspension, you cannot post. “My data” stays open: you can read the decision and its reason there, and appeal it.",
+            "link": "Open My data"
+          }
+        }
+      }
+    },
+    "title": "Help",
+    "lead": "Answers to the most frequent questions, each with a link to the screen it is about.",
+    "list": "Help topics",
+    "detail": "Answers",
+    "all": "All topics",
+    "problem": {
+      "title": "Report a technical problem",
+      "body": "A screen does not load, a button does not respond? Write to the publisher from the Contact page. Include the address of the page concerned and the version below; never include a password or a code you received.",
+      "version": "Version served: {{version}}",
+      "contact": "Write to the publisher"
+    }
+  },
+  "nav": {
+    "help": "Help"
+  }
+}

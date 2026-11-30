@@ -760,6 +760,7 @@ describe("coque — le menu du compte, sous l'avatar", () => {
     ["Mes données", "/parametres#mes-donnees"],
   ]
   const INFORMATION = [
+    ["Aide", "/aide"],
     ["Mentions légales", "/mentions-legales"],
     ["Confidentialité", "/confidentialite"],
     ["Conditions d'utilisation", "/conditions-utilisation"],
@@ -905,6 +906,7 @@ describe("coque — le menu du compte, sous l'avatar", () => {
     expect(spaceCards()).toEqual(expect.arrayContaining([["Mes relations", "/relations"], ["Parrainer", "/parrainer"]]))
   })
   it.each([
+    ["Aide", "/aide"],
     ["Mentions légales", "/mentions-legales"],
     ["Confidentialité", "/confidentialite"],
     ["Conditions d'utilisation", "/conditions-utilisation"],
@@ -929,8 +931,8 @@ describe("coque — le menu du compte, sous l'avatar", () => {
     const link = within(sheet).getByRole("link", { name: label })
     expect(link).toHaveAttribute("href", href)
     await user.click(link)
-    if (href === routes.charte()) {
-      // La charte : un lien ordinaire, qui quitte la feuille.
+    if (href === routes.charte() || href === routes.help()) {
+      // La charte et l'aide : des liens ordinaires, qui quittent la feuille.
       expect(screen.queryByRole("dialog")).toBeNull()
     } else {
       // Un texte : il s'ouvre dans la page flottante, sur son sommaire.
@@ -1087,6 +1089,7 @@ describe("coque — le menu du compte, sous l'avatar", () => {
     await user.click(within(menu).getByRole("menuitem", { name: "Information" }))
     const sheet = await screen.findByRole("dialog", { name: "Information" })
     expect(linksOf(within(sheet).getByRole("navigation", { name: "Information" }))).toEqual([
+      ["Help", "/aide"],
       ["Legal notice", "/mentions-legales"],
       ["Privacy", "/confidentialite"],
       ["Terms of use", "/conditions-utilisation"],

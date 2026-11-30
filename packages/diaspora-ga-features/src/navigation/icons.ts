@@ -23,6 +23,7 @@ import {
   LandmarkIcon,
   LockKeyholeIcon,
   MessageCircleIcon,
+  LifeBuoyIcon,
   PaletteIcon,
   RadioIcon,
   ScaleIcon,
@@ -62,6 +63,7 @@ export const MEMBER_MENU_ICONS: Readonly<Record<MemberMenuEntryId, LucideIcon>> 
   terms: ScrollTextIcon,
   communityRules: BookTextIcon,
   contact: ContactRoundIcon,
+  help: LifeBuoyIcon,
   charte: PaletteIcon,
 }
 

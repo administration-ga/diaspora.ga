@@ -36,6 +36,7 @@ describe("Pied de page public — les textes du site (LX-05)", () => {
     const t = getFixedT("fr")
     mount(<SiteFooter />)
     expect(linksOf(screen.getByRole("navigation", { name: t("footer.label") }))).toEqual([
+      ["Aide", routes.help()],
       ["Mentions légales", routes.legalNotice()],
       ["Confidentialité", routes.privacy()],
       ["Conditions d'utilisation", routes.terms()],
