@@ -11,6 +11,7 @@
  * AS-08 : quand le fournisseur sert le mur au format du fil, le groupe prend les cartes du
  * fil (réactions, commentaires, signalement, profil de l'auteur) et le composeur à médias ;
  * sinon le mur garde sa projection en texte.
+ * AS-09 : le bureau (signataire vivant de la page) y annonce aux adhérents du groupe.
  */
 import { Button, Card, EmptyState, Field, PostComposerSheet, Skeleton, Textarea } from "@diaspora-ga/features"
 import {
@@ -35,6 +36,7 @@ import { z } from "zod"
 
 import { routes } from "@/lib/routes"
 
+import { AssociationAnnouncement } from "./association-announcement"
 import { GroupPostPages } from "./feed-pages"
 import { ReportContentAction, ReportedContent } from "./report-content-sheet"
 import { ServicePager } from "./service-pager"
@@ -122,6 +124,7 @@ function GroupContent(props: { readonly pageId: string; readonly capability: Ass
         </div>
         {task.error ? <p role="alert" className="text-destructive">{t(`errors.${task.error}`)}</p> : null}
       </Card>
+      {group.isMember && group.state === "active" && props.capability.announcements ? <AssociationAnnouncement group={group} announcements={props.capability.announcements} /> : null}
       {group.isMember && group.state === "active" ? props.capability.wall
         ? <GroupFeedWall key={group.groupId} group={group} capability={props.capability} wall={props.capability.wall} membership={props.membership} />
         : <GroupWall key={group.groupId} group={group} capability={props.capability} /> : null}

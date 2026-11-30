@@ -42,6 +42,8 @@ import { toDeclaredMedia, toPostView } from "./engine-views"
 
 const GROUPS = api.modules.thematicGroups.thematicGroups
 const ASSOCIATIONS = api.modules.diaspora.associationGroups
+/** AS-09 : la porte de tranche « publier dans le groupe puis prévenir les adhérents ». */
+const ANNOUNCEMENTS = api.modules.diaspora.associationAnnouncements
 const EVENTS = api.modules.events.pageEvents
 const REMINDERS = api.modules.events.pageEventReminders
 const ATTENDANCE = api.modules.events.pageEventAttendance
@@ -88,6 +90,19 @@ function attendanceView(row: AttendanceDto): AssociationEventAttendanceView {
 function presentView(row: PresentDto): AssociationEventAttendanceRow {
   return { registrationId: row.registrationId, displayName: row.displayName, checkedInAt: row.checkedInAt, version: row.version }
 }
+/**
+ * AS-09 : le refus de débit du plafond hebdomadaire de l'association — un délai de plusieurs heures
+ * (le seau de l'association se remplit en trois jours et demi), là où le débit d'une personne se
+ * rouvre en minutes, ou en un peu plus de deux heures pour un compte léger.
+ */
+const ANNOUNCEMENT_LIMIT_MIN_RETRY_MS = 6 * 60 * 60 * 1000
+export function isWeeklyAnnouncementLimit(error: unknown): boolean {
+  if (engineErrorCode(error) !== "rateLimited" || typeof error !== "object" || error === null || !("data" in error)) return false
+  const data = (error as { readonly data: unknown }).data
+  const retry = typeof data === "object" && data !== null ? (data as { readonly retryAfterMs?: unknown }).retryAfterMs : undefined
+  return typeof retry === "number" && retry >= ANNOUNCEMENT_LIMIT_MIN_RETRY_MS
+}
+
 function useReader() {
   const member = useEngineMember()
   const error = memberReadError(member)
@@ -185,6 +200,24 @@ export function createEngineAssociationActivities(deps: EngineSourceDeps, option
   return {
     groups: {
       wall: createEngineGroupWall(deps, networkOf, options.onPosts),
+      // AS-09 : annoncer aux adhérents — le moteur relit le responsable, le groupe et le quota de l'association.
+      announcements: {
+        useStanding(groupId) {
+          const reader = useReader()
+          const loaded = useLoaded(ANNOUNCEMENTS.announcementStanding, reader.networkId ? { networkId: reader.networkId, groupId: groupId as Id<"thematicGroups"> } : "skip")
+          return useStableLoaded(reader.error, loaded, (row) => ({ canAnnounce: row.canAnnounce }))
+        },
+        announce: ({ groupId, body, idempotencyKey }) => attemptAction(async () => {
+          try {
+            const row = await deps.convex.mutation(ANNOUNCEMENTS.announceToMembers, { networkId: await networkOf(), groupId: groupId as Id<"thematicGroups">, body, idempotencyKey })
+            return { postId: row.postId as string, created: row.created, moderation: row.moderation, announced: row.announced }
+          } catch (error) {
+            // Le plafond de l'association (un délai de plusieurs jours) se dit à part du débit de la personne.
+            if (isWeeklyAnnouncementLimit(error)) throw new Refusal("association_announcement_limit")
+            throw error
+          }
+        }),
+      },
       useGroup(pageId) {
         const reader = useReader()
         const loaded = useLoaded(ASSOCIATIONS.groupForPage, reader.networkId ? { networkId: reader.networkId, pageId: pageId as Id<"pages"> } : "skip")

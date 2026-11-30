@@ -1,0 +1,25 @@
+{
+  "associationActivities": {
+    "announce": {
+      "title": "Announce to members",
+      "lead": "Your announcement is posted in the group, and every member who joined the group is notified in their bell, without the text. At most two announcements a week per association.",
+      "body": "Your announcement",
+      "hint": "A short message: a date, a meeting, news from the association.",
+      "submit": "Announce to members",
+      "sent": "Announcement posted: the group members are notified.",
+      "pending": "Your announcement is awaiting review: members are not notified."
+    }
+  },
+  "bell": {
+    "openAssociationGroup": "Open the group",
+    "system": {
+      "association_announcement": "One of your associations posted an announcement."
+    },
+    "announcement": {
+      "named": "{{page}} posted an announcement for its members."
+    }
+  },
+  "errors": {
+    "association_announcement_limit": "At most two announcements a week per association: the next one will be possible in a few days."
+  }
+}
