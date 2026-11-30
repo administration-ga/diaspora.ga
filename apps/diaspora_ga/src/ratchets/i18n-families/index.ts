@@ -21,9 +21,11 @@ import { FAMILIES as DEMO_GATE } from "./demo-gate"
 import { FAMILIES as REPORTER_NOTICES } from "./reporter-notices"
 import { FAMILIES as LEGAL_TEXTS } from "./legal-texts"
 import { FAMILIES as NETWORK_FEATURES } from "./network-features"
+import { FAMILIES as HELP } from "./help"
 
 export const LOT_FAMILIES: readonly string[] = [
   ...PAGES,
+  ...HELP,
   ...PAGE_ADMIN,
   ...SERVICES,
   ...SERVICE_REQUESTS,

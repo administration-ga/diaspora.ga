@@ -6,6 +6,7 @@ import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react"
 
 import { ProfileIdentitySettings } from "./profile-identity-settings"
+import { Retryable } from "./retryable"
 
 type ProfilePublication = NonNullable<DiasporaGaDataSource["profilePublication"]>
 type Command = "privacy" | "withdraw" | "republish"
@@ -20,7 +21,8 @@ export function ProfilePublicationSettings(props: { membership: MembershipView }
   const source = useDataSource()
   const { t } = useDiasporaGaT()
   const id = useId()
-  if (!source.profilePublication) return null
+  const publication = source.profilePublication
+  if (!publication) return null
 
   return (
     <section id="profil" aria-labelledby={`${id}-titre`} className="scroll-mt-20">
@@ -29,17 +31,22 @@ export function ProfilePublicationSettings(props: { membership: MembershipView }
           <h2 id={`${id}-titre`} className="font-display text-xl font-bold">{t("settings.profilePublication.title")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">{t("settings.profilePublication.globalScope")}</p>
         </div>
-        <OwnProfilePublication
-          key={`${source.kind}:${props.membership.personId}`}
-          personId={props.membership.personId}
-          publication={source.profilePublication}
-        />
+        <Retryable>
+          {(retry) => (
+            <OwnProfilePublication
+              key={`${source.kind}:${props.membership.personId}`}
+              personId={props.membership.personId}
+              publication={publication}
+              retry={retry}
+            />
+          )}
+        </Retryable>
       </Card>
     </section>
   )
 }
 
-function OwnProfilePublication(props: { personId: string; publication: ProfilePublication }) {
+function OwnProfilePublication(props: { personId: string; publication: ProfilePublication; retry: () => void }) {
   const { t } = useDiasporaGaT()
   const profile = props.publication.useMyProfile()
   const own = profile.status === "ready" && profile.data?.personId === props.personId ? profile.data : null
@@ -138,7 +145,7 @@ function OwnProfilePublication(props: { personId: string; publication: ProfilePu
   if (profile.status === "error") return (
     <div role="alert" className="flex flex-col items-start gap-3">
       <p>{t("settings.profilePublication.loadError")}</p>
-      <Button variant="outline" onClick={() => { if (active.current === scope && !running.current) window.location.reload() }}>
+      <Button variant="outline" onClick={() => { if (active.current === scope && !running.current) props.retry() }}>
         {t("settings.profilePublication.reload")}
       </Button>
     </div>

@@ -38,7 +38,7 @@ describe("mouvement par jetons (C-02)", () => {
     const reduced = extras.slice(extras.indexOf("@media (prefers-reduced-motion: reduce)"))
     for (const token of ["--dg-duration-fast: 0ms;", "--dg-duration-base: 0ms;", "--dg-stagger-step: 0ms;"]) expect(reduced).toContain(token)
     const theme = tokens.find((file) => file.path.endsWith("tailwind-theme.css"))?.text ?? ""
-    for (const utility of ["@utility duration-fast", "@utility duration-base", "@utility stagger-rise"]) expect(theme).toContain(utility)
+    for (const utility of ["@utility duration-fast", "@utility duration-base", "@utility stagger-rise", "@utility animate-sheet"]) expect(theme).toContain(utility)
   })
 
   it("le curseur des volets glisse en 220 ms, les contrôles en 160 ms, le hub entre en cascade", () => {
@@ -46,6 +46,9 @@ describe("mouvement par jetons (C-02)", () => {
     const read = (suffix: string) => sources.find((file) => file.path.endsWith(suffix))?.text ?? ""
     expect(read("primitives/folder-tabs.tsx")).toContain("duration-base ease-charte")
     expect(read("primitives/button.tsx")).toContain("duration-fast ease-charte")
+    // Le panneau d'une feuille entre en 220 ms, comme son voile (cas D11 de la réécriture de docs/03).
+    expect(read("primitives/sheet.tsx")).toContain("data-[state=open]:animate-sheet")
+    expect(read("primitives/sheet.tsx")).toContain("data-[state=open]:animate-fade")
     expect(read("screens/hub-screen.tsx").match(/stagger-rise/g)?.length ?? 0).toBeGreaterThanOrEqual(3)
   })
 })

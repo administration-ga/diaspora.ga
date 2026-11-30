@@ -73,6 +73,12 @@ export function AppErrorScreen(props: { error: unknown; onRetry: () => void; doc
             <NextLink href={routes.feed()}>{back}</NextLink>
           )}
         </Button>
+        {/* UX-04 : l'aide, depuis la page d'erreur. */}
+        {props.documentNavigation ? (
+          <a href={routes.help()} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:shadow-focus">{t("nav.help")}</a>
+        ) : (
+          <NextLink href={routes.help()} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:shadow-focus">{t("nav.help")}</NextLink>
+        )}
       </div>
     </main>
   )

@@ -27,6 +27,8 @@ export type InformationEntryId = (typeof MEMBER_INFORMATION_ENTRIES)[number]
  * ordinaire. Table exhaustive : une entrée ajoutée au menu doit y dire ce qu'elle ouvre.
  */
 export const INFORMATION_ENTRY_TEXTS: Readonly<Record<InformationEntryId, LegalTextKind | null>> = {
+  // L'aide est une page, pas un texte : un lien ordinaire, comme la charte.
+  help: null,
   legalNotice: "notice",
   privacy: "privacy",
   terms: "terms",

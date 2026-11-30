@@ -24,6 +24,8 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   // Lot 3 (30/11/2026) : le guichet de modération (2 986 px au bureau) et « Mon espace » (C-01).
   "/moderation": "view",
   "/mon-espace": "view",
+  // UX-04 (30/11/2026) : l'aide, un thème par sous-vue.
+  "/aide": "view",
 
   // ── Flux : le document défile (à confirmer au lot 6) ──
   "/fil": "stream",

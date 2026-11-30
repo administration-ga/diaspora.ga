@@ -31,6 +31,7 @@ describe("sous-vues des réglages — la table des ancres", () => {
 
   it("chaque route des réglages de la table des routes tombe sur sa sous-vue", () => {
     expect(Object.fromEntries(SETTINGS_ROUTES.map(([key, href]) => [key, settingsViewOfAnchor(anchorOf(href))]))).toEqual({
+      settingsCountry: "pays",
       settingsFeed: "fil",
       settingsImages: "profil",
       settingsDirectory: "fil",

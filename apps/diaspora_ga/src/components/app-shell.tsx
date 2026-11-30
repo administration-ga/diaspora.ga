@@ -458,7 +458,7 @@ export function AppShell(props: AppShellProps) {
   const goLive = create.some((format) => format.id === "live") ? launchConference : null
   // La garde des adresses : un module fermé dit « introuvable », comme une page qui n'existe pas.
   const feature = featureOfPath(pathname)
-  const content = feature === null || (features.ready && features.isOpen(feature)) ? props.children : features.ready ? <FeatureNotFound /> : <FeatureLoading />
+  const content = feature === null || (features.ready && features.isOpen(feature)) ? props.children : features.ready ? <FeatureClosed /> : <FeatureLoading />
   const publishOrigin = useRef<HTMLElement | null>(null)
   const openComposer = () => {
     publishOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -657,18 +657,25 @@ export function AppShell(props: AppShellProps) {
 }
 
 /**
- * L'adresse d'un module fermé sur le réseau (ADR-0041 du moteur) : la même réponse qu'une page
- * qui n'existe pas — le refus reste indistinct —, dans la coque, avec le chemin du retour au fil.
+ * L'adresse d'un module fermé sur le réseau (ADR-0041 du moteur), atteinte par un lien : un message
+ * dédié, dans la coque (décision D-9 du rapport du 29/11/2026, « Cette rubrique n'est pas encore
+ * ouverte »), avec le retour au fil et l'aide. Le module n'entre pas dans la barre pour autant.
  */
-function FeatureNotFound() {
+function FeatureClosed() {
   const { t } = useDiasporaGaT()
+  const link = "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:shadow-focus"
   return (
     <section className="flex flex-col items-start gap-3 py-6">
-      <h1 className="font-display text-3xl font-bold">{t("notFound.title")}</h1>
-      <p className="text-muted-foreground">{t("notFound.body")}</p>
-      <NextLink href={routes.feed()} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:shadow-focus">
-        {t("appError.backToFeed")}
-      </NextLink>
+      <h1 className="font-display text-3xl font-bold">{t("featureClosed.title")}</h1>
+      <p className="text-muted-foreground">{t("featureClosed.body")}</p>
+      <div className="flex flex-wrap gap-x-6 gap-y-1">
+        <NextLink href={routes.feed()} className={link}>
+          {t("appError.backToFeed")}
+        </NextLink>
+        <NextLink href={routes.help()} className={link}>
+          {t("nav.help")}
+        </NextLink>
+      </div>
     </section>
   )
 }
