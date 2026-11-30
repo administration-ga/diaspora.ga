@@ -3,7 +3,7 @@ import { engineResources } from "@antsia/social-features/i18n"
 import { describe, expect, it } from "vitest"
 
 import { composeEngineOverrides, DIASPORA_GA_ENGINE_RESOURCES, ENGINE_OVERRIDES } from "./engine-overrides"
-import { createAppI18n } from "./index"
+import { createAppI18n, DIASPORA_GA_LOCALES } from "./index"
 
 /**
  * Le « live » de DIASPORA.GA (décision du propriétaire du 26/11/2026) : les surfaces du moteur
@@ -126,5 +126,39 @@ describe("textes du moteur — le glossaire de DIASPORA (N-07)", () => {
     const story = /\b[Ss]tatut|\b[Ss]tatus/
     const offenders = [...flatten(composed.messagerie!, "messagerie")].filter(([key, text]) => STORY_STATUS_KEYS.some((prefix) => key.startsWith(prefix)) && story.test(text))
     expect(offenders).toEqual([])
+  })
+})
+
+/**
+ * IM-13 (vague 1 bis, Messages dans la coque, 30/11/2026) — un seul nom : la page Messages du
+ * moteur, montée dans la coque, dit « Discussions » (« Chats » en anglais) comme la carte et sa
+ * liste, jamais « Conversations » ; et les actus ne s'appellent « statut » nulle part dans
+ * l'application, pas même dans « Mes données » ni au guichet de modération.
+ */
+describe("textes du moteur — un seul nom pour la messagerie (IM-13)", () => {
+  const NAMES = { fr: "Discussions", en: "Chats" } as const
+  const CONVERSATION = /\bconversations?\b/i
+
+  it.each(["fr", "en"] as const)("%s : la vue des échanges porte le nom de la carte et de sa liste", (locale) => {
+    const messagerie = flatten((DIASPORA_GA_ENGINE_RESOURCES[locale] as Record<string, Tree>).messagerie!, "messagerie")
+    expect(messagerie.get("messagerie.icomViews.conversations")).toBe(NAMES[locale])
+    expect(messagerie.get("messagerie.icomDock.tabs.ichat.label")).toBe(NAMES[locale])
+    expect(messagerie.get("messagerie.messagerieListView.titleCompact")).toBe(NAMES[locale])
+    // Le titre de la page reste « Messages », comme la barre de la coque.
+    expect(messagerie.get("messagerie.icomViews.title")).toBe("Messages")
+  })
+
+  it.each(["fr", "en"] as const)("%s : aucune « conversation » dans les vues de la page Messages", (locale) => {
+    const messagerie = flatten((DIASPORA_GA_ENGINE_RESOURCES[locale] as Record<string, Tree>).messagerie!, "messagerie")
+    const offenders = [...messagerie].filter(([key, text]) => key.startsWith("messagerie.icomViews.") && CONVERSATION.test(text))
+    expect(offenders.map(([key]) => key)).toEqual([])
+  })
+
+  it.each(["fr", "en"] as const)("%s : une actu ne s'appelle jamais « statut » dans les textes de l'application", (locale) => {
+    const story = locale === "fr" ? /\b[Ss]tatut/ : /\b[Ss]tatus/
+    const app = flatten(DIASPORA_GA_LOCALES[locale] as Tree)
+    const stories = [...app].filter(([key]) => /(^|\.)story$/.test(key))
+    expect(stories.length).toBeGreaterThanOrEqual(4)
+    expect(stories.filter(([, text]) => story.test(text)).map(([key]) => key)).toEqual([])
   })
 })
