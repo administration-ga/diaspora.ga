@@ -80,6 +80,7 @@ import type { MentoringCapability } from "./mentoring-port"
 import type { JobsCapability } from "./jobs-port"
 import type { ModerationDeskCapability } from "./moderation-desk-port"
 import type { ConversationsCapability } from "./conversations-port"
+import type { CounterpartPlaceCapability } from "./counterpart-place-port"
 import type { PageContactsCapability } from "./page-contacts-port"
 import type { DemoAccountsCapability } from "./demo-accounts-port"
 import type { DemoGateCapability } from "./demo-gate-port"
@@ -496,6 +497,8 @@ export interface DiasporaGaDataSource {
   readonly pageDecisions?: PageDecisionsCapability
   /** Le fil de mise en relation d'un objet, lu et ouvert depuis l'objet (CC-6, `conversations-port.ts`). */
   readonly conversations?: ConversationsCapability
+  /** IM-09 : le pays du correspondant dans l'en-tête d'une conversation, sous la visibilité par champ (`counterpart-place-port.ts`). */
+  readonly counterpartPlace?: CounterpartPlaceCapability
   /** Écrire à une page : prise de contact acceptée par l'équipe (IM-06, `page-contacts-port.ts`). */
   readonly pageContacts?: PageContactsCapability
   /** Comptes de démonstration par acteur, DÉVELOPPEMENT LOCAL du moteur seulement (`demo-accounts-port.ts`). */

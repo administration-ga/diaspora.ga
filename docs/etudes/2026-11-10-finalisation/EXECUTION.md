@@ -130,7 +130,7 @@ Plan : [`04_ICOM_MESSAGES_APPELS_MISE_EN_RELATION.md`](04_ICOM_MESSAGES_APPELS_M
 | IM-06 | Écrire à une page : prise de contact acceptée par l'équipe | P1 | L | S2 | décision 3 ; issue [S1] pour la nature | nouveau | à faire |
 | IM-07 | Demandes de message entre membres | P1 | M | S2 | décision 4 | nouveau | à faire |
 | IM-08 | Mises en relation : liste au bureau et boîte de la page | P1 | S | S2 | aucune | nouveau | à faire |
-| IM-09 | Savoir à qui l'on parle : badge de confiance et pays dans la conversation | P1 | S | S1 | aucune | nouveau | à faire |
+| IM-09 | Savoir à qui l'on parle : badge de confiance et pays dans la conversation | P1 | S | S1 | aucune | nouveau | en cours (PR antsia et diaspora.ga, branche `claude/im09-badges-correspondant` : badges calculés à la lecture dans la liste et l'en-tête, pays dans l'en-tête sous la visibilité par champ) ; pays dans les lignes de la liste et application native : à faire |
 | IM-10 | Suivre les lots iCom du moteur dans DIASPORALE | P1 | M | S2 | publication de la démonstration après accord | nouveau | à faire |
 | IM-11 | Appels réels : recette à deux et à trois | P1 | S | S2 | clés du propriétaire ; accord pour toute action sur un déploiement en ligne | nouveau | à faire |
 | IM-12 | Famille au Gabon : dire la frontière et ouvrir ANTSIA en un geste | P1 | S | S2 | décision 5 | nouveau | à faire |

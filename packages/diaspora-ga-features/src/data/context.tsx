@@ -101,6 +101,8 @@ export const useJobs = () => useDataSource().jobs ?? null
 export const useModerationDesk = () => useDataSource().moderationDesk ?? null
 export const usePageDecisions = () => useDataSource().pageDecisions ?? null
 export const useConversations = () => useDataSource().conversations ?? null
+/** IM-09 : le pays du correspondant ; `null` si le fournisseur ne le sert pas, ou sans fournisseur (l'emplacement reste vide). */
+export const useCounterpartPlace = () => useOptionalDataSource()?.counterpartPlace ?? null
 /** IM-06 : écrire à une page ; `null` si le fournisseur ne sert pas la prise de contact, ou sans fournisseur (l'entrée est secondaire). */
 export const usePageContacts = () => useOptionalDataSource()?.pageContacts ?? null
 export const useDemoAccounts = () => useDataSource().demoAccounts ?? null
