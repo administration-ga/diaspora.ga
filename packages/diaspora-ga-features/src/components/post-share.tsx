@@ -91,7 +91,7 @@ export function PostShareButton({ post }: { post: PostView }) {
           type="button"
           aria-label={post.shareCount > 0 ? t("post.shareCounted", { count: post.shareCount }) : undefined}
           onClick={openShare}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:shadow-focus"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-pill px-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:shadow-focus"
         >
           <Share2Icon className="size-4" aria-hidden />
           <span className="max-[379px]:sr-only">{t("post.share")}</span>

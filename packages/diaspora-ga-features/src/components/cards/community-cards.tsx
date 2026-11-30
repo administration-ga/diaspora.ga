@@ -21,7 +21,7 @@ import { Avatar, Card } from "../../primitives/surface"
 import { ContentScopeTag, CountryTag } from "../country-tag"
 import { SponsoredBadge, TrustBadge, TrustBadges } from "../trust-badge"
 
-const chip = "rounded-chip bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground"
+const chip = "rounded-badge bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground"
 
 /** Offre d'emploi (C4) — état « Pourvue » grisé ; « Sponsorisée » toujours étiquetée (D4). */
 export function JobCard(props: { job: JobView; now: number; className?: string }) {

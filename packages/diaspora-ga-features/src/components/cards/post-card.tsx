@@ -130,7 +130,7 @@ export function PostCard(props: {
             <DropdownMenu.Trigger
               disabled={!props.canReact}
               className={cn(
-                "inline-flex min-h-10 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-55",
+                "inline-flex min-h-10 items-center gap-1.5 rounded-pill px-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-55",
                 mine ? "text-foreground" : "text-muted-foreground",
               )}
               aria-label={mine ? t("post.reactedAs", { reaction: t(REACTIONS[mine].key) }) : t("post.react")}
@@ -177,7 +177,7 @@ export function PostCard(props: {
               flushSync(() => setCommentsOpen(true))
               document.getElementById(commentPanelId)?.querySelector<HTMLTextAreaElement>("[data-comment-input]")?.focus({ preventScroll: true })
             }}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-md px-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:shadow-focus"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-pill px-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:shadow-focus"
           >
             <MessageCircleIcon className="size-4" aria-hidden />
             {/* N-04 : plus de « 0 commentaire » ; un nombre seul, dit en entier au lecteur d'écran. */}

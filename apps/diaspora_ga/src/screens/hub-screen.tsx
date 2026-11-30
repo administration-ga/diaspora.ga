@@ -463,7 +463,7 @@ function MorePagesLink(props: { className?: string; href?: string }) {
   return (
     <NextLink
       href={props.href ?? routes.pages()}
-      className={cn("inline-flex min-h-10 items-center gap-1 self-start rounded-md px-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:shadow-focus", props.className)}
+      className={cn("inline-flex min-h-10 items-center gap-1 self-start rounded-pill px-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:shadow-focus", props.className)}
     >
       {t("hub.morePages")}
       <ArrowRightIcon className="size-4" aria-hidden />
