@@ -182,6 +182,7 @@ describe("HubScreen — rubriques du pays consulté (HB-04)", () => {
     expect(hrefOf("Emploi")).toBe("/emploi?pays=CA")
     expect(hrefOf("Services")).toBe("/services?pays=CA")
     expect(hrefOf("Pages")).toBe("/pages?pays=CA")
+    expect(hrefOf("Groupes")).toBe("/groupes?pays=CA")
     // Aucune rubrique n'emporte le pays de résidence.
     for (const link of within(shortcuts()).getAllByRole("link")) expect(link.getAttribute("href")).not.toMatch(/pays=FR/)
   })
@@ -191,8 +192,6 @@ describe("HubScreen — rubriques du pays consulté (HB-04)", () => {
     render(tree("ca"))
 
     expect(hrefOf("Mon agenda")).toBe("/agenda")
-    // DS-09 : les groupes thématiques du réseau ne suivent pas non plus le pays consulté.
-    expect(hrefOf("Groupes")).toBe("/groupes")
     expect(within(shortcuts()).queryByRole("link", { name: /Membres/ })).not.toBeInTheDocument()
   })
 

@@ -22,6 +22,10 @@
  *   ouverts), hébergée par notre coque, sans barre iCom ni lien de sortie, sans Statuts ni
  *   Contacts ; la carte ne se rend pas sous `/messages` et part rétractée. Retour arrière : retirer
  *   cette déclaration.
+ * - IM-09 (lot 3 de la même décision) : chaque îlot remplit l'emplacement d'en-tête d'une conversation
+ *   à deux (`ConversationCounterpartRenderer`) par l'étiquette du pays du correspondant, lue par le
+ *   port de données sous la visibilité par champ de sa facette (pays masqué : rien). Les badges de
+ *   confiance, eux, viennent du moteur, calculés à la lecture.
  */
 import { NetworkProvider } from "@antsia/api/network"
 import { NextRouterAdapter } from "@antsia/api/routing/next"
@@ -39,6 +43,7 @@ import NextLink from "next/link"
 import { useRouter } from "next/navigation"
 import { createContext, type ReactNode, useCallback, useContext, useMemo } from "react"
 
+import { ConversationCounterpartCountry } from "./conversation-counterpart-country"
 import { MemberInviteButton } from "./member-share-actions"
 import { shareDiasporaLink } from "@/lib/share-diaspora-link"
 import { DEFAULT_CHARTE } from "@/lib/appearance"
@@ -115,6 +120,7 @@ export function IcomIsland(props: { network: IcomNetwork; children: ReactNode })
         liveAvailable={liveIsOpen()}
         liveStudioPreview
         messagesPresentation="workspace"
+        ConversationCounterpartRenderer={ConversationCounterpartCountry}
       >
         <IcomContactToolsProvider value={contactTools}>{props.children}</IcomContactToolsProvider>
       </NetworkProvider>

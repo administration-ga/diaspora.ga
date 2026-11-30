@@ -119,7 +119,7 @@ describe("menu des membres — chaque module, seul (ses modules exigés ouverts)
     // N-01 (29/11/2026) : les pages offrent « Communautés » — le hub du pays montre leurs associations et entreprises.
     pages: { bar: ["communities"], account: [], mySpace: ["myActivity", "myAssociations"], gateways: [], create: ["association", "company"] },
     // Groupes et évènements et emploi exigent les pages, qui offrent déjà « Communautés » : ils ajoutent un volet au hub, pas d'entrée.
-    groupsAndEvents: { bar: [], account: [], mySpace: [], gateways: [], create: [] },
+    groupsAndEvents: { bar: [], account: [], mySpace: [], gateways: [], create: ["group"] },
     services: { bar: ["services"], account: [], mySpace: ["myRequests"], gateways: [], create: [] },
     jobs: { bar: [], account: [], mySpace: ["myApplications"], gateways: [], create: [] },
     mutualAid: { bar: ["communities"], account: [], mySpace: [], gateways: [], create: [] },
@@ -152,9 +152,8 @@ describe("menu des membres — chaque module, seul (ses modules exigés ouverts)
     }
   })
 
-  it("aucun module n'ajoute rien au groupe « Informations » ; chacun ajoute au moins une entrée, sauf la mesure du pilote et les groupes et évènements", () => {
-    // Les groupes et évènements n'ajoutent qu'un volet au hub (« Communautés », déjà offerte par les pages qu'ils exigent).
-    const silent: readonly NetworkFeature[] = ["pilotMetrics", "groupsAndEvents"]
+  it("aucun module n'ajoute rien au groupe « Informations » ; chacun ajoute au moins une entrée, sauf la mesure du pilote", () => {
+    const silent: readonly NetworkFeature[] = ["pilotMetrics"]
     for (const feature of NETWORK_FEATURES.filter((key) => !silent.includes(key))) {
       expect(featureMenuAdditions(feature).length, feature).toBeGreaterThan(0)
     }
@@ -180,6 +179,14 @@ describe("menu des membres — la situation du membre", () => {
     const off = menu(NETWORK_FEATURES, { ...MEMBER, icom: false })
     expect(ids(off.rail)).not.toContain("messages")
     expect(ids(off.create)).toEqual(["association", "company"])
+  })
+
+  it("le raccourci Groupe exige le module, un réseau moteur et une adhésion vérifiée", () => {
+    const verified = { ...MEMBER, status: "verifiee" as const, engineNetwork: true, canPublish: true }
+    expect(ids(menu(["groupsAndEvents"], verified).create)).toContain("group")
+    expect(ids(menu([], verified).create)).not.toContain("group")
+    expect(ids(menu(["groupsAndEvents"], { ...verified, status: "declaree" }).create)).not.toContain("group")
+    expect(ids(menu(["groupsAndEvents"], { ...verified, engineNetwork: false }).create)).not.toContain("group")
   })
 
   it("une actu exige de pouvoir publier ET iCom", () => {

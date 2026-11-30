@@ -565,7 +565,7 @@ const GROUP_WALL: AssociationGroupWallCapability = {
   },
   usePinned: () => mocks.groupPinned,
   pin: (input) => mocks.pin(input),
-  unpin: (groupId) => mocks.unpin(groupId),
+  unpin: (input) => mocks.unpin(input),
 }
 
 function setGroupPage(cursor: FeedCursorView | null, items: readonly PostView[], nextCursor: FeedCursorView | null) {
@@ -611,11 +611,23 @@ describe("GroupPostPages — AS-08 : le mur du groupe d'une association au forma
     await vi.waitFor(() => expect(mocks.pin).toHaveBeenCalledWith({ groupId: "group-1", postId: "courante" }))
     await vi.waitFor(() => expect(mocks.success).toHaveBeenCalledWith("associationActivities.group.pinned"))
     fireEvent.click(screen.getByRole("button", { name: "associationActivities.group.unpinPostOf" }))
-    await vi.waitFor(() => expect(mocks.unpin).toHaveBeenCalledWith("group-1"))
+    // antsia#182 : le geste cite l'épingle lue.
+    await vi.waitFor(() => expect(mocks.unpin).toHaveBeenCalledWith({ groupId: "group-1", expectedPinnedPostId: "épinglée" }))
     // Retirer la publication d'autrui passe par le geste d'animation du groupe, jamais par la suppression d'auteur.
     fireEvent.click(screen.getAllByRole("button", { name: "associationActivities.group.removePostOf" })[1]!)
     fireEvent.click(screen.getByRole("button", { name: /^confirmer/ }))
     await vi.waitFor(() => expect(mocks.removeGroupPost).toHaveBeenCalledWith({ groupId: "group-1", postId: "courante", isMine: false }))
+  })
+
+  it("antsia#182 : une épingle changée entre-temps par un autre animateur est dite, sans succès annoncé", async () => {
+    mocks.groupPinned = { data: post("épinglée"), isLoading: false, error: null, retry: vi.fn() }
+    setGroupPage(null, [post("courante")], null)
+    mocks.unpin.mockResolvedValueOnce({ ok: false, code: "association_group_pin_changed" })
+    render(groupTree({ moderator: true }))
+    fireEvent.click(screen.getByRole("button", { name: "associationActivities.group.unpinPostOf" }))
+    await vi.waitFor(() => expect(mocks.error).toHaveBeenCalledWith("errors.association_group_pin_changed"))
+    expect(mocks.unpin).toHaveBeenCalledWith({ groupId: "group-1", expectedPinnedPostId: "épinglée" })
+    expect(mocks.success).not.toHaveBeenCalledWith("associationActivities.group.unpinned")
   })
 
   it("un membre en attente n'a pas de geste d'animation, même responsable ; seule l'épinglée n'est pas un mur vide", () => {

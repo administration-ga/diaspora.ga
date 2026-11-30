@@ -73,6 +73,7 @@ const DESTINATIONS: readonly DestinationRule[] = [
   rule(routes.profile(SEGMENT), "read_network"),
   rule(routes.album(SEGMENT, SEGMENT), "read_network"),
   rule(routes.post(SEGMENT), "read_network"),
+  rule(routes.tag(SEGMENT), "read_network"),
   rule(routes.pages(), "read_network"),
   rule(routes.page(SEGMENT), "read_network"),
   rule(routes.pageManage(SEGMENT), "read_network"),
@@ -197,6 +198,11 @@ export function parseReturnPath(raw: unknown): ReturnDestination | null {
   const invite = invites.length === 1 ? invites[0] : undefined
   if (pathname === routes.messages() && invite && /^[A-Za-z0-9_-]{16,256}$/.test(invite)) {
     filters.set("invitation-groupe", invite)
+  }
+  if (pathname === routes.groups()) {
+    const group = incoming.getAll("groupe")
+    if (group.length === 1 && /^[a-zA-Z0-9_-]{1,128}$/.test(group[0] ?? "")) filters.set("groupe", group[0]!)
+    else if (incoming.get("creer") === "1") filters.set("creer", "1")
   }
   for (const [key, value] of incoming) {
     if (!(ROUTE_FILTER_KEYS as readonly string[]).includes(key)) continue

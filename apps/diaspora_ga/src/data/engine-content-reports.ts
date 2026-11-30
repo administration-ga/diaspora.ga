@@ -65,6 +65,8 @@ export function engineReportTarget(target: ContentReportTarget): EngineTarget {
       return { kind: "diasporaTalentProfile", id: target.id as Id<"talentProfiles"> }
     case "diasporaJobApplication":
       return { kind: "diasporaJobApplication", id: target.id as Id<"jobApplications"> }
+    case "diasporaPageContact":
+      return { kind: "diasporaPageContact", id: target.id as Id<"pageContacts"> }
     // MD-02 : les objets communs du moteur (une publication de groupe ou de galerie est une publication).
     case "post":
       return { kind: "post", id: target.id as Id<"posts"> }

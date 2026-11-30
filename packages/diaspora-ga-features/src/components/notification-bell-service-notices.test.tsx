@@ -144,6 +144,28 @@ describe("cloche — avis de mise en relation", () => {
     expect(within(dialog).queryByRole("link", { name: fr("bell.serviceLink.member") })).toBeNull()
   })
 
+  it("IM-06 suite : l'équipe ouvre l'onglet « Prises de contact » de sa page ; le demandeur, la fiche de la page ; aucun nom ni motif", async () => {
+    mount([
+      notice("page_contact_received", { audience: "provider", requestId: null, pageHandle: "consulat-demo" }),
+      notice("page_contact_declined", { audience: "requester", requestId: null, pageHandle: "consulat-demo" }),
+    ], { ...appRoutes, pageContacts: (handle: string) => `/pages/${handle}/gerer?onglet=contacts` })
+    const dialog = await openBell(2)
+    expect(within(dialog).getByText(fr("bell.system.page_contact_received"))).toBeInTheDocument()
+    expect(within(dialog).getByText(fr("bell.system.page_contact_declined"))).toBeInTheDocument()
+    expect(within(dialog).getByRole("link", { name: fr("bell.openPageContacts") })).toHaveAttribute("href", "/pages/consulat-demo/gerer?onglet=contacts")
+    expect(within(dialog).getByRole("link", { name: fr("bell.openPageContact") })).toHaveAttribute("href", "/pages/consulat-demo")
+  })
+
+  it("IM-06 suite : sans l'onglet dans la table de l'application, l'équipe retombe sur la fiche ; sans page lisible, aucun lien", async () => {
+    mount([
+      notice("page_contact_received", { audience: "provider", requestId: null, pageHandle: "consulat-demo" }),
+      notice("page_contact_accepted", { audience: "requester", requestId: null, pageHandle: null }, "avis-sans-page"),
+    ], featureRoutes)
+    const dialog = await openBell(2)
+    expect(within(dialog).queryByRole("link", { name: fr("bell.openPageContacts") })).toBeNull()
+    expect(within(dialog).getAllByRole("link", { name: fr("bell.openPageContact") }).map((link) => link.getAttribute("href"))).toEqual(["/pages/consulat-demo"])
+  })
+
   it("en anglais, mêmes phrases et mêmes liens", async () => {
     mount([notice("service_booking_completed", { audience: "requester", requestId: "req-5", pageHandle: "salon-demo" })], appRoutes, "en")
     const dialog = await openBell(1, "en")

@@ -135,12 +135,12 @@ describe("signalements — démonstration", () => {
     expect(storage.getItem(DEMO_CONTENT_REPORTS_STORAGE_KEY)).toBeNull()
   })
 
-  it("la garde commune admet les quatorze natures du contrat et tous les motifs du moteur, dans son ordre (SU01d)", () => {
+  it("la garde commune admet les quinze natures du contrat (prise de contact comprise, IM-06 suite) et tous les motifs du moteur, dans son ordre (SU01d)", () => {
     expect(REPORT_REASONS).toEqual(CONTENT_REPORT_REASONS)
     for (const kind of CONTENT_REPORT_KINDS) {
       for (const reason of REPORT_REASONS) expect(contentReportRefusal({ kind, id: "cible-1", reason })).toBeNull()
     }
-    expect(CONTENT_REPORT_KINDS).toHaveLength(14)
+    expect(CONTENT_REPORT_KINDS).toHaveLength(15)
     // Seul le profil part au réseau racine : la feuille le dit.
     expect(CONTENT_REPORT_KINDS.filter(reportReachesRootNetwork)).toEqual(["person"])
   })

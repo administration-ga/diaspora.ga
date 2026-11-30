@@ -1,0 +1,58 @@
+{
+  "exploreSearch": {
+    "noOffers": "No offers on this page.",
+    "lead": "Search for a member, a page, a group, a post or a hashtag in the network.",
+    "label": "Search DIASPORA",
+    "placeholder": "A name, a page, a group, a word…",
+    "hint": "Type at least two characters. Your words are neither in the page address nor kept by DIASPORA.",
+    "tabsLabel": "What are you looking for?",
+    "tab": {
+      "all": "All",
+      "members": "Members",
+      "pages": "Pages",
+      "groups": "Groups",
+      "posts": "Posts",
+      "tags": "Hashtags"
+    },
+    "seeAll": "See all: {{nature}}",
+    "recent": {
+      "title": "Recent searches",
+      "hint": "Kept in this browser only, and erased when you sign out.",
+      "search": "Search “{{query}}” again",
+      "remove": "Remove “{{query}}” from recent searches",
+      "clear": "Clear all"
+    },
+    "pages": {
+      "emptyTitle": "No page for “{{query}}”",
+      "emptyBody": "Try another name. Only pages you can read are shown.",
+      "loadMore": "Show more pages"
+    },
+    "groups": {
+      "emptyTitle": "No group for “{{query}}”",
+      "emptyBody": "Try another name. Only groups you can discover are shown.",
+      "wholeNetwork": "Whole network"
+    },
+    "tags": {
+      "label": "#{{tag}}",
+      "emptyTitle": "No hashtag for “{{query}}”",
+      "emptyBody": "A hashtag is written as one word: letters, digits or “_”, without spaces. Only hashtags from posts you can read are suggested."
+    }
+  },
+  "tagPage": {
+    "metaTitle": "Hashtag",
+    "title": "#{{tag}}",
+    "invalidHeading": "Hashtag",
+    "lead": "Public posts in the network that carry this hashtag, most recent first. Only the posts you can read are shown.",
+    "navLabel": "Around this hashtag",
+    "backToFeed": "Back to the feed",
+    "searchOther": "Search another hashtag",
+    "resultsLabel": "Posts with #{{tag}}",
+    "loadMore": "Show more posts",
+    "emptyTitle": "No post with #{{tag}}",
+    "emptyBody": "No post you can read carries this hashtag yet.",
+    "invalidTitle": "This is not a hashtag",
+    "invalidBody": "A hashtag is written as one word, two to thirty letters, digits or “_”.",
+    "unavailableTitle": "Hashtags are not available",
+    "unavailableBody": "This version of DIASPORA does not serve hashtag pages yet."
+  }
+}

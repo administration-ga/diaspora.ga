@@ -175,8 +175,7 @@ describe("/pays/ca — le hub d'un autre pays que la résidence (HB-04)", () => 
       Services: routes.services({ country: "CA" }),
       Pages: routes.pages({ country: "CA" }),
       "Mon agenda": routes.agenda(),
-      // DS-09 : les groupes thématiques du réseau, comme l'agenda, ne suivent pas le pays consulté.
-      Groupes: routes.groups(),
+      Groupes: routes.groups(undefined, "CA"),
     }
     for (const [name, href] of Object.entries(expected)) {
       expect(within(shortcuts).getByRole("link", { name })).toHaveAttribute("href", href)

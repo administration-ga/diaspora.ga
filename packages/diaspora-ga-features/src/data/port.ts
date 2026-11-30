@@ -80,6 +80,7 @@ import type { MentoringCapability } from "./mentoring-port"
 import type { JobsCapability } from "./jobs-port"
 import type { ModerationDeskCapability } from "./moderation-desk-port"
 import type { ConversationsCapability } from "./conversations-port"
+import type { CounterpartPlaceCapability } from "./counterpart-place-port"
 import type { PageContactsCapability } from "./page-contacts-port"
 import type { DemoAccountsCapability } from "./demo-accounts-port"
 import type { DemoGateCapability } from "./demo-gate-port"
@@ -91,6 +92,8 @@ import type { NetworkFeature, NetworkFeaturesCapability } from "./network-featur
 import type { MemberBrowseCapability } from "./member-browse-port"
 import type { NotificationOpeningCapability } from "./notification-opening-port"
 import type { PostSearchCapability } from "./post-search-port"
+import type { GroupSearchCapability } from "./group-search-port"
+import type { TagCapability } from "./tag-port"
 
 export type ActionResult<T = null> =
   | { readonly ok: true; readonly value: T }
@@ -496,6 +499,8 @@ export interface DiasporaGaDataSource {
   readonly pageDecisions?: PageDecisionsCapability
   /** Le fil de mise en relation d'un objet, lu et ouvert depuis l'objet (CC-6, `conversations-port.ts`). */
   readonly conversations?: ConversationsCapability
+  /** IM-09 : le pays du correspondant dans l'en-tête d'une conversation, sous la visibilité par champ (`counterpart-place-port.ts`). */
+  readonly counterpartPlace?: CounterpartPlaceCapability
   /** Écrire à une page : prise de contact acceptée par l'équipe (IM-06, `page-contacts-port.ts`). */
   readonly pageContacts?: PageContactsCapability
   /** Comptes de démonstration par acteur, DÉVELOPPEMENT LOCAL du moteur seulement (`demo-accounts-port.ts`). */
@@ -534,6 +539,16 @@ export interface DiasporaGaDataSource {
    * la même garde que le fil, une fenêtre de plus à chaque « Voir plus », jusqu'à la borne.
    */
   readonly postSearch?: PostSearchCapability
+  /**
+   * SD-11 : chercher un groupe thématique du réseau par son nom (`group-search-port.ts`), une liste
+   * bornée. Gouvernée par le module des groupes et évènements.
+   */
+  readonly groupSearch?: GroupSearchCapability
+  /**
+   * SD-12 : la page d'un mot-dièse et la suggestion de mots (`tag-port.ts`), lues dans l'index des
+   * mots-dièse du moteur ; aucun nombre.
+   */
+  readonly tags?: TagCapability
   /**
    * Posés par `gateSource` seulement : les fonctionnalités ouvertes de la source montée, et
    * si leur lecture a répondu. Absents : la source n'est pas gardée (elle sert tout ce qu'elle porte).

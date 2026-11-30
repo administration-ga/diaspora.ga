@@ -93,6 +93,8 @@ describe("parseReturnPath — un chemin interne connu de la table, rien d'autre"
     expect(parseReturnPath(routes.hub("FR"))?.path).toBe(routes.hub("FR"))
     expect(parseReturnPath(routes.contextualConversation("fil-1"))?.path).toBe(routes.contextualConversation("fil-1"))
     expect(parseReturnPath(`${routes.feed()}/`)?.path).toBe(routes.feed())
+    // SD-12 : la page d'un mot-dièse, accents encodés, survit à l'entrée.
+    expect(parseReturnPath(routes.tag("numérique"))).toEqual({ path: routes.tag("numérique"), needs: "read_network" })
   })
 
   it("dit ce que la page demande : lire, écrire, l'annuaire, ou seulement une personne connectée", () => {
@@ -252,4 +254,10 @@ it("reprend uniquement une invitation de groupe valide sur la messagerie après 
   expect(peekReturnPath(NOW, storage)?.path).toBe(path)
   expect(parseReturnPath(routes.profile("lina") + "?invitation-groupe=" + token)?.path).toBe(routes.profile("lina"))
   expect(parseReturnPath(path + "&invitation-groupe=" + token)?.path).toBe(routes.messages())
+})
+
+it("conserve le groupe, la création et le pays après connexion", () => {
+  expect(parseReturnPath(routes.groups("g-12", "CA"))?.path).toBe("/groupes?groupe=g-12&pays=CA")
+  expect(parseReturnPath(routes.newGroup("FR"))?.path).toBe("/groupes?creer=1&pays=FR")
+  expect(parseReturnPath("/groupes?groupe=a%2Fb&trace=123")?.path).toBe("/groupes")
 })

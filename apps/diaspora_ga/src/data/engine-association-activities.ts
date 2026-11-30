@@ -27,6 +27,7 @@ import {
   type PagePinnedQuery,
   type PostView,
   type AssociationGroupView,
+  type MutedAssociationView,
   type CountryEventsPage,
   type CountryEventView,
   type Loadable,
@@ -57,6 +58,7 @@ type EventDto = NonNullable<FunctionReturnType<typeof EVENTS.get>>
 type PostDto = FunctionReturnType<typeof ASSOCIATIONS.posts>["items"][number]
 type AttendanceDto = NonNullable<FunctionReturnType<typeof ATTENDANCE.get>>
 type PresentDto = FunctionReturnType<typeof ATTENDANCE.listPresent>["items"][number]
+type MutedDto = FunctionReturnType<typeof ANNOUNCEMENTS.myAnnouncementMutes>["page"][number]
 
 function groupView(row: GroupDto): AssociationGroupView {
   return { groupId: row.groupId, pageId: row.pageId, name: row.name, state: row.state, closedAt: row.closedAt, canReopen: row.canReopen, role: row.role, isMember: row.isMember, canJoin: row.canJoin, canManage: row.canManage, canPublish: row.canPublish }
@@ -86,6 +88,10 @@ function postView(row: PostDto): AssociationGroupPostView {
 }
 function attendanceView(row: AttendanceDto): AssociationEventAttendanceView {
   return { eventId: row.eventId, opensAt: row.opensAt, closesAt: row.closesAt, isOpen: row.isOpen, canIssueTicket: row.canIssueTicket, canManage: row.canManage, checkedInAt: row.checkedInAt, version: row.version, recordedCount: row.recordedCount }
+}
+/** NP-14 : une association en sourdine, allowlistée — la carte de la page réduite à son nom et à son adresse. */
+function mutedView(row: MutedDto): MutedAssociationView {
+  return { pageId: row.pageId, mutedAt: row.mutedAt, page: row.page ? { name: row.page.name, handle: row.page.handle } : null }
 }
 function presentView(row: PresentDto): AssociationEventAttendanceRow {
   return { registrationId: row.registrationId, displayName: row.displayName, checkedInAt: row.checkedInAt, version: row.version }
@@ -181,7 +187,16 @@ function createEngineGroupWall(deps: EngineSourceDeps, networkOf: () => Promise<
       return { ...readable, data: readable.error === null ? data : undefined }
     },
     pin: ({ groupId, postId }) => attemptAction(async () => { await deps.convex.mutation(GROUPS.pinGroupPost, { networkId: await networkOf(), groupId: groupId as Id<"thematicGroups">, postId: postId as Id<"posts"> }); return null }),
-    unpin: (groupId) => attemptAction(async () => { await deps.convex.mutation(GROUPS.unpinGroupPost, { networkId: await networkOf(), groupId: groupId as Id<"thematicGroups"> }); return null }),
+    // antsia#182 : le geste cite l'épingle LUE ; une autre épingle en vigueur rend un conflit, dit à l'écran.
+    unpin: ({ groupId, expectedPinnedPostId }) => attemptAction(async () => {
+      try {
+        await deps.convex.mutation(GROUPS.unpinGroupPost, { networkId: await networkOf(), groupId: groupId as Id<"thematicGroups">, expectedPinnedPostId: expectedPinnedPostId as Id<"posts"> | null })
+      } catch (error) {
+        if (engineErrorCode(error) === "conflict") throw new Refusal("association_group_pin_changed")
+        throw error
+      }
+      return null
+    }),
   }
 }
 
@@ -217,6 +232,21 @@ export function createEngineAssociationActivities(deps: EngineSourceDeps, option
             throw error
           }
         }),
+        // NP-14 : la sourdine de l'association, par personne et par page ; le moteur relit le réseau et la page.
+        useMute(groupId) {
+          const reader = useReader()
+          const loaded = useLoaded(ANNOUNCEMENTS.announcementMute, reader.networkId ? { networkId: reader.networkId, groupId: groupId as Id<"thematicGroups"> } : "skip")
+          return useStableLoaded(reader.error, loaded, (row) => ({ canMute: row.canMute, muted: row.muted }))
+        },
+        setMute: ({ pageId, muted }) => attemptAction(async () => {
+          const row = await deps.convex.mutation(ANNOUNCEMENTS.setAnnouncementMute, { networkId: await networkOf(), pageId: pageId as Id<"pages">, muted })
+          return { muted: row.muted }
+        }),
+        useMutedAssociations(cursor) {
+          const reader = useReader()
+          const loaded = useLoaded(ANNOUNCEMENTS.myAnnouncementMutes, reader.networkId ? { networkId: reader.networkId, paginationOpts: { cursor, numItems: ASSOCIATION_ACTIVITY_PAGE_SIZE } } : "skip")
+          return useStableLoaded(reader.error, loaded, (row): AssociationActivityPage<MutedAssociationView> => ({ items: row.page.map(mutedView), continueCursor: row.isDone ? null : row.continueCursor, isDone: row.isDone }))
+        },
       },
       useGroup(pageId) {
         const reader = useReader()

@@ -39,7 +39,8 @@
         "story": "Actu",
         "live": "Live",
         "company": "+ Entreprise",
-        "association": "+ Association"
+        "association": "+ Association",
+        "group": "Groupe"
       },
       "label": "Créer",
       "title": "Créer",
@@ -50,11 +51,14 @@
       "association": "Inscrire une association",
       "associationHint": "Sa page, ses adhérents, son groupe et ses évènements.",
       "company": "Inscrire une entreprise",
-      "companyHint": "Sa page, ses offres d'emploi et ses services."
-    }
+      "companyHint": "Sa page, ses offres d'emploi et ses services.",
+      "group": "Créer un groupe",
+      "groupHint": "Réunir des membres autour d’un thème"
+    },
+    "explore": "Explorer"
   },
   "explore": {
-    "title": "Membres",
+    "title": "Explorer",
     "countriesTitle": "Pays et territoires",
     "countriesLead": "Recherchez un pays pour ouvrir son fil local."
   }

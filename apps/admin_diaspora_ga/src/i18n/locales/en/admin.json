@@ -200,6 +200,7 @@
       "associationMember": "for those who belong to an association",
       "moderator": "for moderators",
       "publisher": "for members who publish",
+      "groupCreator": "for verified members",
       "registrant": "for members who can register a page"
     }
   },

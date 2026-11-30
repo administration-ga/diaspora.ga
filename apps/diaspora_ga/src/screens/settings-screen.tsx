@@ -57,6 +57,7 @@ import { z } from "zod"
 import { AppShell, useInformationReader } from "@/components/app-shell"
 import { CallSettings } from "@/components/call-settings"
 import { DataRightsSettings } from "@/components/data-rights-settings"
+import { AssociationAnnouncementMutesSettings } from "@/components/association-announcement-mutes-settings"
 import { DeviceNotificationsSettings } from "@/components/device-notifications-settings"
 import { Gate } from "@/components/gate"
 import { PendingRoom } from "@/components/pending-room"
@@ -155,10 +156,12 @@ const SETTINGS_VIEW_CONTENT: Readonly<Record<SettingsViewId, (membership: Member
   // « Messages et appels » (IM-02) : réglages d'appel et de présence du compte, valables aussi dans ANTSIA.
   appels: (membership) => <CallSettings membership={membership} />,
   // « Notifications de cet appareil » (DS-14, volet push) : abonner ce navigateur, d'un geste ; l'accord se retire aux consentements.
+  // NP-14 : les associations dont j'ai coupé les annonces — section absente tant qu'il n'y a rien à rétablir.
   affichage: (membership) => (
     <>
       <AppearanceSection />
       <DeviceNotificationsSettings membership={membership} />
+      <AssociationAnnouncementMutesSettings />
     </>
   ),
   consentements: () => <ConsentsSection />,

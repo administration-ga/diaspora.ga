@@ -48,7 +48,7 @@ function AdminToaster() {
       toastOptions={{
         closeButtonAriaLabel: t("notice.close"),
         classNames: {
-          toast: "!rounded-xl !border-0 !bg-popover !text-popover-foreground !shadow-float !font-sans",
+          toast: "!rounded-float !border-0 !bg-popover !text-popover-foreground !shadow-float !font-sans",
           description: "!text-muted-foreground",
           closeButton: "min-h-11 min-w-11",
         },

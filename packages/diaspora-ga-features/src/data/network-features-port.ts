@@ -39,7 +39,7 @@ export interface NetworkFeaturesCapability {
  */
 export const FEATURE_CAPABILITIES = {
   pages: ["pages", "pagePublications", "pageAdmin", "associations", "pageDecisions"],
-  groupsAndEvents: ["associationGroups", "associationEvents"],
+  groupsAndEvents: ["associationGroups", "associationEvents", "groupSearch"],
   services: ["services", "serviceRequests", "serviceReviews"],
   jobs: ["jobs"],
   mutualAid: ["mutualAid"],

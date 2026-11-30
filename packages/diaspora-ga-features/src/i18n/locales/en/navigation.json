@@ -39,7 +39,8 @@
         "story": "Story",
         "live": "Live",
         "company": "+ Business",
-        "association": "+ Association"
+        "association": "+ Association",
+        "group": "Group"
       },
       "label": "Create",
       "title": "Create",
@@ -50,11 +51,14 @@
       "association": "Register an association",
       "associationHint": "Its page, members, group and events.",
       "company": "Register a business",
-      "companyHint": "Its page, job offers and services."
-    }
+      "companyHint": "Its page, job offers and services.",
+      "group": "Create a group",
+      "groupHint": "Bring members together around a topic"
+    },
+    "explore": "Explore"
   },
   "explore": {
-    "title": "Members",
+    "title": "Explore",
     "countriesTitle": "Countries and territories",
     "countriesLead": "Find a country to open its local feed."
   }

@@ -3,7 +3,7 @@
 import { AppearanceProvider } from "@antsia/social-features/shell/appearance"
 import { EspaceKitStyles } from "@antsia/ui/espace-kit"
 import { RoutingProvider, type FeatureRoutes, type LinkComponent } from "@diaspora-ga/features"
-import { GatedDataSourceProvider } from "@diaspora-ga/features/data"
+import { GatedDataSourceProvider, tagOf } from "@diaspora-ga/features/data"
 import { DemoStore, createDemoDataSource } from "@diaspora-ga/features/demo"
 import { I18nProvider, useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
 import type { Locale } from "@diaspora-ga/features/i18n"
@@ -42,6 +42,8 @@ const featureRoutes: FeatureRoutes = {
   pageDecisions: routes.pageDecisions,
   // AS-10 du moteur : l'onglet « Équipe » de la gestion de la page (avis d'un changement de rôle).
   pageTeam: (handle) => routes.pageManage(handle, "equipe"),
+  // IM-06 suite du moteur : l'onglet « Prises de contact » de la gestion de la page (avis d'une prise de contact reçue).
+  pageContacts: (handle) => routes.pageManage(handle, "contacts"),
   // AS-09 du moteur : le groupe de l'association (avis d'une annonce aux adhérents).
   associationGroup: routes.associationGroup,
   // Avis de la vie communautaire (vague H) : chaque route relit les droits à l'ouverture.
@@ -66,7 +68,11 @@ const featureRoutes: FeatureRoutes = {
   // Lot A5 : la page d'un direct (annonce du fil), seulement quand elle est servie (direct ouvert, moteur branché).
   ...conferenceFeatureRoute(publicEnv.dataSource),
   hub: routes.hub,
-  feed: (tag, context) => routes.feed(context?.scope, tag, context?.country),
+  // SD-12 : un mot-dièse mène à SA page (`/tags/<mot>`) ; sans mot (ou un mot illisible), le fil de la portée.
+  feed: (tag, context) => {
+    const canonical = tagOf(tag)
+    return canonical === null ? routes.feed(context?.scope, undefined, context?.country) : routes.tag(canonical)
+  },
   sponsor: routes.sponsor,
   settings: routes.settings,
   attestation: routes.attestation,
@@ -125,7 +131,7 @@ function FloatingStack() {
       gap={10}
       toastOptions={{
         classNames: {
-          toast: "!rounded-xl !border-0 !bg-popover !text-popover-foreground !shadow-float !font-sans",
+          toast: "!rounded-float !border-0 !bg-popover !text-popover-foreground !shadow-float !font-sans",
           description: "!text-muted-foreground",
         },
       }}

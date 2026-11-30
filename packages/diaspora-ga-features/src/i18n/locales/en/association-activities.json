@@ -129,6 +129,7 @@
     "association_group_access_required": "Your current status does not allow access to this association group.",
     "association_group_closed": "This group is closed.",
     "association_group_changed": "The group changed in the meantime. Check it again before retrying.",
+    "association_group_pin_changed": "The group’s pin changed in the meantime: it was not removed. Read the wall again before trying again.",
     "association_group_exists": "This association already has its group.",
     "association_event_invalid": "Check the title, dates and time zone. The end must follow the start and the event cannot last longer than 14 days.",
     "association_event_version_changed": "This event changed. Close the form and read its current version.",

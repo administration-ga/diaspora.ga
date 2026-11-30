@@ -97,23 +97,12 @@ describe("angles de la charte v4 — usage dans les primitives", () => {
     expect(publish).not.toContain("rounded-xl")
   })
 
-  it("toute surface qui flotte sur la surface des menus (`bg-popover` et `shadow-float`) lit 18 px ; la dette connue est listée et ne fait que décroître (D8)", () => {
-    // Hors du périmètre du lot de balayage du 30/11 (menu du compte, bulle, carte de l'avatar) : à trancher
-    // ou à reprendre dans un lot suivant. Une entrée corrigée se retire de la liste, sinon le cliquet échoue.
-    const debt = [
-      "apps/admin_diaspora_ga/src/components/providers.tsx", // avis passagers (sonner) de la console
-      "apps/diaspora_ga/src/components/providers.tsx", // avis passagers (sonner) de l'application
-      "apps/diaspora_ga/src/components/object-menu.tsx", // menu « … » d'un objet
-      "packages/diaspora-ga-features/src/components/cards/post-card.tsx", // barre des réactions
-      "packages/diaspora-ga-features/src/components/post-menu.tsx", // menu « … » d'une publication
-    ]
+  it("toute surface qui flotte sur la surface des menus (`bg-popover` et `shadow-float`) lit 18 px (D8)", () => {
     const floating = productSources([".ts", ".tsx"], ["apps/diaspora_ga/src", "apps/admin_diaspora_ga/src", "packages/diaspora-ga-features/src"])
       .flatMap((file) => file.text.split("\n").map((line, index) => ({ line, path: file.path, at: `${file.path}:${index + 1}` })))
       .filter(({ line }) => /\bbg-popover\b/.test(line) && /\bshadow-float\b/.test(line))
-    expect(floating.filter(({ line }) => /\brounded-float\b/.test(line)).length).toBeGreaterThanOrEqual(4)
-    const offenders = floating.filter(({ line }) => !/\brounded-float\b/.test(line))
-    expect(offenders.filter(({ path }) => !debt.includes(path)).map(({ at }) => at)).toEqual([])
-    expect(debt.filter((path) => !offenders.some((offender) => offender.path === path))).toEqual([])
+    expect(floating.length).toBeGreaterThanOrEqual(9)
+    expect(floating.filter(({ line }) => !/\brounded-float\b/.test(line)).map(({ at }) => at)).toEqual([])
   })
 
   it("seul ce qui flotte porte une ombre : ni `shadow-fab` (Créer ne flotte plus, D9) ni `shadow-thumb` (curseur, D10)", () => {

@@ -27,7 +27,7 @@ import { MEMBERS_APP_CODE_SWITCH_STATES, type CodeSwitchState, type MembersAppCo
 // Les entrées
 // ═══════════════════════════════════════════════════════════════
 
-/** La barre, dans l'ordre du rendu (DG-005) : cinq entrées au plus. `explore` s'affiche « Membres ». */
+/** La barre, dans l'ordre du rendu (DG-005) : cinq entrées au plus. `explore` s'affiche « Explorer » (SD-11). */
 export const MEMBER_BAR_ENTRIES = ["feed", "explore", "services", "communities", "messages"] as const
 /** « Mon espace » : les entrées personnelles du menu du compte, dans leur ordre… */
 export const MEMBER_PERSONAL_ENTRIES = ["myRequests", "myActivity", "myAssociations", "myApplications", "myMentoring", "relations", "bookmarks", "sponsor"] as const
@@ -54,7 +54,7 @@ export const MEMBER_INFORMATION_ENTRIES = ["help", "legalNotice", "privacy", "te
  * passe en tête comme la conférence du réseau de l'administration, juste après la publication
  * (`creationEntries` du socle : publication, conférence, actu) ; « Publier » a ici son bouton à part.
  */
-export const MEMBER_CREATE_FORMATS = ["live", "story", "association", "company"] as const
+export const MEMBER_CREATE_FORMATS = ["live", "story", "group", "association", "company"] as const
 
 export type MemberBarEntryId = (typeof MEMBER_BAR_ENTRIES)[number]
 export type MemberMenuEntryId =
@@ -119,7 +119,7 @@ export type MemberMenuRouteKey =
  *  · `publisher` — il peut publier et iCom sert les actus ;
  *  · `registrant` — son adhésion voit l'inscription d'une page (`canSeeRegistration`).
  */
-export const MEMBER_MENU_AUDIENCES = ["everyone", "icom", "engineNetwork", "pageTeam", "associationMember", "moderator", "publisher", "registrant"] as const
+export const MEMBER_MENU_AUDIENCES = ["everyone", "icom", "engineNetwork", "pageTeam", "associationMember", "moderator", "publisher", "registrant", "groupCreator"] as const
 export type MemberMenuAudience = (typeof MEMBER_MENU_AUDIENCES)[number]
 
 /** La règle d'une entrée : son adresse, son libellé, le module de son adresse et son public. */
@@ -153,7 +153,7 @@ export const MEMBER_HUB_TAB_FEATURES: readonly NetworkFeature[] = ["pages", "gro
  * adresse rangée sous elle, ou d'un volet du hub du pays. Décision D-1 du 29/11/2026 (vague 1, lot
  * N-01) : avec les seules pages ouvertes, le hub du pays montre déjà ses associations et ses
  * entreprises ; « Communautés » lui donne une entrée, au téléphone aussi. L'annuaire des pages et la
- * page d'une association restent sous Membres (décision 5 du plan 02).
+ * page d'une association restent sous Explorer (décision 5 du plan 02).
  */
 export const MEMBER_COMMUNITY_OFFERING_FEATURES: readonly NetworkFeature[] = NETWORK_FEATURES.filter(
   (feature) => MEMBER_HUB_TAB_FEATURES.includes(feature) || MEMBER_COMMUNITY_FEATURES.includes(feature),
@@ -162,11 +162,12 @@ export const MEMBER_COMMUNITY_OFFERING_FEATURES: readonly NetworkFeature[] = NET
 const CORE = null
 
 export const MEMBER_MENU_ENTRIES: Readonly<Record<MemberMenuEntryId, MemberMenuEntryRule>> = {
-  // La barre (menu léger, CH-816) : Fil et Membres toujours ; Services avec son module ;
+  // La barre (menu léger, CH-816) : Fil et Explorer toujours ; Services avec son module ;
   // Communautés dès qu'un module a de quoi y montrer (une adresse rangée sous elle, ou un volet du
   // hub du pays : les pages suffisent, N-01) ; Messages avec iCom.
   feed: { routeKey: "feed", labelKey: "nav.feed", feature: CORE, audience: "everyone" },
-  explore: { routeKey: "explore", labelKey: "nav.members", feature: CORE, audience: "everyone" },
+  // SD-11 : « Membres » devient « Explorer » (la recherche par nature) ; aucune entrée de barre ajoutée.
+  explore: { routeKey: "explore", labelKey: "nav.explore", feature: CORE, audience: "everyone" },
   services: { routeKey: "services", labelKey: "nav.services", feature: "services", audience: "everyone" },
   communities: { routeKey: "communities", labelKey: "nav.communities", feature: CORE, audience: "everyone", offeredWith: MEMBER_COMMUNITY_OFFERING_FEATURES },
   messages: { routeKey: "messages", labelKey: "nav.messages", feature: CORE, audience: "icom" },
@@ -204,7 +205,7 @@ export interface MemberCreateFormatRule {
    * de création du moteur — la conférence, comme « Créer → Conférence » du moteur
    * (`requestConferenceLaunch`, consommé par l'hôte du direct de la couche de communication).
    */
-  readonly routeKey: "newStory" | "newPage" | null
+  readonly routeKey: "newStory" | "newPage" | "newGroup" | null
   /** La nature de la page à inscrire (`newPage` seulement). */
   readonly pageKind: "association" | "company" | null
   readonly labelKey: string
@@ -224,6 +225,7 @@ export interface MemberCreateFormatRule {
  * du moteur (`creation-controller`) ; « live » est le mot de DIASPORA.GA (décision du 26/11/2026).
  */
 export const MEMBER_CREATE_RULES: Readonly<Record<MemberCreateFormatId, MemberCreateFormatRule>> = {
+  group: { routeKey: "newGroup", pageKind: null, labelKey: "nav.create.group", hintKey: "nav.create.groupHint", feature: "groupsAndEvents", audience: "groupCreator", codeSwitch: null },
   story: { routeKey: "newStory", pageKind: null, labelKey: "nav.create.story", hintKey: "nav.create.storyHint", feature: CORE, audience: "publisher", codeSwitch: null },
   live: { routeKey: null, pageKind: null, labelKey: "nav.create.live", hintKey: "nav.create.liveHint", feature: CORE, audience: "publisher", codeSwitch: "live" },
   association: { routeKey: "newPage", pageKind: "association", labelKey: "nav.create.association", hintKey: "nav.create.associationHint", feature: "pages", audience: "registrant", codeSwitch: null },
@@ -340,6 +342,8 @@ export function audienceReached(audience: MemberMenuAudience, situation: MemberM
       return situation.moderator
     case "publisher":
       return situation.canPublish && situation.icom
+    case "groupCreator":
+      return situation.engineNetwork && situation.canPublish && situation.status === "verifiee"
     case "registrant":
       return canSeeRegistration(situation.status)
   }

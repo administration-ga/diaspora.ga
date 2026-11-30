@@ -35,7 +35,7 @@ Plan : [`01_ENTREE_ADHESION_CONFIANCE.md`](01_ENTREE_ADHESION_CONFIANCE.md)
 
 | Lot | Titre | Priorité | Taille | Session | Porte | Origine | État |
 |---|---|---|---|---|---|---|---|
-| EA-01 | Amorcer la confiance : membres fondateurs admis par décision tracée | P0 | M | S2 | décision du propriétaire (qui, combien, dispense, badge affiché) | nouveau | fusionné (#51, antsia#119) ; actions d'audit au moteur (antsia#171, lot 13) ; décisions par la console et au journal : antsia#176 (ouverte) ; écran de console : antsia#120 ; plafond de la cohorte à confirmer |
+| EA-01 | Amorcer la confiance : membres fondateurs admis par décision tracée | P0 | M | S2 | décision du propriétaire (qui, combien, dispense, badge affiché) | nouveau | Console du réseau en service. Console opérateur intégrée localement avec recherche par identifiant public, admission, retrait et audit. Le plafond en vigueur reste celui du domaine. |
 | EA-02 | Entrée par IDN branchée dans DIASPORALE | P0 | M | S2 | variables IDN et origines sur le déploiement (propriétaire) ; recette avec un vrai compte IDN | nouveau | fusionné (#52) ; variables IDN et recette avec un vrai compte : propriétaire ; refus chez IDN : antsia#122 |
 | EA-03 | Statut relu quand l'identité change | P0 | S | S2 | aucune | nouveau | fusionné (#51, antsia#119) ; réconciliation du moteur : antsia#121 |
 | EA-04 | Accueil qui respecte un profil existant | P0 | S | S2 | aucune | nouveau | fusionné (#49) |
@@ -106,7 +106,7 @@ Plan : [`03_FIL_PUBLICATIONS_DECOUVERTE_RECHERCHE.md`](03_FIL_PUBLICATIONS_DECOU
 | FD-12 | Statuts à la hauteur | P1 | M | S2 | aucune | nouveau | à faire |
 | FD-13 | Découverte des vidéos | P1 | M | S2 | aucune | nouveau | à faire |
 | FD-14 | Fil léger | P1 | M | S2 | aucune | nouveau | à faire |
-| DS-11 (volet recherche) | Recherche transversale dans Explorer | P1 | M | S2 | aucune. Priorité relevée de P2 à P1 : le moteur sert déjà la recherche de publications, quatre rubriques ont déjà la leur, et Explorer la promet sans l'offrir | plan 15 | à faire |
+| DS-11 (volet recherche) | Recherche transversale dans Explorer | P1 | M | S2 | aucune. Priorité relevée de P2 à P1 : le moteur sert déjà la recherche de publications, quatre rubriques ont déjà la leur, et Explorer la promet sans l'offrir | plan 15 | Implémenté dans Explorer. Les rubriques suivent les modules et capacités du réseau. Les recherches récentes restent locales. Les pages de mots-dièse dépendent de la reprise de l’index. |
 | FD-15 | Publication modifiée : date et versions | P2 | S | S2 | aucune | nouveau | à faire |
 | FD-16 | Brouillons, programmation, sondages | P2 | L | S2 | aucune | nouveau | à faire |
 | FD-17 | « Mon fil » enrichi | P2 | M | S2 | décision du propriétaire | nouveau | à faire |
@@ -127,10 +127,10 @@ Plan : [`04_ICOM_MESSAGES_APPELS_MISE_EN_RELATION.md`](04_ICOM_MESSAGES_APPELS_M
 | IM-03 | Messagerie vocale, signaler et bloquer depuis le fil : raccord dans DIASPORALE | P0 | S | S2 | aucune | nouveau | à faire |
 | IM-04 | La cloche nomme les avis d'iCom et y mène | P1 | S | S2 | aucune | nouveau | fusionné (#68) |
 | IM-05 | iCom vivant sur la démonstration | P1 | M | S2 | accord pour republier la démonstration et y ouvrir la politique (décision 1) | nouveau | à faire |
-| IM-06 | Écrire à une page : prise de contact acceptée par l'équipe | P1 | L | S2 | décision 3 ; issue [S1] pour la nature | nouveau | à faire |
+| IM-06 | Écrire à une page : prise de contact acceptée par l'équipe | P1 | L | S2 | décision 3 ; issue [S1] pour la nature | nouveau | Prise de contact et traitement par l’équipe en ligne en démonstration. Avis et signalement complémentaires intégrés localement. |
 | IM-07 | Demandes de message entre membres | P1 | M | S2 | décision 4 | nouveau | à faire |
 | IM-08 | Mises en relation : liste au bureau et boîte de la page | P1 | S | S2 | aucune | nouveau | à faire |
-| IM-09 | Savoir à qui l'on parle : badge de confiance et pays dans la conversation | P1 | S | S1 | aucune | nouveau | à faire |
+| IM-09 | Savoir à qui l'on parle : badge de confiance et pays dans la conversation | P1 | S | S1 | aucune | nouveau | Badge calculé et pays visible dans la liste et l’en-tête des discussions. Tests locaux de projection, de refus et de rendu réussis. Recette avec deux comptes en attente. |
 | IM-10 | Suivre les lots iCom du moteur dans DIASPORALE | P1 | M | S2 | publication de la démonstration après accord | nouveau | à faire |
 | IM-11 | Appels réels : recette à deux et à trois | P1 | S | S2 | clés du propriétaire ; accord pour toute action sur un déploiement en ligne | nouveau | à faire |
 | IM-12 | Famille au Gabon : dire la frontière et ouvrir ANTSIA en un geste | P1 | S | S2 | décision 5 | nouveau | à faire |
@@ -210,11 +210,11 @@ Plan : [`07_PAGES_ASSOCIATIONS_GROUPES.md`](07_PAGES_ASSOCIATIONS_GROUPES.md)
 | AS-04 | Renommage d'une page vérifiée au grand jour | P1 | S | S2 | aucune | nouveau | à faire |
 | AS-05 | Créer une page sans faux pas : natures servies, pages au nom proche | P1 | S | S2 | aucune | nouveau | fusionné (#80, #81 ; couple vérifié c118807 / 16f4391, recette en démonstration) ; restent le recadrage du logo et le mobile |
 | AS-06 | Cloches de la vie d'une page et d'un groupe | P1 | S | S2 | aucune | nouveau | à faire |
-| AS-07 | « Écrire » à une page | P1 | M | S2 | ouverture de la politique de conversation (plan 04) ; nature « prise de contact » demandée au moteur (IM-06, antsia#178) | nouveau | étape 1 fusionnée (#85 : plus de « Écrire » grisé) ; étape 2 en attente d'antsia#178 |
-| DS-09 | Groupes thématiques ouverts par pays | P1 | M | S2 | ouverture au pilote après MC-01 du moteur ; création réservée aux vérifiés au pilote (décision 3 du plan 07), demandée au moteur par antsia#177 | plan 15 | à faire |
+| AS-07 | « Écrire » à une page | P1 | M | S2 | ouverture de la politique de conversation (plan 04) ; nature « prise de contact » demandée au moteur (IM-06, antsia#178) | nouveau | La prise de contact et son traitement sont dans la version de démonstration du 30 novembre, sous la politique du réseau. |
+| DS-09 | Groupes thématiques ouverts par pays | P1 | M | S2 | ouverture au pilote après MC-01 du moteur ; création réservée aux vérifiés au pilote (décision 3 du plan 07), demandée au moteur par antsia#177 | plan 15 | Règle de création en ligne. Annuaire par pays, groupes communs et entrée Groupe du menu Créer intégrés localement. Recette du pilote en attente. |
 | AS-08 | Groupe d'association : médias, réactions, commentaires, épingle | P1 | M | S2 | compléments génériques demandés au moteur (antsia#182) | nouveau | fusionné en mode moteur (antsia#181, #87 ; couple vérifié 47a2ccf / 5b2817d) ; la démonstration garde son mur en texte ; mur recetté en mode moteur le 20/11 (publier, épingler, réagir, retirer) |
-| AS-09 | Annonce aux adhérents | P1 | M | S2 | genre d'avis et seau de débit demandés au moteur (antsia#179) ; suit AS-08 | nouveau | à faire |
-| AS-10 | Équipe : éditeur, modérateur, transfert guidé, commentaires | P1 | M | S2 | PG-08 du moteur fait dans le même couple ; avis de changement de rôle demandé (antsia#184) | nouveau | fusionné (antsia#183, #89 ; couple vérifié 4016ec5 / d7ebc11, recette en démonstration) ; transfert à deux comptes et retrait d'un commentaire recettés en mode moteur le 20/11 |
+| AS-09 | Annonce aux adhérents | P1 | M | S2 | genre d'avis et seau de débit demandés au moteur (antsia#179) ; suit AS-08 | nouveau | Envoi par lots et plafond hebdomadaire en ligne. Réglage de sourdine intégré localement. |
+| AS-10 | Équipe : éditeur, modérateur, transfert guidé, commentaires | P1 | M | S2 | PG-08 du moteur fait dans le même couple ; avis de changement de rôle demandé (antsia#184) | nouveau | Avis de changement de rôle intégré à la version de démonstration du 30 novembre. |
 | AS-11 | Fermer sa page ; page sans responsable | P1 | M | S2 | décision 8 (recommandation appliquée) ; AS-11b : juriste (délai de trente jours, effacement des adhésions) | nouveau | AS-11a fusionné (antsia#185, #91 ; couple vérifié 70edfb3 / 0785f6a, recette en démonstration puis en mode moteur le 20/11) : sommeil réversible trente jours, page sans responsable ; reste AS-11b (retrait définitif au bureau, effacement) |
 | AS-12 | Groupes : règles, adhésion sur demande, validation des publications | P2 | M | S2 | aucune | nouveau | à faire |
 | AS-13 | Statistiques honnêtes et publications programmées | P2 | M | S2 | aucune | nouveau | à faire |

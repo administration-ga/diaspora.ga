@@ -94,30 +94,38 @@ export function membersHrefOf(view: MemberBrowseView): string {
   return routes.members({ country: view.country, ...(view.city ? { city: view.city } : {}), ...(view.verifiedOnly ? { verifiedOnly: true } : {}) })
 }
 
-export function MemberDirectory(props: { membership: MembershipView; compact?: boolean; children?: ReactNode }) {
+/**
+ * L'annuaire des membres. `searchable={false}` (Explorer, SD-11) : ni titre ni champ propres —
+ * l'écran qui le monte porte son titre et SA recherche, par nature ; l'annuaire garde le reste
+ * (partage, relations, suggestions, parcours, mon niveau de visibilité).
+ */
+export function MemberDirectory(props: { membership: MembershipView; compact?: boolean; searchable?: boolean; children?: ReactNode }) {
   const { t, locale } = useDiasporaGaT()
   const network = useEngineNetwork()
   const ids = useId()
   const browse = useMemberBrowse()
+  const searchable = props.searchable !== false
   const [query, setQuery] = useState("")
   const [reach, setReach] = useState<SearchReach>("network")
   const settled = useSettled(query.trim(), SEARCH_DEBOUNCE_MS)
   const country = props.membership.facet.countryOfResidence
   const results = useMemberSearch({ query: settled, ...(reach === "country" ? { country } : {}) })
-  const searching = settled.length >= MEMBER_SEARCH_MIN_LENGTH
+  const searching = searchable && settled.length >= MEMBER_SEARCH_MIN_LENGTH
   const level = props.membership.directoryVisibility
   const source = useSearchParams().get("depuis")
   const compose = source === "groupe" ? routes.composeGroup() : source === "message" ? routes.composeMessage() : null
 
   return (
     <>
-      <div>
-        <h1 className="font-display text-3xl font-bold">{t("members.title")}</h1>
-        {compose ? <NextLink href={compose} className="text-sm font-semibold text-primary">{t("members.backToCompose")}</NextLink> : null}
-      </div>
+      {searchable ? (
+        <div>
+          <h1 className="font-display text-3xl font-bold">{t("members.title")}</h1>
+          {compose ? <NextLink href={compose} className="text-sm font-semibold text-primary">{t("members.backToCompose")}</NextLink> : null}
+        </div>
+      ) : null}
 
       <div className="flex flex-col gap-3">
-        <div role="search" className="relative">
+        {searchable ? <div role="search" className="relative">
           <label htmlFor={`${ids}-q`} className="sr-only">
             {t("members.searchLabel")}
           </label>
@@ -133,7 +141,7 @@ export function MemberDirectory(props: { membership: MembershipView; compact?: b
             onChange={(event) => setQuery(event.target.value)}
             className="border-transparent bg-muted pl-9"
           />
-        </div>
+        </div> : null}
         {/* Une recherche par nom porte sur tout le réseau ou sur mon pays ; le parcours a ses propres filtres. */}
         {searching ? (
           <FilterBar
@@ -329,6 +337,17 @@ function BrowseResults(props: { capability: MemberBrowseCapability; view: Member
       </ServicePager>
     </section>
   )
+}
+
+/**
+ * SD-11 — les membres trouvés pour des mots, par l'annuaire du port principal (la même règle que
+ * la recherche de `/membres`) : Explorer les monte dans son onglet « Membres » (avec la portée :
+ * tout le réseau ou mon pays) et dans « Tout » (`limit` premiers).
+ */
+export function MemberSearchResults(props: { query: string; country?: CountryCode; limit?: number }) {
+  const results = useMemberSearch({ query: props.query, ...(props.country ? { country: props.country } : {}) })
+  const limited = props.limit === undefined || results.status !== "ready" ? results : { ...results, data: results.data.slice(0, props.limit) }
+  return <Results results={limited} query={props.query} />
 }
 
 function Results(props: { results: ReturnType<typeof useMemberSearch>; query: string }) {

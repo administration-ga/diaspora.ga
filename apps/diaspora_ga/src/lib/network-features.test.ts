@@ -22,7 +22,7 @@ describe("adresses et fonctionnalités du réseau", () => {
   })
 
   it("le socle reste servi : fil, publication, pays, communautés, personnes, iCom, compte, modération", () => {
-    for (const href of [routes.feed(), routes.post("p-1"), routes.notifications(), routes.hub("FR"), routes.communities(), routes.explore(), routes.members(), routes.profile("awa"), routes.relations(), routes.messages(), routes.settings(), routes.moderationDesk(), routes.bookmarks()]) {
+    for (const href of [routes.feed(), routes.post("p-1"), routes.tag("recette"), routes.notifications(), routes.hub("FR"), routes.communities(), routes.explore(), routes.members(), routes.profile("awa"), routes.relations(), routes.messages(), routes.settings(), routes.moderationDesk(), routes.bookmarks()]) {
       expect(featureOfPath(href), href).toBeNull()
     }
   })

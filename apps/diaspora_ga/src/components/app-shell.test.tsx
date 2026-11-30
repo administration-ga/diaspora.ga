@@ -354,12 +354,12 @@ function pendingSignOut() {
 }
 
 describe("coque — la barre, cinq entrées au plus (DG-005, menu léger CH-816)", () => {
-  it("tous modules servis : Fil, Membres, Services, Communautés et Messages dans cet ordre, au bureau comme au téléphone", () => {
+  it("tous modules servis : Fil, Explorer, Services, Communautés et Messages dans cet ordre, au bureau comme au téléphone", () => {
     renderShell({ icom: true })
     const { rail, bar } = mainNavigations()
     const expected = [
       ["Fil", "/fil"],
-      ["Membres", "/explorer"],
+      ["Explorer", "/explorer"],
       ["Services", "/services"],
       ["Communautés", "/communautes"],
       ["Messages", "/messages"],
@@ -369,12 +369,12 @@ describe("coque — la barre, cinq entrées au plus (DG-005, menu léger CH-816)
     expect(within(bar).getAllByRole("listitem")).toHaveLength(5)
   })
 
-  it("parle anglais avec les mêmes adresses : « Members » mène toujours à /explorer", () => {
+  it("parle anglais avec les mêmes adresses : « Explore » mène toujours à /explorer", () => {
     renderShell({ icom: true, locale: "en" })
     const { bar } = mainNavigations("en")
     expect(linksOf(bar)).toEqual([
       ["Feed", "/fil"],
-      ["Members", "/explorer"],
+      ["Explore", "/explorer"],
       ["Services", "/services"],
       ["Communities", "/communautes"],
       ["Messages", "/messages"],
@@ -385,18 +385,18 @@ describe("coque — la barre, cinq entrées au plus (DG-005, menu léger CH-816)
     renderShell({ icom: false })
     const { rail, bar } = mainNavigations()
     expect(within(bar).getAllByRole("listitem")).toHaveLength(4)
-    expect(linksOf(bar).map(([label]) => label)).toEqual(["Fil", "Membres", "Services", "Communautés"])
+    expect(linksOf(bar).map(([label]) => label)).toEqual(["Fil", "Explorer", "Services", "Communautés"])
     expect(within(rail).queryByRole("link", { name: "Messages" })).toBeNull()
   })
 
-  it("Membres et Communautés ne se ressemblent jamais : deux icônes distinctes", () => {
+  it("Explorer et Communautés ne se ressemblent jamais : deux icônes distinctes", () => {
     renderShell({ icom: true, features: ["pages", "groupsAndEvents"] })
     const { rail, bar } = mainNavigations()
     for (const navigation of [rail, bar]) {
       const icon = (name: string) => within(navigation).getByRole("link", { name }).querySelector("svg")?.innerHTML ?? ""
-      expect(icon("Membres")).not.toBe("")
+      expect(icon("Explorer")).not.toBe("")
       expect(icon("Communautés")).not.toBe("")
-      expect(icon("Membres")).not.toBe(icon("Communautés"))
+      expect(icon("Explorer")).not.toBe(icon("Communautés"))
     }
   })
 
@@ -404,8 +404,8 @@ describe("coque — la barre, cinq entrées au plus (DG-005, menu léger CH-816)
     ["/fil", "Fil"],
     ["/publication/post-12", "Fil"],
     ["/actus", "Fil"],
-    ["/explorer", "Membres"],
-    ["/membres", "Membres"],
+    ["/explorer", "Explorer"],
+    ["/membres", "Explorer"],
     ["/services", "Services"],
     ["/services/offre-coiffure", "Services"],
     ["/communautes", "Communautés"],
@@ -413,7 +413,7 @@ describe("coque — la barre, cinq entrées au plus (DG-005, menu léger CH-816)
     ["/pays/ca", "Communautés"],
     ["/messages", "Messages"],
     ["/messages/conversation-7", "Messages"],
-    // Décision 5 du plan 02 (UX-05) : la vie communautaire sous Communautés, les pages et les autres membres sous Membres.
+    // Décision 5 du plan 02 (UX-05) : la vie communautaire sous Communautés, les pages et les autres membres sous Explorer.
     ["/entraide", "Communautés"],
     ["/entraide/question-1", "Communautés"],
     ["/kit-arrivee", "Communautés"],
@@ -423,11 +423,11 @@ describe("coque — la barre, cinq entrées au plus (DG-005, menu léger CH-816)
     ["/agenda", "Communautés"],
     ["/pages/asso-lyon/groupe", "Communautés"],
     ["/pages/asso-lyon/evenements/evt-42", "Communautés"],
-    ["/pages", "Membres"],
-    ["/pages/asso-lyon", "Membres"],
-    ["/pages/asso-lyon/revendiquer", "Membres"],
-    ["/@autre.membre", "Membres"],
-    ["/@autre.membre/albums/album-1", "Membres"],
+    ["/pages", "Explorer"],
+    ["/pages/asso-lyon", "Explorer"],
+    ["/pages/asso-lyon/revendiquer", "Explorer"],
+    ["/@autre.membre", "Explorer"],
+    ["/@autre.membre/albums/album-1", "Explorer"],
   ])("sur %s, seule la destination « %s » est courante", (pathname, current) => {
     renderShell({ pathname, icom: true })
     const { rail, bar } = mainNavigations()
@@ -602,7 +602,7 @@ describe("coque — « Mes pages » et « Mes associations » n'apparaissent qu'
 describe("coque — une seule entrée courante pour chaque route de membre (UX-05)", () => {
   const LABEL_KEYS: Readonly<Record<NavDestination, string>> = {
     feed: "nav.feed",
-    explore: "nav.members",
+    explore: "nav.explore",
     services: "nav.services",
     communities: "nav.communities",
     messages: "nav.messages",
@@ -1400,12 +1400,12 @@ describe("coque — une page large (`layout=\"wide\"`) : la page d'un live", () 
     expect(screen.getByText("Scène du live")).toBeInTheDocument()
   })
 
-  it("aucune entrée n'est courante sur la page d'un live — ni Membres, ni Fil —, au rail, à la barre ni dans le menu du compte", async () => {
-    // Constaté en ligne à 1 440 px avant le correctif : « Membres » marqué courant sur `/direct/<id>`.
+  it("aucune entrée n'est courante sur la page d'un live — ni Explorer, ni Fil —, au rail, à la barre ni dans le menu du compte", async () => {
+    // Constaté en ligne à 1 440 px avant le correctif : « Membres » (aujourd’hui « Explorer ») marqué courant sur `/direct/<id>`.
     // Comme antsia.ga (ni rail ni barre sur un direct) et administration.ga (aucun onglet sur sa page de conférence).
     render(wideTree())
     const { rail, bar } = mainNavigations()
-    expect(within(rail).getByRole("link", { name: "Membres" })).not.toHaveAttribute("aria-current")
+    expect(within(rail).getByRole("link", { name: "Explorer" })).not.toHaveAttribute("aria-current")
     expect(within(rail).getByRole("link", { name: "Fil" })).not.toHaveAttribute("aria-current")
     expect(currentLinks(rail)).toEqual([])
     expect(currentLinks(bar)).toEqual([])
@@ -1419,7 +1419,7 @@ describe("coque — une page large (`layout=\"wide\"`) : la page d'un live", () 
 describe("réseau simple (ADR-0041 du moteur) : la coque ne monte que les modules ouverts", () => {
   const MODULE_HREFS = [routes.services(), routes.myServiceRequests(), routes.myActivity(), routes.myAssociations(), routes.myApplications(), routes.myMentoring()]
 
-  it("tout fermé : la barre est Fil, Membres, Messages ; le menu du compte garde le socle", async () => {
+  it("tout fermé : la barre est Fil, Explorer, Messages ; le menu du compte garde le socle", async () => {
     renderShell({ icom: true, network: true, responsible: true, features: [], holdings: HOLDS_ALL, space: true })
     const { bar } = mainNavigations()
     expect(within(bar).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([routes.feed(), routes.explore(), routes.messages()])
@@ -1432,13 +1432,13 @@ describe("réseau simple (ADR-0041 du moteur) : la coque ne monte que les module
   // Fiche de lancement, § 4, amendée par N-01 (décision D-1 du 29/11/2026) : quatre entrées au jour J
   // (les pages ouvertes offrent « Communautés », le hub du pays), cinq dès les services.
   it.each([
-    [[], ["Fil", "Membres", "Messages"]],
-    [["pages"], ["Fil", "Membres", "Communautés", "Messages"]],
-    [["pages", "pilotMetrics"], ["Fil", "Membres", "Communautés", "Messages"]],
-    [["pages", "services"], ["Fil", "Membres", "Services", "Communautés", "Messages"]],
-    [["mutualAid"], ["Fil", "Membres", "Communautés", "Messages"]],
-    [["pages", "services", "groupsAndEvents"], ["Fil", "Membres", "Services", "Communautés", "Messages"]],
-    [["pages", "jobs"], ["Fil", "Membres", "Communautés", "Messages"]],
+    [[], ["Fil", "Explorer", "Messages"]],
+    [["pages"], ["Fil", "Explorer", "Communautés", "Messages"]],
+    [["pages", "pilotMetrics"], ["Fil", "Explorer", "Communautés", "Messages"]],
+    [["pages", "services"], ["Fil", "Explorer", "Services", "Communautés", "Messages"]],
+    [["mutualAid"], ["Fil", "Explorer", "Communautés", "Messages"]],
+    [["pages", "services", "groupsAndEvents"], ["Fil", "Explorer", "Services", "Communautés", "Messages"]],
+    [["pages", "jobs"], ["Fil", "Explorer", "Communautés", "Messages"]],
   ] as const)("modules ouverts %j : la barre est %j, au rail comme au téléphone", (features, labels) => {
     renderShell({ icom: true, features })
     const { rail, bar } = mainNavigations()

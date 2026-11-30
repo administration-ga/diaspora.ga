@@ -129,6 +129,7 @@
     "association_group_access_required": "Votre situation ne permet pas d’accéder au groupe de cette association.",
     "association_group_closed": "Ce groupe est fermé.",
     "association_group_changed": "Le groupe a changé entre-temps. Relisez-le avant de recommencer.",
+    "association_group_pin_changed": "L’épingle du groupe a changé entre-temps : elle n’a pas été retirée. Relisez le mur avant de recommencer.",
     "association_group_exists": "Cette association possède déjà son groupe.",
     "association_event_invalid": "Vérifiez le titre, les dates et le fuseau. La fin doit suivre le début et la durée ne peut pas dépasser 14 jours.",
     "association_event_version_changed": "Cet événement a changé. Fermez le formulaire et relisez sa version actuelle.",

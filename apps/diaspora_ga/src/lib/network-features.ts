@@ -41,6 +41,8 @@ export const ROUTE_FEATURES: Readonly<Record<RouteKey, NetworkFeature | null>> =
   feed: CORE,
   feedDiscovery: CORE,
   post: CORE,
+  // SD-12 : la page d'un mot-dièse lit le fil du socle.
+  tag: CORE,
   stories: CORE,
   story: CORE,
   newStory: CORE,
@@ -122,6 +124,7 @@ export const ROUTE_FEATURES: Readonly<Record<RouteKey, NetworkFeature | null>> =
   agenda: "groupsAndEvents",
   // DS-09 : les groupes thématiques n'existent que si le module des groupes et évènements est ouvert.
   groups: "groupsAndEvents",
+  newGroup: "groupsAndEvents",
   associationGroup: "groupsAndEvents",
   associationEvent: "groupsAndEvents",
   // Services : le catalogue, une offre, les demandes (du demandeur et de la page).

@@ -119,6 +119,7 @@ import { createEngineMentoring } from "./engine-mentoring"
 import { createEngineJobs } from "./engine-jobs"
 import { createEngineModerationDesk } from "./engine-moderation-desk"
 import { createEngineConversations } from "./engine-conversations"
+import { createEngineCounterpartPlace } from "./engine-counterpart-place"
 import { createEngineNotificationOpening } from "./engine-notification-opening"
 import { createEngineDemoAccounts } from "./engine-demo-accounts"
 import { createEngineDemoGate, demoGateTokenFor, demoGateTokens, toDemoGateState } from "./engine-demo-gate"
@@ -130,6 +131,8 @@ import { createEngineCallSettings } from "./engine-call-settings"
 import { createEngineDeviceNotifications } from "./engine-device-notifications"
 import { createEngineEntryPrefill } from "./engine-entry-prefill"
 import { createEnginePostSearch } from "./engine-post-search"
+import { createEngineGroupSearch } from "./engine-group-search"
+import { createEngineTags } from "./engine-tags"
 import { defaultUploadTransport } from "./engine-upload"
 import {
   toAccountView,
@@ -272,6 +275,8 @@ export function createEngineDataSource(deps: EngineSourceDeps): DiasporaGaDataSo
     // P16 · G9 : décisions qui ont retiré un contenu porté par une page, et leur recours.
     pageDecisions: createEnginePageDecisions(deps),
     conversations: createEngineConversations(deps),
+    // IM-09 : le pays du correspondant dans l'en-tête d'une conversation, sous la visibilité par champ (`diaspora/profile.memberFacet`).
+    counterpartPlace: createEngineCounterpartPlace(),
     // IM-06 : écrire à une page, prise de contact acceptée par l'équipe (`diaspora/pageContacts`).
     pageContacts: createEnginePageContacts(deps),
     // Comptes de démonstration par acteur : développement local du moteur seulement.
@@ -290,6 +295,10 @@ export function createEngineDataSource(deps: EngineSourceDeps): DiasporaGaDataSo
     notificationOpening: createEngineNotificationOpening(deps),
     // CH-817 (DS-11) : chercher dans les publications lisibles (`posts.search`) ; elles alimentent aussi « retirer ma réaction ».
     postSearch: createEnginePostSearch(deps, { onPosts: (posts) => { for (const post of posts) myReactions.set(post.id, post.myReaction) } }),
+    // SD-11 : chercher un groupe thématique (module des groupes et évènements).
+    groupSearch: createEngineGroupSearch(deps),
+    // SD-12 : la page d'un mot-dièse et la suggestion, par l'index des mots-dièse du moteur.
+    tags: createEngineTags(deps, { onPosts: (posts) => { for (const post of posts) myReactions.set(post.id, post.myReaction) } }),
     contentPreferences: {
       usePage(args: ContentPreferencesRequest): ContentPreferencesQuery {
         const { auth, networkId, membership } = useMember()

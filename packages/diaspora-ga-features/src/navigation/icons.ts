@@ -80,6 +80,7 @@ export const MEMBER_CREATE_ICONS: Readonly<Record<MemberCreateFormatId, LucideIc
   live: RadioIcon,
   association: UsersRoundIcon,
   company: Building2Icon,
+  group: UsersRoundIcon,
 }
 
 /**

@@ -166,6 +166,30 @@ describe("activités associatives — groupe privé de démonstration", () => {
     expect(await announcements.announce({ groupId, body: "Annonce d'une personne hors du groupe (démo).", idempotencyKey: "annonce-tiers" })).toEqual({ ok: false, code: "not_found" })
   })
 
+  it("NP-14 : l'adhérent coupe puis rétablit les annonces de l'association, pour lui seul ; le choix est gardé dans ce navigateur", async () => {
+    const context = setup()
+    const groupId = await group(context)
+    const announcements = context.groups.announcements
+    if (!announcements?.useMute || !announcements.setMute || !announcements.useMutedAssociations) throw new Error("Sourdine absente")
+    const { useMute, setMute, useMutedAssociations } = announcements
+    expect(ready(renderHook(() => useMute(groupId)).result.current)).toEqual({ canMute: true, muted: false })
+    expect(await setMute({ pageId: PAGE, muted: true })).toEqual({ ok: true, value: { muted: true } })
+    // Idempotent : une seule ligne.
+    expect(await setMute({ pageId: PAGE, muted: true })).toEqual({ ok: true, value: { muted: true } })
+    expect(stored(context).announcementMutes).toHaveLength(1)
+    expect(ready(renderHook(() => useMute(groupId)).result.current)).toEqual({ canMute: true, muted: true })
+    const listed = ready(renderHook(() => useMutedAssociations(null)).result.current)
+    expect(listed.items).toHaveLength(1)
+    expect(listed.items[0]).toMatchObject({ pageId: PAGE, page: { handle: expect.any(String), name: expect.any(String) } })
+    expect(listed).toMatchObject({ continueCursor: null, isDone: true })
+    // Une autre personne n'en voit rien.
+    await as(context.store, "p-prisca")
+    expect(ready(renderHook(() => useMutedAssociations(null)).result.current).items).toEqual([])
+    expect(ready(renderHook(() => useMute(groupId)).result.current)).toEqual({ canMute: false, muted: false })
+    // Une page qui n'est pas une association ne se coupe pas.
+    expect(await setMute({ pageId: "page-inconnue", muted: true })).toEqual({ ok: false, code: "not_found" })
+  })
+
   it("publie un texte privé en attente, visible à son auteur uniquement, sans toucher au fil général", async () => {
     const context = setup()
     const groupId = await group(context)
