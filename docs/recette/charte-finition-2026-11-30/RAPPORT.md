@@ -68,3 +68,7 @@ Vérification complète sous le verrou commun, du 30/11 14 h 16 à 14 h 35 (heur
 dans la file : moteur `c9874669` et application `27ce9b7`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12
 paquets sans erreur, aucun écart des fichiers suivis). Application : 223 fichiers, 3 039 tests ; paquet de surfaces :
 87 fichiers, 1 522 tests. Couple inscrit à `engine-compat.json`.
+
+## Vérification de l'assemblage (30/11/2026)
+
+Après la fusion de `main` (diaspora.ga#164) dans la branche : vérification complète verte du couple moteur `e25a00f0` + application `b32518f` (journal `s17-charte-assemblage-verify.log`, fin 15 h 47, code 0).
