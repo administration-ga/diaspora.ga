@@ -45,6 +45,7 @@ import enPageServiceFilters from "./locales/en/page-service-filters.json"
 import enPageReviews from "./locales/en/page-reviews.json"
 import enPages from "./locales/en/pages.json"
 import enServiceRequests from "./locales/en/service-requests.json"
+import enThematicGroups from "./locales/en/thematic-groups.json"
 import enServiceNotifications from "./locales/en/service-notifications.json"
 import enServiceReviews from "./locales/en/service-reviews.json"
 import enServices from "./locales/en/services.json"
@@ -138,6 +139,7 @@ import frPageServiceFilters from "./locales/fr/page-service-filters.json"
 import frPageReviews from "./locales/fr/page-reviews.json"
 import frPages from "./locales/fr/pages.json"
 import frServiceRequests from "./locales/fr/service-requests.json"
+import frThematicGroups from "./locales/fr/thematic-groups.json"
 import frServiceNotifications from "./locales/fr/service-notifications.json"
 import frServiceReviews from "./locales/fr/service-reviews.json"
 import frServices from "./locales/fr/services.json"
@@ -236,6 +238,7 @@ export const LOCALE_PARTS = {
     "page-reviews": frPageReviews,
     pages: frPages,
     "service-requests": frServiceRequests,
+    "thematic-groups": frThematicGroups,
     "service-notifications": frServiceNotifications,
     "service-reviews": frServiceReviews,
     services: frServices,
@@ -343,6 +346,7 @@ export const LOCALE_PARTS = {
     "page-reviews": enPageReviews,
     pages: enPages,
     "service-requests": enServiceRequests,
+    "thematic-groups": enThematicGroups,
     "service-notifications": enServiceNotifications,
     "service-reviews": enServiceReviews,
     services: enServices,

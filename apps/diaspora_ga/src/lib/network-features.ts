@@ -120,6 +120,8 @@ export const ROUTE_FEATURES: Readonly<Record<RouteKey, NetworkFeature | null>> =
   myAssociations: "pages",
   // Groupes et évènements.
   agenda: "groupsAndEvents",
+  // DS-09 : les groupes thématiques n'existent que si le module des groupes et évènements est ouvert.
+  groups: "groupsAndEvents",
   associationGroup: "groupsAndEvents",
   associationEvent: "groupsAndEvents",
   // Services : le catalogue, une offre, les demandes (du demandeur et de la page).

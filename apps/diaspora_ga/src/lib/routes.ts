@@ -336,6 +336,8 @@ export const routes = {
   communities: () => "/communautes",
   /** Agenda personnel et inscriptions associatives actuellement accessibles. */
   agenda: () => "/agenda",
+  /** DS-09 : les groupes thématiques du réseau (volet du moteur) ; `?groupe=<id>` ouvre la page d'un groupe. */
+  groups: (groupId?: string) => groupId ? `/groupes?groupe=${encodeURIComponent(groupId)}` : "/groupes",
   /** Le catalogue des services, borné au réseau (DG-011/012) ; filtres en paramètres. */
   services: servicesHref,
   serviceOffer: (offerId: string) => `/services/${encodeURIComponent(offerId)}`,

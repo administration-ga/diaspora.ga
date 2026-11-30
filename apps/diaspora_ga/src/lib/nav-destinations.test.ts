@@ -137,6 +137,8 @@ describe("table des destinations — décision 5 du plan 02", () => {
     [routes.jobOffer("offre-1"), "communities"],
     [routes.talents("FR"), "communities"],
     [routes.agenda(), "communities"],
+    [routes.groups(), "communities"],
+    [routes.groups("groupe-1"), "communities"],
     [routes.associationGroup("amicale-lyon"), "communities"],
     [routes.associationEvent("amicale-lyon", "evt-42"), "communities"],
     [routes.pages({ followed: true }), "explore"],

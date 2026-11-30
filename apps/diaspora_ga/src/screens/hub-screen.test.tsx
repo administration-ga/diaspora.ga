@@ -191,6 +191,8 @@ describe("HubScreen — rubriques du pays consulté (HB-04)", () => {
     render(tree("ca"))
 
     expect(hrefOf("Mon agenda")).toBe("/agenda")
+    // DS-09 : les groupes thématiques du réseau ne suivent pas non plus le pays consulté.
+    expect(hrefOf("Groupes")).toBe("/groupes")
     expect(within(shortcuts()).queryByRole("link", { name: /Membres/ })).not.toBeInTheDocument()
   })
 
