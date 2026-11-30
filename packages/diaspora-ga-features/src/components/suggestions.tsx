@@ -26,7 +26,7 @@ export function MemberSuggestions(props: { headingId: string; className?: string
   if (suggestions.status !== "ready" || suggestions.data.length === 0) return null
   return (
     <section aria-labelledby={props.headingId} className={props.className}>
-      <h2 id={props.headingId} className="font-display text-lg font-bold">
+      <h2 id={props.headingId} className="text-lg font-bold">
         {t("suggestions.title")}
       </h2>
       <ul className="mt-3 flex flex-col gap-1">

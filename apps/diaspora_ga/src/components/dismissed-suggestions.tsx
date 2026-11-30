@@ -162,7 +162,7 @@ function DismissedSuggestionsPages() {
     <div className="flex flex-col gap-4" aria-busy={initialLoading || loadingMore}>
       {state.mounts.map((mount) => <DismissedQueryPage key={mount.id} mount={mount} generation={model.generation} report={report} registerRetry={registerRetry} />)}
       <Card className="flex flex-col gap-2 p-4">
-        <h2 className="font-display text-xl font-bold">{t("relations.dismissed.title")}</h2>
+        <h2 className="text-xl font-bold">{t("relations.dismissed.title")}</h2>
         <p className="text-sm text-muted-foreground">{t("relations.dismissed.body")}</p>
       </Card>
       {hasError ? (

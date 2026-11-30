@@ -50,9 +50,9 @@ export function ContactButton(props: { onContact?: () => void; recipientName: st
 
 /**
  * Barre de filtres (C15) : puces bascules défilantes (état porté par
- * `aria-pressed`, jamais par la seule couleur) + filtres avancés. La puce choisie
- * passe à l'encre inversée, sans contour (charte v3.2) : la clarté s'inverse, ce
- * qui se lit aussi sans voir les couleurs.
+ * `aria-pressed`, jamais par la seule couleur) + filtres avancés. Le filtre est une
+ * pilule ; choisi, il prend l'aplat d'identité et son texte (`bg-chosen`), sans
+ * contour, libellé en gras : l'état se lit aussi sans voir les couleurs.
  */
 export function FilterBar<T extends string>(props: {
   label: string

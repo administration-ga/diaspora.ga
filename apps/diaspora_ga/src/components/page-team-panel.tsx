@@ -91,7 +91,7 @@ export function PageTeamPanel(props: { readonly management: PageManagement; read
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h2 className="font-display text-xl font-bold">{t("pageAdmin.team.title")}</h2>
+        <h2 className="text-xl font-bold">{t("pageAdmin.team.title")}</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("pageAdmin.team.lead")}</p>
       </div>
       <RoleGuide />
@@ -305,7 +305,7 @@ function InviteForm(props: { readonly management: PageManagement; readonly pageI
 
   return (
     <Card className="p-5">
-      <h3 className="font-display text-lg font-bold">{t("pageAdmin.team.inviteTitle")}</h3>
+      <h3 className="text-lg font-bold">{t("pageAdmin.team.inviteTitle")}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{t("pageAdmin.team.inviteLead")}</p>
       <form noValidate onSubmit={(event) => void form.handleSubmit(onValid)(event)} className="mt-4 flex flex-col gap-4" aria-busy={busy}>
         <Field id={`${id}-identifiant`} label={t("pageAdmin.team.handle")} hint={t("pageAdmin.team.handleHint")} error={errors.handle?.message ? t(`errors.${errors.handle.message}`) : undefined}>
@@ -415,7 +415,7 @@ function TransferPanel(props: { readonly management: PageManagement; readonly pa
     <Card className="p-5">
       <section aria-labelledby={`${id}-titre`} className="flex flex-col gap-4">
         <div>
-          <h3 id={`${id}-titre`} className="font-display text-lg font-bold">{t("pageAdmin.team.transfer.title")}</h3>
+          <h3 id={`${id}-titre`} className="text-lg font-bold">{t("pageAdmin.team.transfer.title")}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{t("pageAdmin.team.transfer.lead")}</p>
         </div>
         <ol className="flex flex-col gap-5">

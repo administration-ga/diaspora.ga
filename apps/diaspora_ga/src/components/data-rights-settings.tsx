@@ -69,7 +69,8 @@ export function DataRightsSettings(props: {
     <section id="mes-donnees" aria-labelledby={Heading === "h2" ? titleId : undefined} className="scroll-mt-20">
       <Card className="flex min-w-0 flex-col gap-5 p-5">
         <div>
-          <Heading id={titleId} className={cn("font-display font-bold", Heading === "h1" ? "text-3xl" : "text-xl")}>{t("settings.data")}</Heading>
+          {/* Titre display seulement quand la section est la page (`h1`) ; intertitre en Inter sinon (D1). */}
+          <Heading id={titleId} className={cn("font-bold", Heading === "h1" ? "font-display text-3xl" : "text-xl")}>{t("settings.data")}</Heading>
           <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{t("settings.dataRights.lead")}</p>
         </div>
         {rights === null ? (

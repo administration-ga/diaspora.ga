@@ -494,7 +494,7 @@ export function CodeForm(props: { compact?: boolean; signUp?: boolean; publicEnt
           {sent.demoCode ? (
             // Le code à recopier ne se ferme pas : la carte n'a pas de croix.
             <FloatingNotice role="note" tone="demo" icon={<FlaskConicalIcon />} heading={t("code.demoCode")}>
-              <span className="font-mono text-base font-semibold tracking-[0.2em] text-popover-foreground">{sent.demoCode}</span>
+              <span className="font-mono text-base font-medium tracking-[0.2em] text-popover-foreground">{sent.demoCode}</span>
             </FloatingNotice>
           ) : null}
           <Field id={`${ids}-code`} label={t("code.codeLabel")} error={codeError ? t(`errors.${codeError}`) : undefined}>

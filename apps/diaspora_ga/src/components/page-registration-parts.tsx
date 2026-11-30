@@ -191,7 +191,7 @@ export function RegistrationDone(props: { readonly page: { readonly handle: stri
           <CheckIcon className="size-5" />
         </span>
         <div className="min-w-0">
-          <h2 ref={heading} tabIndex={-1} className="font-display text-xl font-bold outline-none">
+          <h2 ref={heading} tabIndex={-1} className="text-xl font-bold outline-none">
             {t("pageAdmin.register.done.title", { name: props.page.name })}
           </h2>
           <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{t("pageAdmin.register.done.lead")}</p>

@@ -939,7 +939,7 @@ function AccountMenu(props: {
       <DropdownMenu.Trigger
         ref={trigger}
         aria-label={t("nav.account.open", { name: membership.displayName })}
-        className="mt-auto flex w-full min-w-0 shrink-0 flex-col gap-2 rounded-xl bg-background p-3 text-left text-foreground transition-colors hover:bg-muted focus-visible:shadow-focus data-[state=open]:bg-muted"
+        className="mt-auto flex w-full min-w-0 shrink-0 flex-col gap-2 rounded-float bg-background p-3 text-left text-foreground transition-colors hover:bg-muted focus-visible:shadow-focus data-[state=open]:bg-muted"
       >
         <span className="flex w-full min-w-0 items-center gap-3">
           <Avatar id={membership.personId} name={membership.displayName} />
@@ -975,7 +975,7 @@ function AccountMenu(props: {
             handingOff.current = false
             event.preventDefault()
           }}
-          className="z-60 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[min(16rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-xl bg-popover p-1.5 text-popover-foreground shadow-float"
+          className="z-60 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[min(16rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-float bg-popover p-1.5 text-popover-foreground shadow-float"
         >
           <DropdownMenu.Label className="px-3 py-2">
             <span className="block truncate text-sm font-semibold">{membership.displayName}</span>
@@ -1198,7 +1198,7 @@ function CreateMenu(props: { placement: "rail" | "header"; formats: readonly Cre
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button aria-label={t("nav.create.label")} type="button" className={mobile ? HEADER_PUBLISH_CLASS : "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-fab bg-primary px-3 font-semibold text-primary-foreground hover:bg-[var(--primary-fill-hover)] focus-visible:shadow-focus"}>
+        <button aria-label={t("nav.create.label")} type="button" className={mobile ? HEADER_PUBLISH_CLASS : "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-fab bg-primary-fill px-3 font-semibold text-primary-on hover:bg-primary-fill-hover focus-visible:shadow-focus"}>
           <PlusIcon aria-hidden className="size-5" />
           {mobile ? null : t("nav.create.label")}
         </button>
@@ -1211,7 +1211,7 @@ function CreateMenu(props: { placement: "rail" | "header"; formats: readonly Cre
             nextAction.current = null
             if (open) queueMicrotask(open)
           }}
-          className="z-60 w-52 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-float">
+          className="z-60 w-52 rounded-float bg-popover p-1.5 text-popover-foreground shadow-float">
           <CreationActions formats={props.formats}
             onPost={props.onPost ? () => { nextAction.current = props.onPost } : null}
             onLive={() => { nextAction.current = launchConference }} />
@@ -1477,7 +1477,7 @@ function PublishAction(props: { variant: "rail" | "header"; membership: Membersh
           align={rail ? "center" : "end"}
           sideOffset={8}
           collisionPadding={12}
-          className="z-60 w-[min(20rem,calc(100vw-1.5rem))] rounded-xl bg-popover p-4 text-popover-foreground shadow-float"
+          className="z-60 w-[min(20rem,calc(100vw-1.5rem))] rounded-float bg-popover p-4 text-popover-foreground shadow-float"
         >
           <div className="flex items-start gap-2">
             <p id={titleId} className="min-w-0 flex-1 font-semibold leading-snug">

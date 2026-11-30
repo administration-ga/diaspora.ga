@@ -101,7 +101,7 @@ export function CallSettings({ membership }: { membership: MembershipView }) {
     <section id="messages-et-appels" aria-labelledby={titleId} className="scroll-mt-20">
       <Card className="flex min-w-0 flex-col gap-4 p-5">
         <div>
-          <h2 id={titleId} className="font-display text-xl font-bold">{t("settings.calls.title")}</h2>
+          <h2 id={titleId} className="text-xl font-bold">{t("settings.calls.title")}</h2>
           <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{t("settings.calls.lead")}</p>
         </div>
         {callsAreOpen() ? null : <p className="rounded-lg bg-muted px-3 py-2 text-[13px] leading-snug">{t("settings.calls.notOffered")}</p>}

@@ -194,7 +194,7 @@ function PageImages(props: {
   return (
     <section aria-labelledby="images-de-la-page" className="flex flex-col gap-4 border-t border-border pt-5">
       <div>
-        <h3 id="images-de-la-page" className="font-display text-lg font-bold">{t("pageAdmin.images.title")}</h3>
+        <h3 id="images-de-la-page" className="text-lg font-bold">{t("pageAdmin.images.title")}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{t("pageAdmin.images.lead")}</p>
       </div>
       <PageImageForm slot="logo" url={props.page.logoUrl} pageId={props.page.id} setImage={props.setImage} />

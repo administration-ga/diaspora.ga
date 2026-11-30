@@ -141,7 +141,7 @@ function OfficialPages() {
     <Card className="flex min-w-0 flex-col gap-4 p-4">
       <section aria-labelledby={`${id}-titre`} className="flex min-w-0 flex-col gap-4">
         <div className="flex min-w-0 flex-wrap items-end justify-between gap-3">
-          <h2 id={`${id}-titre`} className="flex items-center gap-2 font-display text-xl font-bold">
+          <h2 id={`${id}-titre`} className="flex items-center gap-2 text-xl font-bold">
             <LandmarkIcon aria-hidden="true" className="size-5" />
             {t("institutions.listTitle")}
           </h2>
@@ -516,7 +516,7 @@ function CreateOfficialPage() {
     <Card className="flex min-w-0 flex-col gap-4 p-4">
       <section aria-labelledby={`${id}-creer`} className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h2 id={`${id}-creer`} className="flex items-center gap-2 font-display text-xl font-bold">
+          <h2 id={`${id}-creer`} className="flex items-center gap-2 text-xl font-bold">
             <LandmarkIcon aria-hidden="true" className="size-5" />
             {t("institutions.createTitle")}
           </h2>

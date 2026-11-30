@@ -291,7 +291,7 @@ function HubSections(props: {
     <>
       {pagesOpen && pages.status === "ready" && pages.data.officialPages.length > 0 ? (
         <section aria-labelledby="hub-officiel" className="stagger-rise flex flex-col gap-3">
-          <h2 id="hub-officiel" className="font-display text-xl font-bold">
+          <h2 id="hub-officiel" className="text-xl font-bold">
             {t("hub.official")}
           </h2>
           {pages.data.officialPages.map((page) => (

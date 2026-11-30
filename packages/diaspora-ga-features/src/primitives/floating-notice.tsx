@@ -53,7 +53,7 @@ export function FloatingNotice({
       data-tone={tone}
       {...rest}
       className={cn(
-        "relative flex w-full items-start gap-3 rounded-xl bg-popover p-3.5 text-left text-popover-foreground shadow-float",
+        "relative flex w-full items-start gap-3 rounded-float bg-popover p-3.5 text-left text-popover-foreground shadow-float",
         dismissLabel ? "pr-12" : null,
         className,
       )}

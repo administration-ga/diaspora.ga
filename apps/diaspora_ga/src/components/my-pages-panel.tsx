@@ -109,7 +109,7 @@ function PanelContent(props: { readonly pages: Loadable<readonly TeamPageView[]>
       <section aria-labelledby={titledBy ?? "mes-pages"} className="flex flex-col gap-3">
         {titledBy === null ? (
           <div>
-            <h2 id="mes-pages" className="font-display text-xl font-bold">{t("pageAdmin.myPages.title")}</h2>
+            <h2 id="mes-pages" className="text-xl font-bold">{t("pageAdmin.myPages.title")}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{t("pageAdmin.myPages.lead")}</p>
           </div>
         ) : null}
@@ -254,7 +254,7 @@ function Invitations(props: { readonly management: PageManagement }) {
   return (
     <section aria-labelledby="mes-invitations" className="flex flex-col gap-3">
       <div>
-        <h2 id="mes-invitations" className="font-display text-xl font-bold">{t("pageAdmin.invitations.title")}</h2>
+        <h2 id="mes-invitations" className="text-xl font-bold">{t("pageAdmin.invitations.title")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("pageAdmin.invitations.lead")}</p>
       </div>
       {invitations.status === "error" ? (
@@ -329,7 +329,7 @@ function MyClaims(props: { readonly management: PageManagement }) {
   if (claims.status === "loading" || (claims.status === "ready" && claims.data.length === 0)) return null
   return (
     <section aria-labelledby="mes-revendications" className="flex flex-col gap-3">
-      <h2 id="mes-revendications" className="font-display text-xl font-bold">{t("pageAdmin.claims.title")}</h2>
+      <h2 id="mes-revendications" className="text-xl font-bold">{t("pageAdmin.claims.title")}</h2>
       {claims.status === "error" ? (
         <ErrorNotice code={claims.code} />
       ) : (

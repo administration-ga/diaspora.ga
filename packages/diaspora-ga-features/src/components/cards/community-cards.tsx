@@ -74,7 +74,7 @@ export function ClassifiedCard(props: { item: ClassifiedView; now: number; class
       <div className="flex flex-col gap-1.5 p-3">
         <span className={cn(chip, "self-start")}>{t(`classified.category.${item.category}`)}</span>
         <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug">{item.title}</h3>
-        {item.price ? <p className="font-mono text-base font-semibold">{item.price}</p> : null}
+        {item.price ? <p className="font-mono text-base font-medium">{item.price}</p> : null}
         <div className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
           <CountryTag country={item.country} city={item.city} />
           <time dateTime={new Date(item.publishedAt).toISOString()}>{formatRelative(item.publishedAt, props.now, locale)}</time>
@@ -143,7 +143,7 @@ export function GroupCard(props: { group: GroupView; className?: string }) {
         <ContentScopeTag scope={group.scope} className="mt-1" />
       </div>
       {group.unread > 0 ? (
-        <span className="grid min-w-6 place-items-center rounded-full bg-primary px-1.5 py-0.5 font-mono text-[11px] font-semibold text-primary-foreground">
+        <span className="grid min-w-6 place-items-center rounded-full bg-primary px-1.5 py-0.5 font-mono text-[11px] font-medium text-primary-foreground">
           <span aria-hidden>{group.unread}</span>
           <span className="sr-only">{t("group.unread", { count: group.unread })}</span>
         </span>

@@ -64,7 +64,7 @@ import { contrastLevel, contrastRatio, type ContrastLevel } from "@/lib/contrast
 import { PROFILE_IMAGE_PATH, routes } from "@/lib/routes"
 
 /**
- * `/charte` — la charte « Sable de la diaspora », version 5 (27/11/2026) : chaque
+ * `/charte` — la charte « Sable de la diaspora », version 5 (30/11/2026) : chaque
  * composant de `@diaspora-ga/features` monté avec des données d'EXEMPLE (fictives),
  * pour la relecture `web-design-guidelines` et la vérification réelle (320 px,
  * 375 px, 1 280 px, clair et sombre). Les contrastes sont MESURÉS sur la page,
@@ -110,7 +110,8 @@ const CONTRAST_ROWS = [
   { label: "charte.contrast.row.faintCard", fg: "--ink-500", bg: "--card", kind: "text", sample: "bg-card text-[var(--ink-500)]" },
   { label: "charte.contrast.row.linkCard", fg: "--primary", bg: "--card", kind: "text", sample: "bg-card text-primary" },
   { label: "charte.contrast.row.linkBackground", fg: "--primary", bg: "--background", kind: "text", sample: "bg-background text-primary" },
-  { label: "charte.contrast.row.primaryButton", fg: "--primary-foreground", bg: "--primary", kind: "text", sample: "bg-primary text-primary-foreground" },
+  // Le bouton principal peint l'aplat d'identité, pas l'encre `--primary` (remarque 4 du 30/11).
+  { label: "charte.contrast.row.primaryButton", fg: "--primary-fill-on", bg: "--primary-fill", kind: "text", sample: "bg-primary-fill text-primary-on" },
   { label: "charte.contrast.row.fieldEdge", fg: "--input", bg: "--card", kind: "component", sample: "bg-card" },
 ] as const
 
@@ -121,13 +122,18 @@ const LEVELS: Record<ContrastLevel, { label: string; className: string }> = {
   fail: { label: "charte.contrast.levelFail", className: "bg-rejected text-rejected-foreground" },
 }
 
+/**
+ * L'échelle de la charte, sans niveaux (D3) : un seul titre display par écran, les intertitres en
+ * Inter 700 comme `h2` à `h6` (D1), le corps à l'interligne 1,5 de la base (D2), les codes en
+ * DM Mono 500, la plus forte graisse embarquée (D4).
+ */
 const TYPE_ROWS = [
   { role: "charte.type.display.role", spec: "charte.type.display.spec", sample: "charte.type.display.sample", className: "font-display text-[40px] font-bold leading-[1.1] tracking-[-0.01em]" },
-  { role: "charte.type.title.role", spec: "charte.type.title.spec", sample: "charte.type.title.sample", className: "text-xl font-semibold leading-[1.3] tracking-[-0.01em]" },
-  { role: "charte.type.subtitle.role", spec: "charte.type.subtitle.spec", sample: "charte.type.subtitle.sample", className: "text-[17px] font-semibold leading-snug" },
-  { role: "charte.type.body.role", spec: "charte.type.body.spec", sample: "charte.type.body.sample", className: "max-w-prose text-[15px] leading-[1.55]" },
+  { role: "charte.type.title.role", spec: "charte.type.title.spec", sample: "charte.type.title.sample", className: "text-xl font-bold leading-[1.3] tracking-[-0.005em]" },
+  { role: "charte.type.subtitle.role", spec: "charte.type.subtitle.spec", sample: "charte.type.subtitle.sample", className: "text-[17px] font-bold leading-6 tracking-[-0.005em]" },
+  { role: "charte.type.body.role", spec: "charte.type.body.spec", sample: "charte.type.body.sample", className: "max-w-prose text-[15px] leading-normal" },
   { role: "charte.type.caption.role", spec: "charte.type.caption.spec", sample: "charte.type.caption.sample", className: "text-[13px] text-muted-foreground" },
-  { role: "charte.type.code.role", spec: "charte.type.code.spec", sample: "charte.type.code.sample", className: "font-mono text-[11px] font-semibold uppercase tracking-[0.06em]" },
+  { role: "charte.type.code.role", spec: "charte.type.code.spec", sample: "charte.type.code.sample", className: "font-mono text-[11px] font-medium uppercase tracking-[0.06em]" },
 ] as const
 
 const RADII = [
@@ -137,6 +143,7 @@ const RADII = [
   { value: "charte.shape.field.value", use: "charte.shape.field.use", radius: "rounded-field" },
   { value: "charte.shape.media.value", use: "charte.shape.media.use", radius: "rounded-media" },
   { value: "charte.shape.fab.value", use: "charte.shape.fab.use", radius: "rounded-fab" },
+  { value: "charte.shape.float.value", use: "charte.shape.float.use", radius: "rounded-float" },
   { value: "charte.shape.card.value", use: "charte.shape.card.use", radius: "rounded-card" },
   { value: "charte.shape.dock.value", use: "charte.shape.dock.use", radius: "rounded-dock" },
   { value: "charte.shape.pill.value", use: "charte.shape.pill.use", radius: "rounded-pill" },
@@ -310,7 +317,7 @@ export function CharteScreen() {
         <header className="flex flex-col gap-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex max-w-[44rem] flex-col gap-4">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("charte.eyebrow")}</p>
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">{t("charte.eyebrow")}</p>
               <h1 className="font-display text-[40px] font-bold leading-[1.05] tracking-[-0.01em] md:text-[56px]">{t("charte.heading")}</h1>
               <p className="text-[17px] leading-relaxed text-muted-foreground">{t("charte.lead")}</p>
             </div>
@@ -455,7 +462,7 @@ export function CharteScreen() {
               <li key={radius.value} className="flex flex-col gap-3">
                 <span aria-hidden className={cn("block h-16 w-full bg-card shadow-card", radius.radius)} />
                 <span>
-                  <span className="block font-mono text-sm font-semibold">{t(radius.value)}</span>
+                  <span className="block font-mono text-sm font-medium">{t(radius.value)}</span>
                   <span className="block text-[13px] leading-snug text-muted-foreground">{t(radius.use)}</span>
                 </span>
               </li>
@@ -656,7 +663,8 @@ function Section(props: { spec: SectionSpec; children: ReactNode }) {
   return (
     <section id={props.spec.id} aria-labelledby={titleId} className="flex scroll-mt-6 flex-col gap-6">
       <header className="grid gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10">
-        <h2 id={titleId} className="text-xl font-semibold tracking-[-0.01em]">
+        {/* Le « Titre » de l'échelle : Inter 700, 20 px ; seul le titre de la page est en display (D1). */}
+        <h2 id={titleId} className="text-xl tracking-[-0.005em]">
           {t(props.spec.title)}
         </h2>
         <p className="max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">{t(props.spec.lead)}</p>

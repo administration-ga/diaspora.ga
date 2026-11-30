@@ -211,7 +211,7 @@ function MemberBrowse(props: { capability: MemberBrowseCapability; membership: M
 
   return (
     <section aria-labelledby={`${ids}-parcours`} className="flex min-w-0 flex-col gap-3">
-      <h2 id={`${ids}-parcours`} className="font-display text-lg font-bold">{t("memberBrowse.filtersLabel")}</h2>
+      <h2 id={`${ids}-parcours`} className="text-lg font-bold">{t("memberBrowse.filtersLabel")}</h2>
       {body}
     </section>
   )

@@ -51,4 +51,15 @@ describe("mouvement par jetons (C-02)", () => {
     expect(read("primitives/sheet.tsx")).toContain("data-[state=open]:animate-fade")
     expect(read("screens/hub-screen.tsx").match(/stagger-rise/g)?.length ?? 0).toBeGreaterThanOrEqual(3)
   })
+
+  it("aucune animation sur une action au clavier (D6) : l'anneau de focus apparaît d'un coup, aucune transition ne porte l'ombre", () => {
+    // L'anneau de focus est une ombre (`--shadow-focus`) : la faire transiter animerait chaque Tab.
+    const ANIMATED_SHADOW = /\btransition-(?:all|shadow)\b|\btransition-\[[^\]]*box-shadow|transition(?:-property)?\s*:[^;]*\b(?:all|box-shadow)\b/
+    const offenders = productSources([".ts", ".tsx", ".css"], ROOTS)
+      .flatMap((file) =>
+        file.text.split("\n").map((line, index) => ({ line, at: `${file.path}:${index + 1}` })).filter(({ line }) => ANIMATED_SHADOW.test(line)),
+      )
+      .map(({ at }) => at)
+    expect(offenders).toEqual([])
+  })
 })

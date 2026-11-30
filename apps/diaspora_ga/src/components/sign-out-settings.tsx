@@ -64,7 +64,7 @@ export function SignOutSettings() {
     <section id="session" aria-labelledby="session-titre" aria-busy={busy} className="scroll-mt-20">
       <Card className="flex flex-col gap-4 p-5">
         <div>
-          <h2 id="session-titre" className="font-display text-xl font-bold">{t("settings.session")}</h2>
+          <h2 id="session-titre" className="text-xl font-bold">{t("settings.session")}</h2>
           <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{t("settings.sessionLead")}</p>
         </div>
         {failed ? <p role="alert" className="text-sm text-destructive">{t("errors.unknown")}</p> : null}

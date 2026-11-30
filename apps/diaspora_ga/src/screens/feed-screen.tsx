@@ -324,8 +324,8 @@ export function FeedRail(props: { membership: MembershipView }) {
     <>
       <MemberSuggestions headingId="rail-suggestions" />
       <Card className="p-4">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{t("rail.myHub")}</p>
-        <p className="mt-1 font-display text-xl font-bold">{countryName(country, locale)}</p>
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">{t("rail.myHub")}</p>
+        <p className="mt-1 text-xl font-bold">{countryName(country, locale)}</p>
         {counters !== null && (associationsShown || eventsShown) ? (
           <div className={associationsShown && eventsShown ? "mt-3 grid grid-cols-2 gap-3" : "mt-3"}>
             {associationsShown ? <StatCounter value={counters.associations} label={t("hub.counters.associations")} /> : null}
@@ -343,7 +343,7 @@ export function FeedRail(props: { membership: MembershipView }) {
       <RailCountryPages country={country} />
       {eventsOpen ? (
       <section aria-labelledby="rail-evenements" className="flex flex-col gap-3">
-        <h2 id="rail-evenements" className="font-display text-lg font-bold">
+        <h2 id="rail-evenements" className="text-lg font-bold">
           {t("rail.upcoming")}
         </h2>
         {/* Rien n'est affirmé avant la lecture du hub : ni liste, ni « aucun évènement ». */}
@@ -387,7 +387,7 @@ function RailSponsorReminder(props: { membership: MembershipView }) {
   if (!hasCapability(props.membership.status, "sponsor")) return null
   return (
     <section aria-labelledby="rail-parrainage" className="flex flex-col gap-2 rounded-xl bg-muted p-4">
-      <h2 id="rail-parrainage" className="flex items-center gap-2 font-display text-base font-bold">
+      <h2 id="rail-parrainage" className="flex items-center gap-2 text-base font-bold">
         <HandshakeIcon className="size-4 shrink-0" aria-hidden />
         {t("rail.sponsor.title")}
       </h2>
@@ -426,7 +426,7 @@ function RailCountryPagesRead(props: { capability: PagesCapability; country: Cou
   if (preview !== null && preview.length === 0 && !more) return null
   return (
     <section aria-labelledby="rail-pages" className="flex flex-col gap-3">
-      <h2 id="rail-pages" className="font-display text-lg font-bold">
+      <h2 id="rail-pages" className="text-lg font-bold">
         {t("rail.pages.title", { country: countryName(props.country, locale) })}
       </h2>
       {preview === null ? null : preview.length === 0 ? (

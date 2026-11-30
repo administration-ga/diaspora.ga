@@ -240,7 +240,7 @@ function SurfaceRules(props: { readonly settings: PoliciesRow; readonly onEdit: 
   return (
     <section aria-labelledby={`${id}-rubriques`} className="flex min-w-0 flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <h2 id={`${id}-rubriques`} className="font-display text-xl font-bold">
+        <h2 id={`${id}-rubriques`} className="text-xl font-bold">
           {t("rules.surfaces.title")}
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">{t("rules.surfaces.lead")}</p>
@@ -471,7 +471,7 @@ function BlockedTerms() {
   return (
     <section aria-labelledby={`${id}-mots`} className="flex min-w-0 flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <h2 id={`${id}-mots`} className="font-display text-xl font-bold">
+        <h2 id={`${id}-mots`} className="text-xl font-bold">
           {t("rules.terms.title")}
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">{t("rules.terms.lead", RULE_VALUES)}</p>

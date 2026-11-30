@@ -8,15 +8,16 @@ import { cn } from "../lib/cn"
 
 /**
  * Les quatre badges de confiance (P1, charte §6). Toujours visibles, jamais
- * confondus : « Officiel » est un tampon d'encre inversé, « Vérifié » une
- * pastille verte, « Agent public » bleue, « Communauté » une puce sable.
+ * confondus : « Officiel » est un tampon d'encre inversé, « Vérifié » prend la
+ * teinte de Suivre, « Agent public » celle d'Écrire, « Communauté » le creux.
  * Chaque badge porte une icône ET un libellé : jamais la seule couleur.
  * Les badges sont CALCULÉS côté serveur ; ce composant ne fait que les montrer.
  */
 const BADGES: Record<TrustBadgeKind, { icon: LucideIcon; className: string; labelKey: string; hintKey: string }> = {
   official: {
     icon: LandmarkIcon,
-    className: "bg-official text-official-foreground font-mono uppercase tracking-[0.08em]",
+    // Le tampon est en DM Mono 500 (D4) : la base des badges (Inter 600) cède ici, par `cn`.
+    className: "bg-official text-official-foreground font-mono font-medium uppercase tracking-[0.08em]",
     labelKey: "badge.official",
     hintKey: "badge.officialHint",
   },

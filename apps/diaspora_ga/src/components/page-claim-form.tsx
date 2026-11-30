@@ -72,7 +72,7 @@ export function PageClaimPanel(props: { readonly management: PageManagement; rea
         <PendingClaim management={props.management} claim={pending} />
       ) : (
         <Card className="p-5">
-          <h2 className="font-display text-xl font-bold">{t(verification ? "pageAdmin.claim.verifyFormTitle" : "pageAdmin.claim.formTitle")}</h2>
+          <h2 className="text-xl font-bold">{t(verification ? "pageAdmin.claim.verifyFormTitle" : "pageAdmin.claim.formTitle")}</h2>
           <ClaimForm management={props.management} page={page} verification={verification} />
         </Card>
       )}
@@ -96,7 +96,7 @@ function ClaimExplainer() {
   ] as const
   return (
     <Card className="flex flex-col gap-3 p-5">
-      <h2 className="font-display text-xl font-bold">{t("pageAdmin.claim.how.title")}</h2>
+      <h2 className="text-xl font-bold">{t("pageAdmin.claim.how.title")}</h2>
       <ul className="flex flex-col gap-3">
         {items.map(({ icon: Icon, key }) => (
           <li key={key} className="flex items-start gap-3 text-[15px] leading-relaxed">
@@ -127,7 +127,7 @@ function PendingClaim(props: { readonly management: PageManagement; readonly cla
   return (
     <Card className="flex flex-col items-start gap-3 p-5">
       <ClaimStatusChip status="pending" />
-      <h2 className="font-display text-xl font-bold">{t("pageAdmin.claim.pendingTitle")}</h2>
+      <h2 className="text-xl font-bold">{t("pageAdmin.claim.pendingTitle")}</h2>
       <p className="text-[15px] leading-relaxed">
         {t("pageAdmin.claim.pendingBody", { count: props.claim.evidenceCount, date: formatDate(props.claim.createdAt, locale) })}
       </p>
@@ -152,7 +152,7 @@ function ClaimHistory(props: { readonly claims: readonly PageClaimView[] }) {
   const { t, locale } = useDiasporaGaT()
   return (
     <section aria-labelledby="revendications-precedentes" className="flex flex-col gap-3">
-      <h2 id="revendications-precedentes" className="font-display text-lg font-bold">{t("pageAdmin.claim.history")}</h2>
+      <h2 id="revendications-precedentes" className="text-lg font-bold">{t("pageAdmin.claim.history")}</h2>
       <ul className="flex flex-col gap-2">
         {props.claims.map((claim) => (
           <li key={claim.id} className="flex flex-col gap-1 rounded-xl bg-muted p-3 text-sm">

@@ -332,7 +332,7 @@ function ActorChoice(props: { entry: DemoAccountEntry; pending: boolean; disable
       <span className="flex shrink-0 flex-col items-end gap-1">
         <CountryTag country={spec.country} />
         {spec.expectedStatus !== null || spec.outsider ? (
-          <span className="rounded-full bg-card px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+          <span className="rounded-badge bg-card px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
             {spec.expectedStatus !== null ? t(`membership.status.${spec.expectedStatus}`) : t("demoAccounts.outsider")}
           </span>
         ) : null}
