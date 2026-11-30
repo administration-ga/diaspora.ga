@@ -136,3 +136,7 @@ flottante nouvelle (`bg-popover` et `shadow-float`) doit lire `rounded-float`.
 ## Vérification de l'assemblage (30/11/2026)
 
 Après la fusion de `main` (diaspora.ga#164) dans la branche : vérification complète verte du couple moteur `e25a00f0` + application `b32518f` (journal `s17-charte-assemblage-verify.log`, fin 15 h 47, code 0).
+
+## Vérification du balayage (30/11/2026)
+
+Vérification complète verte du couple moteur `6b938bf1` + application `9f7dc43` (journal `s18-balayage-verify.log`, fin 16 h 02, code 0).
