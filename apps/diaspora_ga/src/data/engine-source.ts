@@ -119,6 +119,7 @@ import { createEngineMentoring } from "./engine-mentoring"
 import { createEngineJobs } from "./engine-jobs"
 import { createEngineModerationDesk } from "./engine-moderation-desk"
 import { createEngineConversations } from "./engine-conversations"
+import { createEngineCounterpartPlace } from "./engine-counterpart-place"
 import { createEngineNotificationOpening } from "./engine-notification-opening"
 import { createEngineDemoAccounts } from "./engine-demo-accounts"
 import { createEngineDemoGate, demoGateTokenFor, demoGateTokens, toDemoGateState } from "./engine-demo-gate"
@@ -272,6 +273,8 @@ export function createEngineDataSource(deps: EngineSourceDeps): DiasporaGaDataSo
     // P16 · G9 : décisions qui ont retiré un contenu porté par une page, et leur recours.
     pageDecisions: createEnginePageDecisions(deps),
     conversations: createEngineConversations(deps),
+    // IM-09 : le pays du correspondant dans l'en-tête d'une conversation, sous la visibilité par champ (`diaspora/profile.memberFacet`).
+    counterpartPlace: createEngineCounterpartPlace(),
     // IM-06 : écrire à une page, prise de contact acceptée par l'équipe (`diaspora/pageContacts`).
     pageContacts: createEnginePageContacts(deps),
     // Comptes de démonstration par acteur : développement local du moteur seulement.
