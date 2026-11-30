@@ -2,7 +2,7 @@
 
 À 18 h 44 (Paris), les sondes publiques de diaspora.ga et admin.diaspora.ga indiquaient un moteur joignable et le couple application `d42bcf4611f7`, moteur `df10ba89579e`. Les six demandes réunies par les PR diaspora.ga#171 et antsia#228 sont comprises dans cette version.
 
-La branche locale `integration/diaspora-suite-20261130` reprend cet état dans chaque dépôt. Elle réunit les travaux sur les badges, la recherche, les suites des annonces et des contacts, les groupes, les fondateurs et la charte. Son moteur est `950ae81b`.
+La branche locale `integration/diaspora-suite-20261130` reprend cet état dans chaque dépôt. Elle réunit les travaux sur les badges, la recherche, les suites des annonces et des contacts, les groupes, les fondateurs et la charte. Son moteur est `4381ef14`.
 
 | Parcours | Comportement à contrôler sur la prochaine démonstration |
 |---|---|
