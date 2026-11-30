@@ -68,7 +68,7 @@ export function ClaimStatusChip(props: { readonly status: PageClaimStatus }) {
   const { t } = useDiasporaGaT()
   const Icon = STATUS_ICONS[props.status]
   return (
-    <span data-claim-status={props.status} className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[var(--radius-xs)] bg-[var(--esp-neutral-chip)] px-2.5 text-xs font-semibold">
+    <span data-claim-status={props.status} className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-chip bg-[var(--esp-neutral-chip)] px-2.5 text-xs font-semibold">
       <Icon aria-hidden className="size-4" />
       {t(`pageAdmin.claimStatus.${props.status}`)}
     </span>
@@ -79,7 +79,7 @@ export function ClaimStatusChip(props: { readonly status: PageClaimStatus }) {
 export function RoleChip(props: { readonly role: PageTeamRole }) {
   const { t } = useDiasporaGaT()
   return (
-    <span className="inline-flex h-6 shrink-0 items-center gap-1 rounded-[var(--radius-xs)] bg-[var(--esp-neutral-chip)] px-2 text-[11px] font-semibold">
+    <span className="inline-flex h-6 shrink-0 items-center gap-1 rounded-chip bg-[var(--esp-neutral-chip)] px-2 text-[11px] font-semibold">
       <ShieldIcon aria-hidden className="size-3.5" />
       {t(`pageAdmin.role.${props.role}`)}
     </span>

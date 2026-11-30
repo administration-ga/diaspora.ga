@@ -25,13 +25,14 @@
  * n'est révélé. La démonstration le dit : dossiers fictifs, décisions sans effet.
  * PROPRIÉTAIRE : chantier « modération par pays ».
  */
-import { Card, EmptyState, FolderTabsNav, Skeleton } from "@diaspora-ga/features"
+import { Card, EmptyState, FolderTabsNav, Skeleton, ViewFrame, ViewPane } from "@diaspora-ga/features"
 import { useFeatureGate, useModerationDesk, type MembershipView, type ModerationDeskCapability, type ModerationDeskView } from "@diaspora-ga/features/data"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
 import { MODERATION_DESK_TABS, type ModerationDeskTab } from "@diaspora-ga/features/navigation"
 import { FlaskConicalIcon, ShieldOffIcon } from "lucide-react"
 import NextLink from "next/link"
 import { useSearchParams } from "next/navigation"
+import type { ReactNode } from "react"
 
 import { AppShell } from "@/components/app-shell"
 import { Gate } from "@/components/gate"
@@ -66,7 +67,7 @@ function offersTab(tab: DeskTab, view: ModerationDeskView, pagesOpen: boolean): 
 export function ModerationDeskScreen() {
   return (
     <Gate require="member">
-      {(session) => (session.membership ? <AppShell membership={session.membership}><ModerationDesk membership={session.membership} /></AppShell> : null)}
+      {(session) => (session.membership ? <AppShell membership={session.membership} layout="view"><ModerationDesk membership={session.membership} /></AppShell> : null)}
     </Gate>
   )
 }
@@ -76,18 +77,18 @@ export function ModerationDesk(props: { readonly membership: MembershipView }) {
   const desk = useModerationDesk()
   const params = useSearchParams()
   const tab = parseDeskTab(params.get("onglet"))
-  return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <header className="flex flex-col gap-2">
-        <h1 className="font-display text-3xl font-bold">{t("moderationDesk.title")}</h1>
-        <p className="text-[15px] leading-relaxed text-muted-foreground">{t("moderationDesk.lead")}</p>
-      </header>
-      {desk === null ? (
-        <Unavailable />
-      ) : (
-        <DeskGate key={props.membership.personId} desk={desk} personId={props.membership.personId} tab={tab} />
-      )}
-    </div>
+  // CH-832 lot 3 (« une page, une vue », 30/11/2026) : la page tient l'écran ; titre, capacité et onglets
+  // restent en tête, la file ou les pages à vérifier défilent seules dans un volet nommé.
+  const heading = (
+    <header className="flex flex-col gap-1">
+      <h1 className="font-display text-3xl font-bold">{t("moderationDesk.title")}</h1>
+      <p className="text-[15px] leading-relaxed text-muted-foreground">{t("moderationDesk.lead")}</p>
+    </header>
+  )
+  return desk === null ? (
+    <ViewFrame className="gap-4" header={heading}><Unavailable /></ViewFrame>
+  ) : (
+    <DeskGate key={props.membership.personId} desk={desk} personId={props.membership.personId} tab={tab} heading={heading} />
   )
 }
 
@@ -97,37 +98,41 @@ function Unavailable() {
   return <EmptyState icon={<ShieldOffIcon />} title={t("moderationDesk.unavailable.title")} description={t("moderationDesk.unavailable.body")} />
 }
 
-function DeskGate(props: { readonly desk: ModerationDeskCapability; readonly personId: string; readonly tab: DeskTab }) {
+function DeskGate(props: { readonly desk: ModerationDeskCapability; readonly personId: string; readonly tab: DeskTab; readonly heading: ReactNode }) {
   const { t } = useDiasporaGaT()
   const view = props.desk.useDesk(props.personId)
+  const frame = (body: ReactNode) => <ViewFrame className="gap-4" header={props.heading}>{body}</ViewFrame>
   if (view.status === "loading") {
-    return (
+    return frame(
       <div role="status" className="flex flex-col gap-3">
         <span className="sr-only">{t("moderationDesk.loading")}</span>
-        <Skeleton className="h-20 w-full rounded-xl" />
-        <Skeleton className="h-40 w-full rounded-xl" />
-      </div>
+        <Skeleton className="h-20 w-full rounded-card" />
+        <Skeleton className="h-40 w-full rounded-card" />
+      </div>,
     )
   }
   if (view.status === "error") {
-    if (DESK_ACCESS_ERRORS.has(view.code)) return <Unavailable />
-    return (
+    if (DESK_ACCESS_ERRORS.has(view.code)) return frame(<Unavailable />)
+    return frame(
       <Card role="alert" className="p-4">
         <DeskErrorLine code={view.code} />
-      </Card>
+      </Card>,
     )
   }
-  if (view.data === null) return <Unavailable />
-  return <DeskBody desk={props.desk} view={view.data} personId={props.personId} tab={props.tab} />
+  if (view.data === null) return frame(<Unavailable />)
+  return <DeskBody desk={props.desk} view={view.data} personId={props.personId} tab={props.tab} heading={props.heading} />
 }
 
-function DeskBody(props: { readonly desk: ModerationDeskCapability; readonly view: ModerationDeskView; readonly personId: string; readonly tab: DeskTab }) {
+function DeskBody(props: { readonly desk: ModerationDeskCapability; readonly view: ModerationDeskView; readonly personId: string; readonly tab: DeskTab; readonly heading: ReactNode }) {
   const { t } = useDiasporaGaT()
   const { view } = props
   const pagesOpen = useFeatureGate().isOpen("pages")
   const tabs = DESK_TABS.filter((tab) => offersTab(tab, view, pagesOpen))
   return (
-    <>
+    <ViewFrame
+      className="gap-4"
+      header={<div className="flex min-w-0 flex-col gap-3">
+      {props.heading}
       {props.desk.demonstration ? (
         <Card className="flex items-start gap-3 p-4">
           <FlaskConicalIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
@@ -142,14 +147,18 @@ function DeskBody(props: { readonly desk: ModerationDeskCapability; readonly vie
           <NextLink key={item.id} href={item.href} className={className} aria-current={item.active ? "page" : undefined}>{children}</NextLink>
         )}
       />
-      {props.tab === "pages" ? (
-        pagesOpen && view.canReviewClaims
-          ? <ModerationDeskClaims desk={props.desk} personId={props.personId} />
-          : <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground">{t("moderationDesk.claims.restricted")}</p>
-      ) : (
-        <ModerationDeskQueue desk={props.desk} view={view} personId={props.personId} />
-      )}
-    </>
+      </div>}
+    >
+      <ViewPane label={t(TAB_LABELS[props.tab])} className="flex min-w-0 flex-col gap-4">
+        {props.tab === "pages" ? (
+          pagesOpen && view.canReviewClaims
+            ? <ModerationDeskClaims desk={props.desk} personId={props.personId} />
+            : <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground">{t("moderationDesk.claims.restricted")}</p>
+        ) : (
+          <ModerationDeskQueue desk={props.desk} view={view} personId={props.personId} />
+        )}
+      </ViewPane>
+    </ViewFrame>
   )
 }
 

@@ -61,12 +61,13 @@ const menu = (openFeatures: readonly NetworkFeature[], situation: MemberMenuSitu
 const ALL_FEATURE_SETS: NetworkFeature[][] = Array.from({ length: 2 ** NETWORK_FEATURES.length }, (_, mask) => NETWORK_FEATURES.filter((_, index) => (mask >> index) & 1))
 
 describe("menu des membres — le socle, modules tous fermés", () => {
-  it("la barre : Fil, Membres, Messages ; le compte : profil, réglages, relations, enregistrements, parrainer, mes données", () => {
+  it("la barre : Fil, Membres, Messages ; le compte : profil, réglages, « Mon espace », mes données ; les cartes de « Mon espace » : relations, enregistrements, parrainer", () => {
     const closed = menu([], MEMBER)
     expect(ids(closed.rail)).toEqual(["feed", "explore", "messages"])
     expect(closed.phoneBar).toEqual(closed.rail)
     expect(ids(closed.personal)).toEqual(["relations", "bookmarks", "sponsor"])
-    expect(ids(closed.account)).toEqual(["profile", "settings", "relations", "bookmarks", "sponsor", "myData"])
+    // C-01 : quatre entrées au menu du compte ; les entrées personnelles sont les cartes de « Mon espace ».
+    expect(ids(closed.account)).toEqual(["profile", "settings", "mySpace", "myData"])
     expect(ids(closed.information)).toEqual(["legalNotice", "privacy", "terms", "communityRules", "contact", "charte"])
     // Le live n'est pas un module : le direct ouvert par le code (CH-817), il reste au socle, en tête.
     expect(ids(closed.create)).toEqual(["live", "story"])
@@ -114,30 +115,30 @@ describe("menu des membres — la conférence, derrière l'interrupteur de code 
 
 describe("menu des membres — chaque module, seul (ses modules exigés ouverts)", () => {
   // Situation la plus large : tout public touché, donc tout ce qu'un module peut ajouter.
-  const EXPECTED: Readonly<Record<NetworkFeature, { bar: string[]; account: string[]; gateways: string[]; create: string[] }>> = {
+  const EXPECTED: Readonly<Record<NetworkFeature, { bar: string[]; account: string[]; mySpace: string[]; gateways: string[]; create: string[] }>> = {
     // N-01 (29/11/2026) : les pages offrent « Communautés » — le hub du pays montre leurs associations et entreprises.
-    pages: { bar: ["communities"], account: ["myActivity", "myAssociations"], gateways: [], create: ["association", "company"] },
+    pages: { bar: ["communities"], account: [], mySpace: ["myActivity", "myAssociations"], gateways: [], create: ["association", "company"] },
     // Groupes et évènements et emploi exigent les pages, qui offrent déjà « Communautés » : ils ajoutent un volet au hub, pas d'entrée.
-    groupsAndEvents: { bar: [], account: [], gateways: [], create: [] },
-    services: { bar: ["services"], account: ["myRequests"], gateways: [], create: [] },
-    jobs: { bar: [], account: ["myApplications"], gateways: [], create: [] },
-    mutualAid: { bar: ["communities"], account: [], gateways: [], create: [] },
-    mentoring: { bar: ["communities"], account: ["myMentoring"], gateways: [], create: [] },
-    arrivalKit: { bar: ["communities"], account: [], gateways: [], create: [] },
+    groupsAndEvents: { bar: [], account: [], mySpace: [], gateways: [], create: [] },
+    services: { bar: ["services"], account: [], mySpace: ["myRequests"], gateways: [], create: [] },
+    jobs: { bar: [], account: [], mySpace: ["myApplications"], gateways: [], create: [] },
+    mutualAid: { bar: ["communities"], account: [], mySpace: [], gateways: [], create: [] },
+    mentoring: { bar: ["communities"], account: [], mySpace: ["myMentoring"], gateways: [], create: [] },
+    arrivalKit: { bar: ["communities"], account: [], mySpace: [], gateways: [], create: [] },
     // La mesure du pilote ne montre rien aux membres (fiche CH-815, lot A6) : elle se lit dans l'administration.
-    pilotMetrics: { bar: [], account: [], gateways: [], create: [] },
+    pilotMetrics: { bar: [], account: [], mySpace: [], gateways: [], create: [] },
     // CH-863 : le module d'affichage n'ajoute que la passerelle « consulat.ga » (« Démarches administratives »).
-    consulateGateway: { bar: [], account: [], gateways: ["consulate"], create: [] },
+    consulateGateway: { bar: [], account: [], mySpace: [], gateways: ["consulate"], create: [] },
   }
 
-  it("les endroits d'un changement, dans l'ordre du menu : la barre, le compte, ses passerelles, « Créer »", () => {
-    expect(MEMBER_MENU_PLACEMENTS).toEqual(["bar", "account", "gateways", "create"])
+  it("les endroits d'un changement, dans l'ordre du menu : la barre, le compte, « Mon espace », les passerelles, « Créer »", () => {
+    expect(MEMBER_MENU_PLACEMENTS).toEqual(["bar", "account", "mySpace", "gateways", "create"])
   })
 
   it.each(NETWORK_FEATURES)("%s : ses ajouts exacts, à leur place", (feature) => {
     const additions = featureMenuAdditions(feature)
     const at = (placement: string) => additions.filter((change) => change.placement === placement).map((change) => change.id)
-    expect({ bar: at("bar"), account: at("account"), gateways: at("gateways"), create: at("create") }).toEqual(EXPECTED[feature])
+    expect({ bar: at("bar"), account: at("account"), mySpace: at("mySpace"), gateways: at("gateways"), create: at("create") }).toEqual(EXPECTED[feature])
     // Chaque ajout dit son public, celui de la table ; une passerelle s'offre à tout membre que la coque accueille.
     for (const change of additions) {
       if (change.placement === "gateways") {
@@ -224,7 +225,7 @@ describe("menu des membres — propriétés sur toutes les parties des neuf clé
   it("une entrée d'un module fermé n'est jamais offerte ; une entrée du socle à public large l'est toujours", () => {
     for (const features of ALL_FEATURE_SETS) {
       const shown = menu(features)
-      const present = new Set([...ids(shown.rail), ...ids(shown.account), ...ids(shown.information)])
+      const present = new Set([...ids(shown.rail), ...ids(shown.account), ...ids(shown.personal), ...ids(shown.information)])
       for (const id of MEMBER_MENU_ENTRY_IDS) {
         const rule = MEMBER_MENU_ENTRIES[id]
         const offered = (rule.feature === null || features.includes(rule.feature)) && (rule.offeredWith === undefined || rule.offeredWith.some((feature) => features.includes(feature)))
@@ -244,7 +245,8 @@ describe("menu des membres — propriétés sur toutes les parties des neuf clé
       const before = menu(features)
       expect(before.rail.length).toBeLessThanOrEqual(5)
       expect(before.phoneBar).toEqual(before.rail)
-      expect(before.account.slice(2, 2 + before.personal.length)).toEqual(before.personal)
+      // C-01 : « Mon espace » au menu du compte dès qu'il a une carte.
+      expect(ids(before.account).includes("mySpace")).toBe(before.personal.length > 0)
       for (const feature of NETWORK_FEATURES.filter((key) => !features.includes(key))) {
         expect(menuDifference(menu([...features, feature]), before), `${feature} après ${features.join(",")}`).toEqual([])
       }

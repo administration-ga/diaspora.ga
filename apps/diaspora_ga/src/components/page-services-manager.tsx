@@ -191,7 +191,7 @@ function ManagedOfferRow(props: { readonly offer: ServiceOfferDetailView; readon
     <li>
       <Card className="flex min-w-0 flex-col gap-2 p-4">
         <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
-          <span className="rounded-[var(--radius-xs)] bg-[var(--esp-neutral-chip)] px-2 py-0.5 font-medium text-foreground">{t(`services.status.${offer.status}`)}</span>
+          <span className="rounded-chip bg-[var(--esp-neutral-chip)] px-2 py-0.5 font-medium text-foreground">{t(`services.status.${offer.status}`)}</span>
           <span>{t(`services.category.${offer.category}`)}</span>
           <span>{t("services.manage.updated", { date: formatDate(offer.updatedAt, locale) })}</span>
         </p>

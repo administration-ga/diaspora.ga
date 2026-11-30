@@ -22,7 +22,7 @@ import { routes } from "@/lib/routes"
 
 import { browserTimeZone, formatServiceInstant, formatServiceSlot } from "./service-request-ui"
 
-const chipClass = "inline-flex shrink-0 items-center rounded-full bg-muted px-2.5 py-0.5 text-[13px] font-medium text-foreground"
+const chipClass = "inline-flex shrink-0 items-center rounded-chip bg-muted px-2.5 py-0.5 text-[13px] font-medium text-foreground"
 export const aidLinkClass = "break-words font-semibold text-primary hover:underline focus-visible:shadow-focus"
 
 /** Le début de l'heure courante : la borne des missions « à venir », fixée à l'ouverture d'une liste. */

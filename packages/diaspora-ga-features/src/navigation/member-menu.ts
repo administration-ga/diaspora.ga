@@ -40,6 +40,12 @@ export const MEMBER_RESPONSIBLE_ENTRIES = ["moderation"] as const
 /** Le compte, en tête du menu du compte ; « Mes données » le ferme. */
 export const MEMBER_ACCOUNT_ENTRIES = ["profile", "settings"] as const
 export const MEMBER_DATA_ENTRY = "myData" as const
+/**
+ * « Mon espace » (C-01, vague 1, 30/11/2026) : UNE entrée du menu du compte, qui mène à la page
+ * `/mon-espace` ; les entrées personnelles et celles des responsables (`MemberMenu.personal`) en sont
+ * les cartes. Le menu du compte passe de dix entrées à quatre (remarque du propriétaire du 24/11).
+ */
+export const MEMBER_MY_SPACE_ENTRY = "mySpace" as const
 /** Le groupe « Informations » du menu du compte : les textes du site. */
 export const MEMBER_INFORMATION_ENTRIES = ["legalNotice", "privacy", "terms", "communityRules", "contact", "charte"] as const
 /**
@@ -55,6 +61,7 @@ export type MemberMenuEntryId =
   | (typeof MEMBER_PERSONAL_ENTRIES)[number]
   | (typeof MEMBER_RESPONSIBLE_ENTRIES)[number]
   | (typeof MEMBER_ACCOUNT_ENTRIES)[number]
+  | typeof MEMBER_MY_SPACE_ENTRY
   | typeof MEMBER_DATA_ENTRY
   | (typeof MEMBER_INFORMATION_ENTRIES)[number]
 export type MemberCreateFormatId = (typeof MEMBER_CREATE_FORMATS)[number]
@@ -63,6 +70,7 @@ export type MemberCreateFormatId = (typeof MEMBER_CREATE_FORMATS)[number]
 export const MEMBER_MENU_ENTRY_IDS: readonly MemberMenuEntryId[] = [
   ...MEMBER_BAR_ENTRIES,
   ...MEMBER_ACCOUNT_ENTRIES,
+  MEMBER_MY_SPACE_ENTRY,
   ...MEMBER_PERSONAL_ENTRIES,
   ...MEMBER_RESPONSIBLE_ENTRIES,
   MEMBER_DATA_ENTRY,
@@ -78,6 +86,7 @@ export type MemberMenuRouteKey =
   | "messages"
   | "profile"
   | "settings"
+  | "mySpace"
   | "myServiceRequests"
   | "myActivity"
   | "myAssociations"
@@ -162,6 +171,8 @@ export const MEMBER_MENU_ENTRIES: Readonly<Record<MemberMenuEntryId, MemberMenuE
   // Le compte.
   profile: { routeKey: "profile", labelKey: "nav.profile", feature: CORE, audience: "everyone" },
   settings: { routeKey: "settings", labelKey: "nav.settings", feature: CORE, audience: "everyone" },
+  // C-01 : la page qui réunit les entrées personnelles, en cartes ; offerte dès qu'elle en a une.
+  mySpace: { routeKey: "mySpace", labelKey: "nav.mySpace", feature: CORE, audience: "everyone" },
   // « Mon espace » : une entrée n'y paraît qu'avec un contenu, ou quand son module est ouvert.
   myRequests: { routeKey: "myServiceRequests", labelKey: "nav.myRequests", feature: "services", audience: "everyone" },
   myActivity: { routeKey: "myActivity", labelKey: "nav.myActivity", feature: "pages", audience: "pageTeam" },
@@ -361,9 +372,9 @@ export interface MemberMenu {
   readonly rail: readonly MemberMenuEntry[]
   /** La barre basse du téléphone : la même liste que le rail. */
   readonly phoneBar: readonly MemberMenuEntry[]
-  /** « Mon espace » : les entrées personnelles puis celles des responsables (dans le menu du compte). */
+  /** « Mon espace » : les entrées personnelles puis celles des responsables — les cartes de la page `/mon-espace` (C-01). */
   readonly personal: readonly MemberMenuEntry[]
-  /** Le menu du compte : profil, réglages, « Mon espace », mes données. */
+  /** Le menu du compte : profil, réglages, l'entrée « Mon espace » (si elle a une carte), mes données. */
   readonly account: readonly MemberMenuEntry[]
   /** Le groupe « Informations » du menu du compte. */
   readonly information: readonly MemberMenuEntry[]
@@ -411,7 +422,7 @@ export function memberMenu(input: MemberMenuInput): MemberMenu {
     rail: bar,
     phoneBar: bar,
     personal,
-    account: [...pick(MEMBER_ACCOUNT_ENTRIES), ...personal, ...pick([MEMBER_DATA_ENTRY])],
+    account: [...pick(MEMBER_ACCOUNT_ENTRIES), ...(personal.length > 0 ? pick([MEMBER_MY_SPACE_ENTRY]) : []), ...pick([MEMBER_DATA_ENTRY])],
     information: pick(MEMBER_INFORMATION_ENTRIES),
     create,
     gateways,
@@ -423,10 +434,11 @@ export function memberMenu(input: MemberMenuInput): MemberMenu {
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * Où se tient une entrée qui change : la barre (rail et téléphone), le menu du compte, ses
- * passerelles (le groupe « Démarches administratives » du menu du compte, CH-863), ou « Créer ».
+ * Où se tient une entrée qui change : la barre (rail et téléphone), le menu du compte, la page « Mon
+ * espace » (ses cartes, C-01), les passerelles (le groupe « Démarches administratives » du menu du
+ * compte, CH-863), ou « Créer ».
  */
-export const MEMBER_MENU_PLACEMENTS = ["bar", "account", "gateways", "create"] as const
+export const MEMBER_MENU_PLACEMENTS = ["bar", "account", "mySpace", "gateways", "create"] as const
 export type MemberMenuPlacement = (typeof MEMBER_MENU_PLACEMENTS)[number]
 
 export interface MemberMenuChange {
@@ -452,6 +464,7 @@ export function menuDifference(before: MemberMenu, after: MemberMenu): MemberMen
   const lists: Readonly<Record<MemberMenuPlacement, readonly [readonly { readonly id: string; readonly labelKey: string }[], readonly { readonly id: string; readonly labelKey: string }[]]>> = {
     bar: [before.rail, after.rail],
     account: [before.account, after.account],
+    mySpace: [before.personal, after.personal],
     gateways: [before.gateways, after.gateways],
     create: [before.create, after.create],
   }

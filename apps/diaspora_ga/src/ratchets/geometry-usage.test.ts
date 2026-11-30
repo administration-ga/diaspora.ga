@@ -9,7 +9,8 @@ import { productSources } from "./sources"
  * primitive lit l'utilitaire de son élément, et aucun contrôle de formulaire ne reprend un angle à la main.
  *
  * carte 24 (`rounded-card`) · champ 14 (`rounded-field`) · page 12 (`rounded-page`) · média 16
- * (`rounded-media`) · badge 6 (`rounded-badge`) · barre basse du téléphone 28 (`rounded-dock`).
+ * (`rounded-media`) · badge 6 (`rounded-badge`) · barre basse du téléphone 28 (`rounded-dock`) ·
+ * puce 10 (`rounded-chip`) et Créer 18 (`rounded-fab`), décidés le 30/11 (« comme la charte »).
  */
 const sources = productSources([".ts", ".tsx"]).filter((file) => !/\.test\.tsx?$/.test(file.path))
 const read = (path: string) => {
@@ -47,6 +48,20 @@ describe("angles de la charte v4 — usage dans les primitives", () => {
     const shell = read("apps/diaspora_ga/src/components/app-shell.tsx")
     expect(shell).toContain("z-40 rounded-dock bg-[var(--esp-mobilebar-bg)]")
     expect(shell).not.toContain("rounded-4xl")
+  })
+
+  it("le bouton « Créer » lit l'angle de Créer (18), dans ses deux poses : le « + » du téléphone et le bouton du rail", () => {
+    const shell = read("apps/diaspora_ga/src/components/app-shell.tsx")
+    expect(shell).toContain('"grid size-11 shrink-0 place-items-center rounded-fab bg-primary-soft')
+    expect(shell).toContain('"inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-fab bg-primary')
+  })
+
+  it("les puces lisent l'angle des puces (10) : aucune puce sur fond de puce ne reprend 4 px, les constantes « chip » lisent rounded-chip", () => {
+    const offenders = sources.filter((file) => file.text.includes("rounded-[var(--radius-xs)] bg-[var(--esp-neutral-chip)]") && !file.path.endsWith("charte-screen.tsx")).map((file) => file.path)
+    expect(offenders).toEqual([])
+    for (const path of ["apps/diaspora_ga/src/components/job-parts.tsx", "apps/diaspora_ga/src/components/arrival-kit-parts.tsx", "apps/diaspora_ga/src/components/mutual-aid-parts.tsx", "packages/diaspora-ga-features/src/components/cards/community-cards.tsx"]) {
+      expect(read(path), path).toMatch(/const chip(Class)? = "[^"]*\brounded-chip\b/)
+    }
   })
 
   // La case à cocher (4 px) et l'échantillon de la page charte gardent leur angle propre : hors du motif des champs.

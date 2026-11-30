@@ -189,6 +189,7 @@
     "placement": {
       "bar": "navigation bar",
       "account": "account menu",
+      "mySpace": "“My space” page",
       "gateways": "account menu, “{{group}}” group",
       "create": "“Create” menu"
     },

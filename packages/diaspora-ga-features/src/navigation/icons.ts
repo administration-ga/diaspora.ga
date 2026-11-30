@@ -4,6 +4,7 @@
  * Des personnes pour « Membres », la Terre pour « Communautés » : les deux ne se confondent jamais.
  */
 import {
+  LayoutGridIcon,
   BookmarkIcon,
   BookTextIcon,
   BriefcaseBusinessIcon,
@@ -45,6 +46,7 @@ export const MEMBER_MENU_ICONS: Readonly<Record<MemberMenuEntryId, LucideIcon>> 
   messages: MessageCircleIcon,
   profile: UserRoundIcon,
   settings: Settings2Icon,
+  mySpace: LayoutGridIcon,
   myRequests: ClipboardListIcon,
   myActivity: BriefcaseBusinessIcon,
   myAssociations: HeartHandshakeIcon,
