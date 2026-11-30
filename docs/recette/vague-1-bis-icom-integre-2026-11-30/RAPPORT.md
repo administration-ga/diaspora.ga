@@ -81,7 +81,10 @@ branches en place (journal `s16-icom-coque-verify.log` du poste s16) :
 - Entre-temps, diaspora.ga#163 a été fusionnée (`main` = `2a6dbc3`) : la branche de l'application a été rebasée
   dessus (un seul conflit, la table `route-views.ts`, où `/aide` et `/messages` sont tous deux des vues) ; tests ciblés
   verts après le rebase (17 fichiers, 398 cas, dont les cliquets de l'application ; glossaire, 41 cas).
-- **Seconde vérification**, sur l'assemblage `main` + lot : voir la PR de l'application (journal et code).
+- **Seconde vérification**, sur l'assemblage `main` + lot : couple moteur `82b84799` + application `b3aaa7b` (`2a6dbc3`
+  + lot 2 rebasé), journal `s16-icom-coque-verify-2.log`, fin le 30/11 à 14 h 16 (heure de Paris), **code 0** (typecheck
+  14 paquets, tests 14 paquets, lint 12 paquets, 0 erreur ; aucun écart des fichiers suivis). Ce couple est celui à
+  inscrire dans `engine-compat.json` à la fusion (session principale).
 
 ## Écarts avec la décision
 
