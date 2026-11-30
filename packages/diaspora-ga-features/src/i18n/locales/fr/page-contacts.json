@@ -44,7 +44,7 @@
       "not_available": "L'équipe n'est pas disponible",
       "other": "Autre motif"
     },
-    "declinedWith": "Motif : {{reason}}",
+    "declinedWith": "Motif : {{reason}}",
     "team": {
       "title": "Prises de contact",
       "lead": "Les membres qui écrivent à la page. Acceptée, une prise de contact ouvre une conversation où la page répond d'une seule voix.",
@@ -82,8 +82,8 @@
     "page_contact_reason_invalid": "Choisissez un motif.",
     "page_contact_message_empty": "Écrivez un message.",
     "page_contact_message_too_long": "Le message est trop long.",
-    "page_contact_contact_forbidden": "Retirez le courriel ou le numéro : la page vous répond dans la conversation.",
-    "page_contact_address_forbidden": "Retirez l'adresse exacte : la page vous répond dans la conversation.",
+    "page_contact_contact_forbidden": "Retirez le courriel ou le numéro : la page vous répond dans la conversation.",
+    "page_contact_address_forbidden": "Retirez l'adresse exacte : la page vous répond dans la conversation.",
     "page_contact_decline_reason_invalid": "Choisissez un motif de refus.",
     "page_contact_not_pending": "Cette prise de contact a déjà changé d'état. Rechargez la page.",
     "page_contact_trust_required": "Seule une page vérifiée ou officielle peut accueillir les prises de contact."
