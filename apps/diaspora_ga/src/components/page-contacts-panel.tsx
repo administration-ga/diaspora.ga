@@ -56,7 +56,7 @@ function PageContactSettings(props: { readonly capability: PageContactsCapabilit
   }
   return (
     <Card className="flex flex-col items-start gap-2 p-5">
-      <h2 className="font-display text-lg font-bold">{t("pageContacts.team.settings.title")}</h2>
+      <h2 className="text-lg font-bold">{t("pageContacts.team.settings.title")}</h2>
       <p className="text-sm">{t(acceptsContacts ? "pageContacts.team.settings.on" : "pageContacts.team.settings.off")}</p>
       {!trustAllows ? <p className="text-[13px] text-muted-foreground">{t("pageContacts.team.settings.trustRequired")}</p> : null}
       {canManage ? (
@@ -79,7 +79,7 @@ function PageContactsList(props: { readonly capability: PageContactsCapability; 
   return (
     <section aria-labelledby="prises-de-contact" className="flex flex-col gap-3">
       <div>
-        <h2 id="prises-de-contact" className="font-display text-xl font-bold">{t("pageContacts.team.title")}</h2>
+        <h2 id="prises-de-contact" className="text-xl font-bold">{t("pageContacts.team.title")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("pageContacts.team.lead")}</p>
       </div>
       {contacts.status === "loading" ? (
