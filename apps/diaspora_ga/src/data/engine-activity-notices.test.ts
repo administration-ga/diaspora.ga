@@ -80,6 +80,15 @@ describe("cloche DIASPORA.GA — genres communs nommés (NP-04)", () => {
     // Parti de l'équipe (ni carte, ni rôle, ni destination) ; un rôle inconnu n'en est pas un.
     expect(toNotificationView({ ...changed, page: null, target: null, pageRole: null } as Notice)).toMatchObject({ page: null, pageRole: null, governancePageHandle: null })
     expect(toNotificationView({ ...changed, pageRole: "proprietaire" } as unknown as Notice).pageRole).toBeNull()
+    // AS-09 (antsia#179) : l'annonce — la carte de l'association, et son adresse seulement quand le moteur sert le groupe.
+    const group = { kind: "thematicGroup", groupId: "groupe-demo" } as unknown as Notice["target"]
+    const announced = notice({ kind: futureKind("association_announcement"), subject: { kind: "post", id: "post-demo" }, target: group, page: card })
+    expect(toNotificationView(announced)).toEqual({
+      ...BASE, kind: "association_announcement", actor: null, inviteOutcome: null, postId: "post-demo",
+      page: { handle: "amicale-demo", name: "Amicale de démonstration" }, governancePageHandle: "amicale-demo",
+    })
+    expect(toNotificationView({ ...announced, target: null }).governancePageHandle).toBeNull()
+    expect(toNotificationView({ ...announced, page: null }).governancePageHandle).toBeNull()
     // Page illisible pour le lecteur, ou destination d'une autre nature : aucune adresse.
     expect(toNotificationView(notice({ kind: futureKind("page_claim_decided"), target: null })).governancePageHandle).toBeNull()
     expect(toNotificationView(notice({ kind: futureKind("page_claim_decided"), target: { kind: "personalReports" } })).governancePageHandle).toBeNull()

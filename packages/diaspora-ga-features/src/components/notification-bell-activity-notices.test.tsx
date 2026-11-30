@@ -192,6 +192,17 @@ describe("cloche — les invitations", () => {
     expect(within(dialog).getAllByRole("link", { name: fr("bell.openPageTeam") }).map((link) => link.getAttribute("href"))).toEqual(["/pages/amicale-lyon/gerer?onglet=equipe", "/pages/amicale-lyon/gerer?onglet=equipe"])
   })
 
+  it("AS-09 : l'annonce d'une association la nomme, sans le texte, et mène à son groupe ; sans groupe servi, la phrase du système", async () => {
+    mount([
+      notice({ id: "annonce", kind: "association_announcement", page: { handle: "amicale-lyon", name: "Amicale de Lyon" }, governancePageHandle: "amicale-lyon" }),
+      notice({ id: "parti", kind: "association_announcement", page: null, governancePageHandle: null, createdAt: NOW - 120_000 }),
+    ], { ...appRoutes, associationGroup: (handle) => `/pages/${handle}/groupe` })
+    const dialog = await openBell(2)
+    expect(within(dialog).getByText(fr("bell.announcement.named", { page: "Amicale de Lyon" }))).toBeInTheDocument()
+    expect(within(dialog).getByText(fr("bell.system.association_announcement"))).toBeInTheDocument()
+    expect(within(dialog).getAllByRole("link", { name: fr("bell.openAssociationGroup") }).map((link) => link.getAttribute("href"))).toEqual(["/pages/amicale-lyon/groupe"])
+  })
+
   it("AS-10 : sans onglet « Équipe » servi par l'application, l'avis mène à la page", async () => {
     mount([notice({ kind: "page_role_changed", page: { handle: "amicale-lyon", name: "Amicale de Lyon" }, pageRole: "signatory", governancePageHandle: "amicale-lyon" })], appRoutes, "en")
     const dialog = await openBell(1, en)

@@ -691,6 +691,14 @@ export const PAGE_TEAM_NOTIFICATION_KINDS = ["page_role_changed"] as const
 export type PageTeamNotificationKind = (typeof PAGE_TEAM_NOTIFICATION_KINDS)[number]
 
 /**
+ * AS-09 du moteur (antsia#179) : le bureau d'une association a publié une annonce dans son groupe ;
+ * chaque adhérent entré dans le groupe en est prévenu. Avis du système : sans acteur, sans titre ni
+ * contenu. Le moteur relit la carte publique de l'association et le groupe pour le lecteur ; l'avis
+ * mène au groupe de l'association.
+ */
+export const ASSOCIATION_ANNOUNCEMENT_NOTIFICATION_KINDS = ["association_announcement"] as const
+
+/**
  * IM-04 : les avis d'iCom que le moteur émet déjà — un message dans un groupe de discussion, une
  * invitation dans un groupe, un appel manqué, un message vocal. Le sujet est le FIL ou l'APPEL,
  * jamais un message ; l'auteur est nommé par son profil publié. Aucun ne propose d'appel (IM-01) :
@@ -739,6 +747,7 @@ export const NOTIFICATION_KINDS = [
   ...ACTIVITY_NOTIFICATION_KINDS,
   ...PAGE_GOVERNANCE_NOTIFICATION_KINDS,
   ...PAGE_TEAM_NOTIFICATION_KINDS,
+  ...ASSOCIATION_ANNOUNCEMENT_NOTIFICATION_KINDS,
   ...ICOM_NOTIFICATION_KINDS,
   ...LIVE_NOTIFICATION_KINDS,
   "other",
@@ -796,6 +805,7 @@ export interface NotificationView {
    * NP-04 · `page_post` : la page qui a publié, par sa carte PUBLIQUE relue à l'instant (son nom
    * dit qui parle) ; `null` quand elle n'est plus active. Aucun contenu de la publication.
    * AS-10 · `page_role_changed` : la page de l'équipe, tant que le lecteur en est membre.
+   * AS-09 · `association_announcement` : l'association qui annonce, tant que le lecteur lit son groupe.
    */
   readonly page?: { readonly handle: string; readonly name: string } | null
   /**
@@ -811,6 +821,7 @@ export interface NotificationView {
    * NP-04 · avis de gouvernance d'une page (PG-01 du moteur) : l'adresse de la page, lisible par
    * le destinataire à l'instant ; `null` sinon. Jamais son nom dans l'avis.
    * AS-10 · changement de rôle : l'adresse de la page dont le lecteur est encore dans l'équipe.
+   * AS-09 · annonce : l'adresse de l'association dont le lecteur lit encore le groupe.
    */
   readonly governancePageHandle?: string | null
   /** IM-04 · message ou invitation de groupe : le fil de groupe d'iCom, relu à l'ouverture ; `null` sans sujet. */

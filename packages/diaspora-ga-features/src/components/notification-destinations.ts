@@ -29,6 +29,7 @@ export const BELL_DESTINATION_KINDS = [
   "myReports",
   "page",
   "pageTeam",
+  "associationGroup",
   "album",
   "agenda",
   "settings",
@@ -108,6 +109,8 @@ export const BELL_DESTINATIONS: Readonly<Record<NotificationKind, BellDestinatio
   page_claim_decided: "page",
   // AS-10 du moteur (antsia#184) : l'onglet « Équipe » de la page, où se lit le rôle actuel ; sinon la page.
   page_role_changed: "pageTeam",
+  // AS-09 du moteur (antsia#179) : le groupe de l'association, relu pour le lecteur ; sinon la fiche de l'association.
+  association_announcement: "associationGroup",
   // IM-04 : la conversation de groupe d'iCom (l'invitation s'y accepte) ; l'appel manqué et le message
   // vocal au journal d'appels — jamais un bouton d'appel (IM-01).
   group_message: "groupConversation",
@@ -232,6 +235,12 @@ export function noticeLink(item: NoticeTarget, routes: FeatureRoutes): NoticeLin
     }
     case "page":
       return item.governancePageHandle ? { href: routes.page(item.governancePageHandle), label: "bell.openPage" } : null
+    case "associationGroup": {
+      const handle = item.governancePageHandle
+      if (!handle) return null
+      const href = routes.associationGroup?.(handle)
+      return href ? { href, label: "bell.openAssociationGroup" } : { href: routes.page(handle), label: "bell.openPage" }
+    }
     case "pageTeam": {
       const handle = item.governancePageHandle
       if (!handle) return null

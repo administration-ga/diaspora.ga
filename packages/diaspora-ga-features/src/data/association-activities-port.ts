@@ -20,6 +20,8 @@ export const ASSOCIATION_ACTIVITY_ERROR_CODES = [
   "association_event_deadline_invalid", "association_event_registration_closed", "association_event_reminder_too_late",
   "association_event_attendance_closed", "association_event_attendance_code_invalid", "association_event_attendance_changed",
   "association_event_gallery_not_open", "association_event_gallery_media_required",
+  // AS-09 : deux annonces aux adhérents par semaine et par association au plus.
+  "association_announcement_limit",
 ] as const
 
 /**
@@ -83,9 +85,31 @@ export interface AssociationGroupWallCapability {
   unpin(groupId: string): Promise<ActionResult>
 }
 
+/** AS-09 : ce que devient une annonce aux adhérents — publiée et annoncée, ou retenue par la relecture. */
+export interface AssociationAnnouncementResult {
+  readonly postId: string
+  readonly created: boolean
+  readonly moderation: "published" | "pending_review"
+  /** Les adhérents entrés dans le groupe sont prévenus (annonce publiée) ; `false` quand la relecture la retient. */
+  readonly announced: boolean
+}
+
+/**
+ * AS-09 (administration-ga/antsia#179) : « Annoncer aux adhérents ». Le bureau (signataire vivant
+ * de la page, membre du groupe) écrit une fois dans le groupe ; chaque adhérent entré dans le groupe
+ * est prévenu dans sa cloche, sans le texte. Deux annonces par semaine et par association au plus.
+ */
+export interface AssociationAnnouncementsCapability {
+  /** Le lecteur peut-il annoncer ? (mêmes gardes que le fournisseur ; aucun quota révélé). */
+  useStanding(groupId: string): Loadable<{ readonly canAnnounce: boolean }>
+  announce(input: { readonly groupId: string; readonly body: string; readonly idempotencyKey: string }): Promise<ActionResult<AssociationAnnouncementResult>>
+}
+
 export interface AssociationGroupsCapability {
   /** AS-08 : facultatif ; sans lui, le mur garde sa projection en texte. */
   readonly wall?: AssociationGroupWallCapability
+  /** AS-09 : facultatif ; sans lui, le geste « Annoncer aux adhérents » n'apparaît pas. */
+  readonly announcements?: AssociationAnnouncementsCapability
   useGroup(pageId: string): Loadable<AssociationGroupView | null>
   usePosts(input: { readonly groupId: string; readonly cursor: string | null }): Loadable<AssociationActivityPage<AssociationGroupPostView>>
   /** Crée au plus un groupe lié ; ce geste du responsable n'inscrit aucun adhérent. */

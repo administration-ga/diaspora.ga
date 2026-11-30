@@ -52,6 +52,7 @@ import {
   PAGE_GOVERNANCE_NOTIFICATION_KINDS,
   PAGE_TEAM_NOTIFICATION_KINDS,
   PAGE_TEAM_ROLES,
+  ASSOCIATION_ANNOUNCEMENT_NOTIFICATION_KINDS,
   type PageTeamRole,
   SERVICE_NOTIFICATION_KINDS,
   type CommunityNoticeView,
@@ -573,6 +574,20 @@ const PAGE_GOVERNANCE_NOTICE_KINDS: ReadonlySet<string> = new Set(PAGE_GOVERNANC
  */
 const PAGE_ROLE_NOTICE_KINDS: ReadonlySet<string> = new Set(PAGE_TEAM_NOTIFICATION_KINDS)
 
+/**
+ * AS-09 du moteur (antsia#179) : l'annonce d'une association, menée à son groupe. Le moteur sert la
+ * carte publique de l'association et le groupe (destination typée « thematicGroup ») tant que le
+ * lecteur lit l'annonce ; l'adresse vient de la carte, seulement quand le groupe est servi.
+ */
+const ANNOUNCEMENT_NOTICE_KINDS: ReadonlySet<string> = new Set(ASSOCIATION_ANNOUNCEMENT_NOTIFICATION_KINDS)
+
+/** Le groupe d'une destination typée `thematicGroup`, lu sans dépendre de sa déclaration. */
+function servesThematicGroup(target: unknown): boolean {
+  if (typeof target !== "object" || target === null) return false
+  const typed = target as { readonly kind?: unknown; readonly groupId?: unknown }
+  return typed.kind === "thematicGroup" && typeof typed.groupId === "string" && typed.groupId !== ""
+}
+
 /** Le rôle actuel relu par le moteur (`pageRole`), lu sans dépendre de sa déclaration ; une valeur inconnue n'en est pas un. */
 function pageRoleOf(item: unknown): PageTeamRole | null {
   if (typeof item !== "object" || item === null) return null
@@ -674,6 +689,10 @@ export function toNotificationView(item: EngineNotification): NotificationView {
     ...(CONTEXTUAL_NOTICE_KINDS.has(item.kind) ? { contextualThreadId: subject?.kind === "contextualThread" ? subject.id : null } : {}),
     // NP-04 : la page suivie qui a publié, par sa carte publique relue (son nom dit qui parle).
     ...(item.kind === "page_post" ? { page: item.page ? { handle: item.page.handle, name: item.page.name } : null } : {}),
+    // AS-09 : l'association qui annonce (carte publique relue) et son groupe, servi au lecteur ; jamais l'annonce.
+    ...(ANNOUNCEMENT_NOTICE_KINDS.has(item.kind)
+      ? { page: item.page ? { handle: item.page.handle, name: item.page.name } : null, governancePageHandle: item.page && servesThematicGroup(item.target) ? item.page.handle : null }
+      : {}),
     // AS-10 : la page de l'équipe (carte publique relue), le rôle actuel du lecteur et la page où lire l'équipe.
     ...(PAGE_ROLE_NOTICE_KINDS.has(item.kind)
       ? { page: item.page ? { handle: item.page.handle, name: item.page.name } : null, pageRole: pageRoleOf(item), governancePageHandle: pageTargetHandle(item.target) }

@@ -94,6 +94,7 @@ import enInstallableApp from "./locales/en/installable-app.json"
 import enNotificationsCenter from "./locales/en/notifications-center.json"
 import enIcomNotices from "./locales/en/icom-notices.json"
 import enPageTeamNotices from "./locales/en/page-team-notices.json"
+import enAssociationAnnouncements from "./locales/en/association-announcements.json"
 import enFeedRail from "./locales/en/feed-rail.json"
 import enMemberBrowse from "./locales/en/member-browse.json"
 import enSms from "./locales/en/sms.json"
@@ -187,6 +188,7 @@ import frInstallableApp from "./locales/fr/installable-app.json"
 import frNotificationsCenter from "./locales/fr/notifications-center.json"
 import frIcomNotices from "./locales/fr/icom-notices.json"
 import frPageTeamNotices from "./locales/fr/page-team-notices.json"
+import frAssociationAnnouncements from "./locales/fr/association-announcements.json"
 import frFeedRail from "./locales/fr/feed-rail.json"
 import frMemberBrowse from "./locales/fr/member-browse.json"
 import frSms from "./locales/fr/sms.json"
@@ -292,6 +294,8 @@ export const LOCALE_PARTS = {
     "icom-notices": frIcomNotices,
     // AS-10 du moteur : l’avis d’un changement de rôle dans l’équipe d’une page.
     "page-team-notices": frPageTeamNotices,
+    // AS-09 du moteur : « Annoncer aux adhérents » et l’avis de l’annonce.
+    "association-announcements": frAssociationAnnouncements,
     // CH-816 (P2) : le rappel du parrainage en fin de rail du fil.
     "feed-rail": frFeedRail,
     // CH-816 (P3) : parcourir l’annuaire par pays, ville et confiance.
@@ -399,6 +403,8 @@ export const LOCALE_PARTS = {
     "icom-notices": enIcomNotices,
     // AS-10 du moteur : l’avis d’un changement de rôle dans l’équipe d’une page.
     "page-team-notices": enPageTeamNotices,
+    // AS-09 du moteur : « Annoncer aux adhérents » et l’avis de l’annonce.
+    "association-announcements": enAssociationAnnouncements,
     "feed-rail": enFeedRail,
     // CH-816 (P3) : parcourir l’annuaire par pays, ville et confiance.
     "member-browse": enMemberBrowse,

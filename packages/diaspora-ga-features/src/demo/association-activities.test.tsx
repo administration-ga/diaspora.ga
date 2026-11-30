@@ -145,6 +145,27 @@ describe("activités associatives — groupe privé de démonstration", () => {
     expect(await context.groups.join(groupId)).toEqual({ ok: false, code: "not_found" })
   })
 
+  it("AS-09 : le bureau annonce aux adhérents — en attente de modération, personne n'est prévenu ; deux par semaine et par association", async () => {
+    const context = setup()
+    const groupId = await group(context)
+    const announcements = context.groups.announcements
+    if (!announcements) throw new Error("Capacité d'annonce absente")
+    expect(ready(renderHook(() => announcements.useStanding(groupId)).result.current)).toEqual({ canAnnounce: true })
+    expect(await announcements.announce({ groupId, body: "Assemblée générale samedi (démo).", idempotencyKey: "annonce-1" })).toMatchObject({ ok: true, value: { created: true, moderation: "pending_review", announced: false } })
+    // Rejouer la clé rend l'annonce existante, sans compter une annonce de plus.
+    expect(await announcements.announce({ groupId, body: "Assemblée générale samedi (démo).", idempotencyKey: "annonce-1" })).toMatchObject({ ok: true, value: { created: false } })
+    expect(await announcements.announce({ groupId, body: "Rappel de l'assemblée (démo).", idempotencyKey: "annonce-2" })).toMatchObject({ ok: true, value: { created: true } })
+    expect(await announcements.announce({ groupId, body: "Troisième annonce (démo).", idempotencyKey: "annonce-3" })).toEqual({ ok: false, code: "association_announcement_limit" })
+    clock += 8 * 24 * HOUR
+    expect(await announcements.announce({ groupId, body: "La semaine suivante (démo).", idempotencyKey: "annonce-3" })).toMatchObject({ ok: true, value: { created: true } })
+    // Aucun faux modérateur : l'annonce attend, et aucun avis n'est simulé dans la cloche.
+    expect(context.store.getState().notifications.filter((row) => row.kind === "association_announcement")).toEqual([])
+    // Hors du groupe, personne n'annonce.
+    await as(context.store, "p-prisca")
+    expect(ready(renderHook(() => announcements.useStanding(groupId)).result.current)).toEqual({ canAnnounce: false })
+    expect(await announcements.announce({ groupId, body: "Annonce d'une personne hors du groupe (démo).", idempotencyKey: "annonce-tiers" })).toEqual({ ok: false, code: "not_found" })
+  })
+
   it("publie un texte privé en attente, visible à son auteur uniquement, sans toucher au fil général", async () => {
     const context = setup()
     const groupId = await group(context)
