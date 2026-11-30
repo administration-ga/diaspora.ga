@@ -151,3 +151,33 @@ refuse une étiquette de 11 px à 4 px.
 Vérification complète sous le verrou commun, fin le 30/11 à 9 h 45 (heure de Paris) : moteur `c9874669` et
 application `729a21b`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des
 fichiers suivis). Couple inscrit à `engine-compat.json`.
+
+## Fin de la vague 1 : boutons en pilule, charte réécrite, aide, rubriques fermées, indexation, relance des lectures (30/11/2026)
+
+Décisions du propriétaire du 30/11 : « Boutons faits à la main : comme la charte aussi », « Étiquettes de 11 px : badge 6,
+comme la charte », « Partie historique de docs/03 : réécrire comme la charte » ; puis « finalise de manière autonome sans
+mon intervention, après tu commit, push et déploie ». Branche `vague-1/boutons-pilule-charte`, commits `f05cef5` à `8a79724`.
+
+- **Boutons faits à la main en pilule** : réagir, commenter et partager sous une publication, « Voir » d'une carte de page,
+  « Plus de pages » du hub et de l'annuaire, « Afficher plus » de la découverte, échantillon d'action de la charte, lien
+  « Aller au contenu » des deux applications ; tailles inchangées. Les étiquettes de 11 px des cartes de communauté et de
+  l'administration d'une page passent à 6 px. Cliquet des angles étendu (bouton fait à la main en pilule ; aucune étiquette
+  de 11 px à 4 ou 10 px), contre-épreuve faite. Captures avant et après, 390 et 1 440 px, clair et sombre (survol simulé sur
+  « Commenter » : la forme ne se voit qu'au survol ou au focus) : `Captures_boutons_pilule/` du dossier de l'analyse.
+- **`docs/03` réécrit sur la charte en vigueur** : une règle par sujet, valeurs lues dans le code, versions 1 à 3.3 en
+  tableau. Seize cas douteux remontés au propriétaire hors du dépôt.
+- **UX-04, aide** : `/aide`, lisible sans session, en vue ; huit thèmes, 31 questions, chaque réponse renvoie à l'écran réel ;
+  les thèmes d'un module fermé n'apparaissent pas ; « Signaler un problème technique » mène à la page Contact avec la version
+  servie. Liens : menu du compte (Informations), pied de page, page introuvable, page d'erreur.
+- **D-9** : une rubrique fermée atteinte par un lien dit « Cette rubrique n'est pas encore ouverte », avec le fil et l'aide.
+- **UX-10** : indexation page par page ; la démonstration jamais ; en production, la vitrine et les cinq textes seuls ;
+  `robots.txt` fermé en démonstration.
+- **UX-09** : le hub, le profil et deux réglages du profil relancent leur lecture sans recharger la page (« Réessayer ») ;
+  cliquet : plus aucun rechargement de page, sauf la page d'erreur quand une nouvelle version est en ligne. Le bandeau
+  « Connexion perdue » existait déjà.
+- **UX-06** : pastille des non-lus sur « Messages » constatée en place (rail, barre basse, plafond à 99, cinq tests).
+- **Feuilles** : le panneau entre en 220 ms, comme son voile (charte § 9).
+
+Vérification complète sous le verrou commun, du 30/11 12 h 43 à 12 h 59 (heure de Paris) : moteur `c9874669` et
+application `8a79724`, **code 0** (typecheck 14 paquets, tests 14 paquets, lint 12 paquets, aucun écart des fichiers
+suivis). Couple inscrit à `engine-compat.json`.
