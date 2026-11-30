@@ -41,7 +41,7 @@ function EventsSection(props: { readonly pageId: string; readonly handle: string
   const [create, setCreate] = useState(false)
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-3"><h2 id={id} className="font-display text-xl font-bold">{t("associationActivities.event.sectionTitle")}</h2>{props.canManage ? <Button variant="outline" onClick={() => setCreate(true)}>{t("associationActivities.event.create")}</Button> : null}</div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h2 id={id} className="text-xl font-bold">{t("associationActivities.event.sectionTitle")}</h2>{props.canManage ? <Button variant="outline" onClick={() => setCreate(true)}>{t("associationActivities.event.create")}</Button> : null}</div>
       <p className="text-sm text-muted-foreground">{t("associationActivities.event.lead")}</p>
       <ServicePager read={(cursor) => props.capability.useEvents({ pageId: props.pageId, cursor })} keyOf={(event) => event.eventId} empty={<p className="rounded-lg bg-muted p-4">{t("associationActivities.event.empty")}</p>}>
         {(events) => <ul className="flex flex-col gap-3">{events.map((event) => <li key={event.eventId}><AssociationEventCard event={event} capability={props.capability} handle={props.handle} /></li>)}</ul>}

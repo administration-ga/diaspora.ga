@@ -40,7 +40,7 @@ export function EventCard(props: {
           wide && "md:w-16",
         )}
       >
-        <span className="font-mono text-xl font-semibold leading-none">{day}</span>
+        <span className="font-mono text-xl font-medium leading-none">{day}</span>
         <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.06em]">{month}</span>
       </div>
       <div className="min-w-0 flex-1">

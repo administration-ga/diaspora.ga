@@ -76,7 +76,7 @@ function AttendanceReader(props: AttendanceProps) {
   const context = `${props.event.version}:${props.event.registration}:${props.event.status}:${view.canIssueTicket}:${canManage}:${open}:${view.checkedInAt}`
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3 rounded-lg border border-border p-4">
-      <h2 id={id} className="font-display text-xl font-bold">{t("associationAttendance.title")}</h2>
+      <h2 id={id} className="text-xl font-bold">{t("associationAttendance.title")}</h2>
       <p className="text-sm text-muted-foreground">{t("associationAttendance.lead")}</p>
       {props.capability.mode === "demonstration" ? <p className="rounded-lg bg-muted p-3 text-sm">{t("associationAttendance.demo")}</p> : null}
       <p className="text-sm">{t("associationAttendance.window", { opens: formatServiceInstant(view.opensAt, props.event.timeZone, locale), closes: formatServiceInstant(view.closesAt, props.event.timeZone, locale), zone: props.event.timeZone })}</p>

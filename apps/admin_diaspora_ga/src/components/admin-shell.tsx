@@ -66,7 +66,7 @@ function MenuSheet(props: { admin: NetworkAdminView }) {
       </SheetTrigger>
       <SheetContent side="left" closeLabel={t("shell.closeMenu")} className="w-[min(320px,88vw)] gap-0 p-0">
         <SheetHeader>
-          <SheetTitle className="font-display text-lg font-bold">{t("shell.menuTitle")}</SheetTitle>
+          <SheetTitle className="text-lg font-bold">{t("shell.menuTitle")}</SheetTitle>
           <SheetDescription>{networkDisplayName(props.admin.networkName)}</SheetDescription>
         </SheetHeader>
         <SheetBody className="px-2 pb-4">

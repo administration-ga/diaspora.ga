@@ -41,7 +41,7 @@ function PageDecisionsList(props: { readonly capability: PageDecisionsCapability
     <Card className="flex min-w-0 flex-col gap-4 p-5">
       <section aria-labelledby={titleId} className="flex min-w-0 flex-col gap-4">
         <div>
-          <h2 id={titleId} className="font-display text-xl font-bold">{t("pageDecisions.title")}</h2>
+          <h2 id={titleId} className="text-xl font-bold">{t("pageDecisions.title")}</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("pageDecisions.lead")}</p>
         </div>
         {lost ? (

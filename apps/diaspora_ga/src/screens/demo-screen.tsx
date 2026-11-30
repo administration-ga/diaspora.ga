@@ -33,7 +33,7 @@ export function DemoScreen() {
         </div>
 
         <section aria-labelledby="demo-parcours" className="flex flex-col gap-3">
-          <h2 id="demo-parcours" className="font-display text-2xl font-bold">
+          <h2 id="demo-parcours" className="text-2xl font-bold">
             {t("demo.scenariosTitle")}
           </h2>
           {SCENARIOS.map((scenario) => (
@@ -51,7 +51,7 @@ export function DemoScreen() {
         <DemoAccounts demo={demo} onSwitched={() => router.push(routes.feed())} />
 
         <section aria-labelledby="demo-reset" className="flex flex-col gap-3">
-          <h2 id="demo-reset" className="font-display text-2xl font-bold">
+          <h2 id="demo-reset" className="text-2xl font-bold">
             {t("demo.resetTitle")}
           </h2>
           <p className="text-[15px] text-muted-foreground">{t("demo.resetBody")}</p>
@@ -83,7 +83,7 @@ function DemoAccounts(props: { demo: DemoControls; onSwitched: () => void }) {
   const accounts = props.demo.useAccounts()
   return (
     <section aria-labelledby="demo-comptes" className="flex flex-col gap-3">
-      <h2 id="demo-comptes" className="font-display text-2xl font-bold">
+      <h2 id="demo-comptes" className="text-2xl font-bold">
         {t("demo.accountsTitle")}
       </h2>
       <p className="text-[15px] text-muted-foreground">{t("demo.accountsBody")}</p>

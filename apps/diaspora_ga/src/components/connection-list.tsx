@@ -96,7 +96,7 @@ export function ConnectionList(props: ConnectionListProps) {
       ) : (
         <Card className="flex flex-col items-start gap-3 p-5">
           <div>
-            <h2 className="font-display text-xl font-bold">{labels.emptyTitle}</h2>
+            <h2 className="text-xl font-bold">{labels.emptyTitle}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{labels.emptyBody}</p>
           </div>
           <Button asChild variant="outline">

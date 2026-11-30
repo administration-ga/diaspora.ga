@@ -167,7 +167,7 @@ function Sponsor({ membership }: { membership: MembershipView }) {
       )}
 
       <section aria-labelledby="parrainages-donnes" className="flex flex-col gap-3">
-        <h2 id="parrainages-donnes" className="font-display text-xl font-bold">
+        <h2 id="parrainages-donnes" className="text-xl font-bold">
           {t("sponsor.given")}
         </h2>
         {view.given.length === 0 ? (

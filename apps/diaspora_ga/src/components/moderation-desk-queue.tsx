@@ -126,7 +126,7 @@ export function ModerationDeskQueue(props: { readonly desk: ModerationDeskCapabi
 
       <section aria-labelledby={`${id}-titre`} className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h2 id={`${id}-titre`} ref={heading} tabIndex={-1} className="rounded-md font-display text-xl font-bold focus-visible:shadow-focus">{t("moderationDesk.queue.title")}</h2>
+          <h2 id={`${id}-titre`} ref={heading} tabIndex={-1} className="rounded-md text-xl font-bold focus-visible:shadow-focus">{t("moderationDesk.queue.title")}</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">{t("moderationDesk.queue.lead")}</p>
           {source === "reports" ? <p className="text-[13px] leading-snug text-muted-foreground">{t("moderationDesk.deadlines.ordinaryNote")}</p> : null}
         </div>

@@ -81,11 +81,11 @@ function Cohort() {
       <Card className="flex min-w-0 flex-col gap-4 p-4">
         <section aria-labelledby={`${id}-cohorte`} className="flex min-w-0 flex-col gap-4">
           <div className="flex min-w-0 flex-wrap items-end justify-between gap-3">
-            <h2 id={`${id}-cohorte`} className="flex items-center gap-2 font-display text-xl font-bold">
+            <h2 id={`${id}-cohorte`} className="flex items-center gap-2 text-xl font-bold">
               <AwardIcon aria-hidden="true" className="size-5" />
               {t("founders.cohortTitle")}
             </h2>
-            <p className="font-mono text-lg font-semibold">
+            <p className="font-mono text-lg font-medium">
               {t("founders.count", { count: view.activeCount, shown: formatNumber(view.activeCount, locale), max: formatNumber(view.cohortMax, locale) })}
             </p>
           </div>
@@ -217,7 +217,7 @@ function AdmitFounder() {
     <Card className="flex min-w-0 flex-col gap-4 p-4">
       <section aria-labelledby={`${id}-admettre`} className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h2 id={`${id}-admettre`} className="flex items-center gap-2 font-display text-xl font-bold">
+          <h2 id={`${id}-admettre`} className="flex items-center gap-2 text-xl font-bold">
             <UserPlusIcon aria-hidden="true" className="size-5" />
             {t("founders.admitTitle")}
           </h2>
