@@ -202,6 +202,7 @@ export const ROUTE_DESTINATIONS: Readonly<Record<RouteKey, RouteHome>> = {
   // Le compte : les réglages, leurs ancres et la vérification consulaire.
   settings: member("settings", routes.settings()),
   settingsFeed: member("settings", routes.settingsFeed()),
+  settingsCountry: member("settings", routes.settingsCountry()),
   settingsImages: member("settings", routes.settingsImages()),
   settingsDirectory: member("settings", routes.settingsDirectory()),
   settingsConsents: member("settings", routes.settingsConsents()),
@@ -222,6 +223,8 @@ export const ROUTE_DESTINATIONS: Readonly<Record<RouteKey, RouteHome>> = {
   // Une règle précise (MD-05) : une ancre de la page publique des règles.
   communityRule: outside("public"),
   contact: outside("public"),
+  // UX-04 : l'aide, lisible sans session.
+  help: outside("public"),
   health: outside("public"),
   healthApi: outside("public"),
   // Les fichiers de l'application installée (MO-02, MO-05) : servis à tous, aucune page de membre.

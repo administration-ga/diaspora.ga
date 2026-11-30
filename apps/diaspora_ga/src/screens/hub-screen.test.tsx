@@ -118,27 +118,22 @@ afterEach(() => {
 })
 
 describe("HubScreen — reprise des informations du pays", () => {
-  it("remplace une erreur de lecture par une alerte traduite et recharge réellement la page", () => {
+  it("remplace une erreur de lecture par une alerte traduite ; « Réessayer » relance la lecture sans recharger la page (UX-09)", () => {
     mocks.hub = { status: "error", code: "PRIVATE_BACKEND_FAILURE" }
     const { container } = render(tree())
 
     const alert = screen.getByRole("alert")
     expect(within(alert).getByRole("heading", { name: "Les informations de ce pays ne sont pas disponibles." })).toBeInTheDocument()
-    expect(alert).toHaveTextContent("Vérifiez votre connexion et rechargez la page pour réessayer.")
+    expect(alert).toHaveTextContent("Vérifiez votre connexion, puis réessayez.")
     expect(screen.queryByText("PRIVATE_BACKEND_FAILURE")).not.toBeInTheDocument()
     expect(container.querySelector('[data-slot="skeleton"]')).not.toBeInTheDocument()
     expect(mocks.feed).not.toHaveBeenCalled()
 
-    // Location.reload est non configurable dans jsdom. Cette façade n'altère
-    // ni les documents ni les évènements DOM ; elle observe seulement le geste.
-    vi.stubGlobal("window", new Proxy(window, {
-      get(target, property) {
-        return property === "location" ? { reload: mocks.reload } : Reflect.get(target, property, target)
-      },
-    }))
-    fireEvent.click(within(alert).getByRole("button", { name: "Recharger la page" }))
-
-    expect(mocks.reload).toHaveBeenCalledOnce()
+    // La lecture relancée répond : l'alerte part, le hub paraît ; la page n'est jamais rechargée.
+    mocks.hub = { status: "ready", data: hub }
+    fireEvent.click(within(alert).getByRole("button", { name: "Réessayer" }))
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
+    expect(mocks.reload).not.toHaveBeenCalled()
     expect(mocks.refresh).not.toHaveBeenCalled()
   })
 

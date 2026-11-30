@@ -542,8 +542,8 @@
   },
   "hub": {
     "errorTitle": "Les informations de ce pays ne sont pas disponibles.",
-    "errorBody": "Vérifiez votre connexion et rechargez la page pour réessayer.",
-    "reload": "Recharger la page",
+    "errorBody": "Vérifiez votre connexion, puis réessayez.",
+    "reload": "Réessayer",
     "metaTitle": "Hub pays",
     "title": "La communauté — {{country}}",
     "open": "Pays ouvert",
@@ -606,7 +606,7 @@
     "bookmarks": "Mes enregistrements",
     "errorTitle": "Le profil ne s’affiche pas.",
     "errorBody": "Impossible de charger ce profil. Réessayez dans un instant.",
-    "reload": "Recharger le profil",
+    "reload": "Réessayer",
     "previewPostsUnavailable": "Les publications et les albums sont masqués dans cet aperçu. Leur visibilité dépend de chaque lecteur.",
     "images": {
       "edit": "Modifier mes images",
@@ -692,7 +692,7 @@
       "title": "Publication du profil",
       "globalScope": "Ce profil est commun à ANTSIA et DIASPORA. Ces réglages s’appliquent dans les deux applications ; l’annuaire DIASPORA se règle séparément.",
       "loadError": "Le profil personnel n’a pas pu être chargé.",
-      "reload": "Recharger le profil",
+      "reload": "Réessayer",
       "unavailable": "Les réglages du profil sont indisponibles pour cette session.",
       "state": {
         "published": "Publication du profil enregistrée.",

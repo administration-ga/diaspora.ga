@@ -114,6 +114,10 @@ export function SiteFooter(props: { compact?: boolean } = {}) {
           <p className="max-w-sm text-[13px] text-muted-foreground">{t("footer.publisher")}</p>
         </div>
         <nav aria-label={t("footer.label")} className={cn("flex gap-2 text-sm", props.compact ? "flex-wrap justify-center gap-x-5" : "flex-col")}>
+          {/* UX-04 : l'aide, avant les textes du site. */}
+          <NextLink href={routes.help()} className="inline-flex min-h-11 items-center hover:underline focus-visible:shadow-focus">
+            {t("nav.help")}
+          </NextLink>
           {/* Les textes du site (LX-05) : mentions, confidentialité, conditions, règles de la communauté, contact. */}
           {LEGAL_TEXT_KINDS.map((kind) => (
             <NextLink key={kind} href={LEGAL_TEXT_ROUTES[kind]()} className="inline-flex min-h-11 items-center hover:underline focus-visible:shadow-focus">

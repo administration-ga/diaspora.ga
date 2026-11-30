@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
 
 import { getAppT } from "@/i18n/server"
+import { indexingMetadata } from "@/lib/indexing"
+import { routes } from "@/lib/routes"
 import { LegalScreen } from "@/screens/legal-screen"
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getAppT()
-  return { title: t("legal.terms.title") }
+  // UX-10 : indexable en production seulement, jamais en démonstration.
+  return { title: t("legal.terms.title"), ...indexingMetadata(routes.terms()) }
 }
 
 export default function TermsPage() {

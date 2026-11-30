@@ -1,7 +1,7 @@
 {
   "description": "Dernier couple de versions DIASPORA.GA et moteur ANTSIA vérifiés ensemble (vérification commune verte, depuis ANTSIA). La session qui joue la vérification complète sur un assemblage met ce fichier à jour dans la PR qui la consigne. Un couple non vérifié ne s'écrit pas ici.",
   "verifiedOn": "2026-11-30",
-  "diasporaGaCommit": "729a21b",
+  "diasporaGaCommit": "8a79724",
   "antsiaCommit": "c9874669",
   "command": "bun run --cwd ../ANTSIA verify",
   "result": "green",

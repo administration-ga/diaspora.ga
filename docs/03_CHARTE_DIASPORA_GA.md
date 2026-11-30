@@ -1,90 +1,65 @@
 ---
 title: "DIASPORA.GA — Charte graphique « Sable de la diaspora »"
 version: "5"
-date: "2026-11-27"
+date: "2026-11-30"
 statut: "Charte de référence de DIASPORA.GA avec la signature L’envol."
 projet: "DIASPORA.GA"
-jetons: "ANTSIA/packages/ui/src/themes/diaspora-ga.css (contrat) + packages/diaspora-ga-features/src/styles/extras.css (rôles propres) — [data-charte=\"diaspora-ga\"]"
+jetons: "dépôt ANTSIA, packages/ui/src/themes/diaspora-ga.css (contrat) + packages/diaspora-ga-features/src/styles/extras.css (rôles propres) — [data-charte=\"diaspora-ga\"]"
 ---
 
-# DIASPORA.GA — Charte « Sable de la diaspora »
+# DIASPORA.GA — Charte « Sable de la diaspora »
 
-> **Version 4 (20/10/2026, demande du propriétaire ; adoptée le 2/11/2026).** La maquette
-> « ANTSIA — sept thèmes, toutes les pages » (19/10/2026, thème n° 7) devient la charte de
-> DIASPORA.GA. Titres en Familjen Grotesk, texte en Inter, codes en DM Mono (polices chargées par
-> `@antsia/ui/styles.css`). Un angle par élément (pilule, badge 6, puce 10, page 12, champ 14,
-> média 16, Créer 18, carte 24, barre d'onglets 28), un contour seulement à couleur égale, seul
-> ce qui flotte porte une ombre. Une couleur par famille d'actions : bleu Gabon `#0167A8` pour
-> publier et écrire, sarcelle `#238090` pour suivre, sable doré `#D7AD63` pour réagir, participer
-> et acheter, vert pour valider, rouge pour supprimer, gris pour annuler. Palette de surfaces
-> inchangée : papier, sable, nuit brune.
+> **La charte en vigueur.** La maquette « ANTSIA — sept thèmes, toutes les pages » (thème n° 7) est
+> la charte de DIASPORA.GA depuis la version 4 (20/10/2026, adoptée le 2/11/2026). La signature
+> L'envol s'y ajoute en version 5 (27/11/2026). Le 30/11/2026, le propriétaire a fait appliquer ses
+> angles partout et réécrire ce document : il ne dit plus qu'une règle par sujet.
 >
-> **Ce texte prime sur la suite**, qui décrit les versions 1 à 3.3 et reste comme historique :
-> IBM Plex, rayons de 6 et 8 px, une seule couleur d'action. Les composants portent la variante de
-> bouton de leur famille (`primitives/button.tsx`, page `/charte`), un seul bouton plein par zone :
-> correspondances et cas laissés sans famille dans `docs/recette/couleurs-par-famille-2026-11-03/`.
-> Valeurs exactes : `packages/ui/src/themes/diaspora-ga.css` d'ANTSIA. Décision et comparatif :
-> `docs/recette/charte-v4-2026-11-02/`.
+> En bref : des fonds neutres et chauds (papier, sable, nuit brune) ; une couleur par famille
+> d'actions ; titres en Familjen Grotesk, texte en Inter, codes en DM Mono ; un angle par élément ;
+> un contour seulement à couleur égale ; seul ce qui flotte porte une ombre.
+>
+> **Le code fait foi.** Les valeurs de ce document viennent du code. En cas d'écart, on corrige le
+> document, ou l'on demande au propriétaire. Valeurs exactes : `packages/ui/src/themes/diaspora-ga.css`
+> du dépôt ANTSIA (couleurs), `packages/diaspora-ga-features/src/styles/extras.css` (rôles propres),
+> `packages/diaspora-ga-features/src/styles/tailwind-theme.css` (utilitaires, angles, mouvement).
+> Vitrine vivante : la page `/charte`.
 
-> **Décision.** Arbitrage A7 du cahier (`docs/00` §20) pris par défaut : **famille
-> Consulaire / Sable**, posée sur le **squelette de l'espace agent** (grille du fil, rail,
-> onglets chemise, composeur en feuille, coquille mobile). Variante retenue dans la
-> famille : **Sable**, la version chaude. Les inscrits de consulat.ga y retrouvent leur
-> fond, leur bleu et leur rayon. DIASPORA.GA y ajoute trois choses qui lui sont propres :
-> l'étiquette pays, le tampon « Officiel » et la superfamille IBM Plex en trois largeurs.
->
-> Passe `frontend-design` faite le 14/10/2026. La couche de jetons couvre le contrat de
-> thème du moteur ANTSIA : échelles ui-v2, noms sémantiques shadcn, rôles `--esp-*` de
-> l'espace personnel. Les composants dupliqués du socle s'y branchent **sans fork**
-> (règle de duplication n° 7).
->
-> **Version 2 (15/10/2026, demande du propriétaire).** Plus épurée : aucun filet autour des
-> cartes, aucun liseré, presque pas d'ombre. Contraste renforcé (grès 6,46:1 sur le sable,
-> grès clair 6,92:1 sur la carte sombre). **Élévation par la clarté** dans les deux thèmes : le
-> fond est la couche la plus sombre, chaque surface qui monte s'éclaircit, avec des marches
-> nettes puisqu'il n'y a plus de filet. Boutons et cartes moins arrondis (6 et 8 px) ; pilules et
-> interrupteur inchangés. Plus aucune référence au drapeau. Les bandeaux deviennent des
-> **cartes flottantes** qu'on écarte d'une croix. Vitrine vivante : `/charte`, contrastes
-> mesurés en direct.
->
-> **Version 3 (même jour, « plus agréable pour les yeux »).** Palette confort : une seule teinte
-> chaude par thème et une saturation très basse, graduée (OKLCH) — plus de beige saturé en clair
-> ni de brun olive en sombre. Texte principal ramené dans la zone 12–16:1 (15,68:1 sur le papier,
-> 14,99:1 sur le fond sombre, au lieu de 18,59 et 17,19), papier `#FDFDFB` au lieu du blanc pur,
-> bleu et tons du sombre adoucis, anneau de focus plein (5:1 au lieu d'un halo à 1,67:1).
->
-> **Version 3.2 (même jour, décision du propriétaire).** Le bleu Gabon est légèrement foncé à
-> teinte égale (`#0072B9` → `#0167A8`) : le lien tient 5,21:1 sur le sable au lieu de 4,57. Le
-> sable se pose d'un cran (`#F1EFEB`) pour que le papier s'en détache à 1,13:1, comme les cartes des
-> grands réseaux. Les textes secondaires et discrets sont plus fermes dans les deux thèmes, et
-> l'échelle sombre est requantifiée à teinte constante. **Une sélection ne porte plus jamais de
-> contour** : la pilule choisie passe à l'encre inversée, le curseur d'un sélecteur est la
-> surface la plus claire de sa piste, l'option choisie prend une teinte qui se lève au-dessus de la
-> carte en sombre au lieu d'un bleu nuit qui creusait (§4).
->
-> **Version 3.3 (17/10/2026, correction du propriétaire sur capture du fil).** En clair,
-> le fond et les cartes étaient inversés par rapport au résultat attendu : le **papier
-> `#FDFDFB` porte désormais la page**, les **cartes prennent le sable `#F1EFEB`**.
-> Les surfaces du moteur et d’iCom suivent ces mêmes rôles. Les couleurs d’action,
-> les sélections et la hiérarchie du thème sombre restent celles de la v3.2.
+## Versions
+
+Le texte des versions précédentes reste dans l'historique git du dépôt.
+
+| Version | Date | Ce qui a changé |
+|---|---|---|
+| 1 | 14/10/2026 | Charte « Sable de la diaspora » : famille Consulaire / Sable (arbitrage A7), squelette de l'espace agent, étiquette pays, tampon « Officiel ». |
+| 2 | 15/10/2026 | Épurée : aucun filet autour des cartes, élévation par la clarté, avis en cartes flottantes, plus aucune référence au drapeau. |
+| 3 | 15/10/2026 | Palette confort : une seule teinte chaude par thème ; texte principal entre 12 et 16:1 ; papier adouci ; anneau de focus plein. |
+| 3.1 | 15/10/2026 | Teintes de statut harmonisées, aplats sombres levés, avatars réglés au validateur de palette. |
+| 3.2 | 15/10/2026 | Bleu Gabon foncé à teinte égale (`#0167A8`), fonds posés, sélection sans contour. |
+| 3.3 | 17/10/2026 | En clair, le papier porte la page et les cartes prennent le sable. |
+| — | 19/10/2026 | Thèmes au choix du membre : Sable par défaut, ou Gaboma (§ 13, écart 9). |
+| 4 | 20/10/2026, adoptée le 2/11/2026 | Maquette « sept thèmes » : Familjen Grotesk, Inter et DM Mono à la place d'IBM Plex ; un angle par élément ; une couleur par famille d'actions. Décision et comparatif : `docs/recette/charte-v4-2026-11-02/`. |
+| 4 | 3/11/2026 | Chaque bouton porte la couleur de sa famille ; un seul bouton plein par zone. Correspondances : `docs/recette/couleurs-par-famille-2026-11-03/`. |
+| — | 20/11/2026 | DIASPORALE devient DIASPORA.GA ; la charte se pose sur `data-charte="diaspora-ga"`. |
+| 5 | 27/11/2026 | Signature L'envol : DIASPORA dans les applications, DIASPORA.GA pour le partage. |
+| 5 | 30/11/2026 | Décisions du propriétaire : les angles de la charte partout (carte 24, champ 14, page 12, média 16, badge 6 et petites étiquettes des cartes, puce 10, Créer 18, barre basse 28, tout bouton à libellé en pilule) ; mouvement lu dans les jetons (160 ms, 220 ms, cascade de 30 ms) ; ce document réécrit sur la charte en vigueur. |
 
 ## 1. Le sujet, et la seule tâche de l'identité
 
-- **Sujet** : le lieu de rencontre des Gabonais de l'étranger. Une population mobile,
+- **Sujet** : le lieu de rencontre des Gabonais de l'étranger. Une population mobile,
   majoritairement sur téléphone. Elle vit entre deux pays et passe souvent par les
   aéroports, les colis et les groupes de messagerie.
-- **Tâche de l'identité** : rendre lisibles d'un coup d'œil, partout, les deux
-  informations dont dépend la confiance :
-  1. **où** l'on est : le pays, contexte permanent (cahier §5, invariant 7) ;
-  2. **qui** parle : Officiel, Vérifié, Agent public ou Communauté, jamais confondus
+- **Tâche de l'identité** : rendre lisibles d'un coup d'œil, partout, les deux
+  informations dont dépend la confiance :
+  1. **où** l'on est : le pays, contexte permanent (cahier §5, invariant 7) ;
+  2. **qui** parle : Officiel, Vérifié, Agent public ou Communauté, jamais confondus
      (invariant 8).
-- **Registre** : institutionnel mais habité. « L'interface cesse d'être un guichet et
-  devient un espace où l'on reste » : c'est la raison d'être de Sable, et celle de
+- **Registre** : institutionnel mais habité. « L'interface cesse d'être un guichet et
+  devient un espace où l'on reste » : c'est la raison d'être de Sable, et celle de
   DIASPORA.GA.
 
 ### L’envol · identité visuelle
 
-L’hirondelle s’élance vers la droite. Les deux ailes et la queue effilée évoquent le départ et la possibilité du retour au Gabon. Le dessin conserve sa silhouette et ses transitions de couleur en deux dimensions. Le bleu va du profond `#061B6B` au vif `#206FE4` en passant par `#0645AC`.
+L’hirondelle s’élance vers la droite. Les deux ailes et la queue effilée évoquent le départ et la possibilité du retour au Gabon. Le dessin conserve sa silhouette et ses transitions de couleur en deux dimensions. Le bleu va du profond `#061B6B` au vif `#206FE4` en passant par `#0645AC`. Le vert et l’or des ailes accompagnent ce passage.
 
 | Support | Signature et usage |
 |---|---|
@@ -95,7 +70,7 @@ L’hirondelle s’élance vers la droite. Les deux ailes et la queue effilée �
 
 Laisser au moins la hauteur d’une capitale autour de la signature. Utiliser le dessin seul quand la largeur disponible ne permet plus de lire les lettres. Sur fond sombre, employer le lettrage clair. Le contraste des actions et des statuts relève de la palette d’interface ci-dessous.
 
-La signature horizontale **DIASPORA** associe l’hirondelle à gauche au nom en bleu nuit `#082645` sur fond clair. Son tracé conserve les proportions de la référence. La signature **DIASPORA.GA** est réservée aux aperçus et aux messages de partage externe.
+La signature horizontale **DIASPORA** associe l’hirondelle à gauche au nom en bleu nuit `#082645` sur fond clair. Son tracé conserve les proportions de la référence. La signature **DIASPORA.GA** est réservée aux aperçus et aux messages de partage externe. Sur la porte d’entrée, la signature verticale **DIASPORA** utilise le tracé approuvé de L’envol dans les deux thèmes.
 
 Le composant `BrandLogo` de `@diaspora-ga/features/brand/logo` propose les variantes `symbol`, `wordmark`, `horizontal` et `stacked`. Une marque à côté d’un libellé déjà annoncé utilise `decorative`. Le navigateur de composants à `/charte#logo` présente les signatures horizontale et verticale de DIASPORA, le mot seul et l’hirondelle.
 
@@ -103,115 +78,200 @@ Le composant `BrandLogo` de `@diaspora-ga/features/brand/logo` propose les varia
 
 ## 2. Palette
 
-Six couleurs nommées portent toute l'interface. Le reste dérive de rampes régulières.
+Six couleurs nommées portent les surfaces et le texte. Une couleur par famille d'actions s'y
+ajoute. Le reste dérive de rampes régulières.
 
-| Nom | Hex | Rôle |
+### Surfaces et texte
+
+| Nom | Valeur | Rôle |
 |---|---|---|
-| **Sable** | `#F1EFEB` | cartes et panneaux, posés sur le papier depuis la v3.3 (contraste de surface 1,13:1) |
-| **Papier** | `#FDFDFB` | fond de page et navigation (adouci en v3 : jamais de blanc pur) |
-| **Encre** | `#25211E` | texte (15,68:1 sur le papier : fort sans dureté) ; fond du tampon « Officiel » |
-| **Bleu Gabon** | `#0167A8` | action, lien, focus : barreau 500 du contrat, teinte H 246,6 ; légèrement foncé en v3.2 (`#0072B9` avant), 5,21:1 sur le sable |
-| **Grès** | `#595550` | texte secondaire, icônes au repos (6,44:1 sur le sable, 7,26:1 sur le papier) |
-| **Nuit** | `#151311` | fond du thème sombre, la couche la plus basse ; la carte `#24221F` se pose dessus, plus claire |
+| **Papier** | `#FDFDFB` | fond de page en clair (`--background`) |
+| **Sable** | `#F1EFEB` | cartes, panneaux et feuilles en clair (`--card`) |
+| **Encre** | `#25211E` | texte en clair (`--foreground`) ; fond du tampon « Officiel » |
+| **Grès** | `#595550` | texte secondaire et discret, icônes au repos (`--muted-foreground`) |
+| **Nuit** | `#151311` | fond de page en sombre, la couche la plus basse |
+| **Bleu Gabon** | `#0167A8` | aplat d'identité (Publier, action principale) et aplat d'Envoyer ; sa rampe donne la bannière et le ton d'information |
 
-**Rampe Bleu Gabon** (barreaux du contrat du moteur, teinte H 246,6) : `50 #EEF7FF · 100 #D7ECFF ·
-200 #B4DBFF · 300 #7EC2FF · 400 #5BA5E5 (bleu du sombre) · 500 #0167A8 (bleu d'action) ·
-600 #005791 (survol) · 700 #004C7D · 800 #003458 · 900 #17293F · 950 #001D35`. Jusqu'à la v3.1,
-le bleu d'action était `#0072B9`, celui de la famille Consulaire ; la v3.2 le fonce de 3,7 points
-de clarté (OKLCH), sans changer sa teinte.
+Les rôles de surface, en clair et en sombre :
 
-**Neutres chauds (v3.2, une seule teinte OKLCH h 85, chroma ≤ 0,011)** : `0 #FDFDFB · 50 #F9F8F5 ·
-100 #F1EFEB · 150 #ECEAE5 (creux) · 200 #E7E4DE (puce) · filet #DDDAD4 · 300 #CDCAC4`.
-**Grès** : `#8B8882` (contour de champ, 3,47:1 sur le papier, 3,08:1 sur le sable) · `#6B6761`
-(texte discret, 4,89:1 sur le sable, 4,67:1 sur le creux) · `#595550` (texte secondaire, 6,44:1) ·
-`#3F3B37` · `#312D29`.
-En v2, le creux, la puce et le filet étaient trois fois plus saturés que le fond (beige) ;
-la v3 les aligne sur la même teinte.
-
-**Hiérarchie des surfaces (v3.3).** En clair, les cartes sable sont plus sombres que le
-fond papier ; en sombre, la carte reste plus claire que le fond nuit. Sans filet, chaque
-marche se lit par la différence de clarté. Échelle sombre (v3.2, une seule teinte
-OKLCH h 75, requantifiée : la carte virait au rouge), du plus sombre au plus clair : fond
-`#151311` < carte `#24221F` (1,17:1 sur le fond) < aplats `#2B2926` (survol, petites étiquettes,
-squelettes : ils éclaircissent au lieu de creuser) < puce, piste des pilules et carte flottante
-`#302E2A` (1,17:1 sur la carte) < survol fort et curseur des sélecteurs `#3B3834` ; teinte de
-sélection `#243849`, une ardoise levée (1,31:1 sur la carte). Texte sable adouci `#E9E7E1`
-(14,99:1 sur le fond, 12,83:1 sur la carte : pas de halo), grès clair `#B8B4AC` (7,68:1 sur la
-carte), discret `#9C9790` (5,47:1 sur la carte, 4,67:1 sur ce qui flotte). Le bleu du sombre est
-adouci (`#5BA5E5`), les tons aussi (vert `#6EBE85`, ambre `#D7AD63`, rose `#E18C85`).
-
-**Statuts.** Le cahier prévoit quatre accents réservés aux statuts. Chaque statut a une
-paire texte / teinte mesurée. En v3.1, les quatre teintes partagent la même clarté et la même
-saturation dans chaque thème (OKLCH L 95,8 % C 0,030 en clair ; L 29,5 % C 0,045 en sombre,
-toujours au-dessus de la carte) : l'ambre ne crie plus, la pastille rose ne se fond plus.
-
-| Statut | Texte | Plein | Teinte | Sens |
-|---|---|---|---|---|
-| succès / vérifié | `#0F5F2F` | `#157A3D` | `#E3F7E7` (sombre `#1A3321`) | vérifié, publié, inscrit |
-| alerte / en attente | `#8A5E00` | `#A16E00` | `#FBF0DB` (sombre `#382A10`) | en relecture, en attente de parrainage |
-| danger / refus | `#B3261E` | `#B3261E` | `#FFEAE7` (sombre `#402321`) | refusé, signalé, erreur |
-| information | `#004C7D` | `#0167A8` | `#E1F4FF` (sombre `#182F42`) | consignes, aides ; pastille des cartes flottantes « info » (v3.2) |
-
-**Aucune référence au drapeau (v2).** Le filet tricolore de la vitrine et les trois couleurs
-du drapeau sont retirés de la charte, des jetons et des écrans (décision du propriétaire du
-15/10/2026). Le cliquet de couleurs n'admet plus aucune exception.
-
-## 3. Typographie — la superfamille IBM Plex en trois largeurs
-
-La famille Sable porte IBM Plex Sans : c'est la police que les inscrits de consulat.ga
-lisent aujourd'hui (`packages/ui/src/styles/foundations.css` de gabon-diplomatie).
-DIASPORA.GA garde le corps et lui ajoute deux largeurs de la même superfamille. Le
-caractère vient ainsi de la largeur, pas d'une police étrangère.
-
-| Rôle | Police | Graisses | Usage |
+| Rôle | Jeton | Clair | Sombre |
 |---|---|---|---|
-| **Display** | IBM Plex Sans Condensed | 600, 700 | titre de hub, titre de vitrine, en-têtes de section, avec retenue : un titre par écran au plus |
-| **Corps / UI** | IBM Plex Sans | 400, 500, 600 | tout le reste ; corps à **15 px** (grand public, comme Sable), interligne 1,55 |
-| **Codes** | IBM Plex Mono | 500, 600 | codes pays ISO, compteurs, quotas (« 3/10 »), horodatages d'étiquette |
+| Fond de page | `--background` | `#FDFDFB` | `#151311` |
+| Carte, panneau, feuille | `--card` | `#F1EFEB` | `#24221F` |
+| Ce qui flotte (menus, cartes flottantes) | `--popover` | `#FFFFFF` | `#302E2A` |
+| Creux (bouton neutre, puce, piste, survol) | `--muted` | `#E7E4DE` | `#302E2A` |
+| Filet de séparation | `--border` | `#DDDAD4` | `#3C3935` |
+| Contour de champ | `--input` | `#84817B` | `#7C7872` |
+| Texte | `--foreground` | `#25211E` | `#E7E4DE` |
+| Texte secondaire et discret | `--muted-foreground` | `#595550` | `#B8B4AC` |
+| Encre bleue : lien, anneau de focus | `--primary` | `#01609C` | `#7EC2FF` |
 
-Échelle : display 40/32 (`clamp`) · h1 24 · h2 20 · h3 17 · corps 15 · légende 13 ·
-étiquette 11 (mono, capitales, interlettrage +0,06 em). Depuis la v2, la règle « un titre en
-Condensed par écran » est tenue par le code : la base du moteur met tous les titres en
-display, la couche DIASPORA.GA ramène `h2`–`h6` à Plex Sans 600 ; un titre qui doit rester en
-display le demande (`font-display`). Le corps ne descend jamais sous
-13 px ; aucune information n'est portée par une taille inférieure à 11 px.
+**Hiérarchie des surfaces.** En clair, le papier porte la page ; les cartes sable sont plus
+sombres que lui ; ce qui flotte est blanc. En sombre, le fond nuit est la couche la plus basse ;
+la carte, puis ce qui flotte, s'éclaircissent. Sans filet, chaque marche se lit par la clarté. Le
+cliquet exige au moins 1,12:1 entre la carte et le fond en clair, 1,15:1 en sombre, et 1,12:1
+entre ce qui flotte et la carte en sombre.
 
-Les polices sont auto-hébergées au build (`next/font`), sans requête externe à
-l'exécution. Variables : `--dg-font-sans`, `--dg-font-display`, `--dg-font-mono`, et les
-noms du contrat (`--font-sans`, `--font-display`, `--font-mono`) qui y renvoient.
+### Une couleur par famille d'actions
+
+Chaque famille a trois couleurs : l'**aplat** (fond d'un bouton plein), le **texte** posé dessus,
+et l'**encre** (la même couleur en texte ou en icône sur la carte).
+
+| Famille | Gestes | Variante de `Button` | Clair : aplat · texte · encre | Sombre : aplat · texte · encre |
+|---|---|---|---|---|
+| Publier (identité) | publier, action principale | `primary` | `#0167A8` · blanc · `#01609C` | `#5BA5E5` · `#151311` · `#7EC2FF` |
+| Suivre | suivre, se relier | `social` | `#238090` · blanc · `#1B6874` | `#4FB3C2` · `#151311` · `#6CC6D3` |
+| Écrire, Envoyer | écrire (tonal), envoyer un message (aplat) | `message`, `send` | `#0167A8` · blanc · `#01619E` ; tonal `#CDDBE1` | `#5BA5E5` · `#151311` · `#7EC2FF` ; tonal `#2C363D` |
+| Réagir | réagir | `react` | `#D7AD63` · `#25211E` · `#A1782D` | `#D7AD63` · `#151311` · `#D7AD63` |
+| Participer, acheter | participer, acheter, candidater | `commerce` | `#D7AD63` · `#25211E` · `#7A5A22` | `#D7AD63` · `#151311` · `#D7AD63` |
+| Valider | valider, accepter | `success` | `#14743A` · blanc · `#0F5F2F` | `#6EBE85` · `#151311` · `#6EBE85` |
+| Supprimer | supprimer | `destructive` | `#B3261E` · blanc · `#B3261E` | `#E18C85` · `#151311` · `#E18C85` |
+| Annuler | le bouton neutre, gris, sans filet | `outline` | creux `#E7E4DE`, texte encre | creux `#302E2A`, texte `#E7E4DE` |
+
+Trois autres variantes : `secondary` (action d'identité secondaire, tonale), `ghost`
+(transparente, le creux au survol) et `link` (lien souligné, encre bleue).
+
+- **Un seul bouton plein par zone** : la couleur va au geste principal. Les tests des écrans du
+  profil et de la page le vérifient. Cas laissés sans famille :
+  `docs/recette/couleurs-par-famille-2026-11-03/`.
+- **L'encre n'est pas l'aplat.** `--primary` est l'encre bleue (texte, lien, anneau de focus),
+  plus foncée que l'aplat en clair. Un bouton plein prend l'aplat de sa famille
+  (`bg-primary-fill`, `bg-social-fill`…) et son texte (`text-primary-on`…).
+- **Survol** : l'aplat se rapproche de l'encre du texte (mélange à 88 %). Publier a son propre
+  survol : `#015D97` en clair, `#6FB0E8` en sombre.
+- **Teintes douces** (boutons tonals, badges) : l'aplat mêlé à la carte, à 15 % pour Publier et
+  Suivre, 18 % pour Réagir et Participer, 14 % pour Valider, 12 % pour Supprimer. Écrire a sa
+  teinte propre (`#CDDBE1`, en sombre `#2C363D`).
+
+### Rampes
+
+- **Bleu Gabon** (`--esp-blue-*`) : `50 #EEF7FF · 100 #D7ECFF · 200 #B4DBFF · 300 #7EC2FF ·
+  400 #5BA5E5 · 500 #0167A8 · 600 #005791 · 700 #004C7D · 800 #003458 · 900 #17293F · 950 #001D35`.
+  La bannière est un dégradé de 700 à 800 en clair, de 800 à 950 en sombre.
+- **Encre d'identité** (`--primary-*`), clair : `50 #D4DEE2 (sélection) · 100 #C1D2DB · 200 #A4C1D2 ·
+  300 #3983B2 · 400 #1A70A6 · 500 #01609C (encre, lien, focus) · 600 #015489 · 700 #014977 ·
+  800 #013C61`. Sombre : `50 #384550 · 100 #3F5262 · 200 #486279 · 300 #6A9FCE · 400 #75B2E9 ·
+  500 #7EC2FF · 600 #95CDFF · 700 #AAD7FF · 800 #BFE1FF`.
+- **Neutres chauds** (`--esp-neutral-*`) : `0 #FDFDFB · 50 #F9F8F5 · 100 #F1EFEB · 150 #ECEAE5 ·
+  200 #E7E4DE · filet #DDDAD4 · 300 #CDCAC4 · champ #84817B · 400 #8B8882 · 500 #6B6761 ·
+  600 #595550 · 700 #3F3B37 · 800 #312D29 · 900 #25211E`.
+- **Nuit** (`--esp-night-*`) : `fond #151311 · carte #24221F · section #2B2926 · puce #302E2A ·
+  survol #3B3834 · filet #3C3935 · champ #7C7872 · discret #9C9790 · secondaire #B8B4AC`.
+
+### Statuts
+
+Quatre accents sont réservés aux statuts (`--esp-tone-*`). Chaque statut a une paire texte et
+teinte. Le cliquet tient chaque paire à 4,5:1 au moins, dans les deux modes. En sombre, les teintes
+se lèvent au-dessus de la carte.
+
+| Statut | Clair : texte · teinte | Sombre : texte · teinte | Sens |
+|---|---|---|---|
+| succès | `#0F5F2F` · `#E3F7E7` | `#6EBE85` · `#1A3321` | publié, inscrit, validé |
+| alerte / en attente | `#8A5E00` · `#FBF0DB` | `#D7AD63` · `#382A10` | en relecture, en attente de parrainage |
+| danger / refus | `#B3261E` · `#FFEAE7` | `#E18C85` · `#402321` | refusé, signalé, erreur |
+| information | `#004C7D` · `#E1F4FF` | `#7EC2FF` · `#182F42` | consignes, aides |
+
+Le point d'alerte (`--warning-500`) vaut `#A16E00` en clair.
+
+### Avatars
+
+Six teintes, dans cet ordre : `#2971D5 · #01793D · #9A5600 · #804DAE · #C94050 · #238090`, avec
+des initiales blanches (le cliquet tient 4,5:1 au moins sur chacune). Elles sont les mêmes dans
+Sable et Gaboma : une personne garde sa couleur d'un thème à l'autre. L'identité ne repose jamais
+sur la seule couleur : initiales et nom l'accompagnent toujours.
+
+### Le drapeau
+
+Le drapeau n'est pas une couleur d'interface. Aucun filet tricolore ; aucun jeton ni aucun rôle ne
+porte son nom (cliquet des rôles propres). Ses couleurs ne reviennent que par le geste du membre,
+dans le thème Gaboma (§ 13, écart 9).
+
+## 3. Typographie
+
+| Rôle | Police | Jeton | Usage |
+|---|---|---|---|
+| **Titres** | Familjen Grotesk, 700 | `--font-display`, `font-display` | `h1` et `h2` ; un intertitre qui doit rester en display le demande (`font-display`) |
+| **Texte et interface** | Inter | `--font-sans` | tout le reste ; `h3` à `h6` en Inter 700 |
+| **Codes** | DM Mono | `--font-mono`, `font-mono` | codes pays ISO, tampon « Officiel », compteurs |
+
+- **Corps** : 15 px (`--body-font-size`), pour un public qui lit sur téléphone.
+- **Échelle de la vitrine** (`/charte`) : display 40 · titre 20 · sous-titre 17 · corps 15 ·
+  légende 13 · code 11 (DM Mono, capitales, interlettrage +0,06 em).
+- Les titres `h1` à `h3` sont équilibrés sur leurs lignes (`text-wrap: balance`).
+- Les polices sont embarquées par le moteur (`@antsia/ui/styles.css`) : aucune requête externe à
+  l'exécution. DM Mono est embarquée en 400 et 500.
 
 ## 4. Géométrie et relief
 
-- **Rayons resserrés (v2)** : `xs 4 · sm 4 · md 6 · lg 6 · xl 8 · 2xl 12 · 3xl 16 · 4xl 20`.
-  4 px pour les badges et l'étiquette, 6 px pour les contrôles (bouton, champ, option), 8 px
-  pour les cartes et les cartes flottantes, 12 px pour les panneaux et les feuilles. Les
-  pilules (onglets, filtres, sélecteurs de langue et de thème) et l'interrupteur restent en
-  pilule (`--esp-r-chrome: 999px`), sans changement.
-- **Relief : presque rien (v2)**. Aucun filet autour d'une carte, aucun liseré, aucun contour
-  épais. Une carte se détache par la clarté (sable sur papier en clair, carte éclaircie sur nuit en sombre) et un souffle
-  d'ombre teinté d'encre (`0 1px 2px` à 5 %). Ce qui passe DEVANT la page (carte flottante,
-  barre basse) prend un souffle de plus (`0 4px 14px -4px` à 8 %). Les seuls traits restants
-  sont fonctionnels : contour de champ (3:1, WCAG 1.4.11) et filets de séparation internes.
-- **Sélection : jamais par un contour (v3.2)**. La pilule choisie d'un filtre passe à l'encre
-  inversée : encre sur sable en clair, sable sur nuit en sombre (15:1). Le curseur d'un sélecteur
-  (onglets chemise, thème, langue, courriel ou téléphone) est la surface la plus claire de sa
-  piste : papier en clair, survol levé en sombre. Une option en carte, un pays ou une ligne non lue
-  choisis prennent la teinte de sélection `--primary-50` : bleu très pâle en clair, ardoise
-  `#243849` en sombre, plus claire que la carte et que ce qui flotte (le bleu 950 creusait un trou
-  cerclé de bleu). L'état se lit toujours aussi sans la couleur : inversion de clarté, pastille
-  radio remplie, coche.
-- **Couches (v3.2)** : barres (en-tête, barre basse) 40 < feuilles (voile et panneau) 50 < pile
-  des avis 55 < menus et bulles 60. Un avis passager reste lisible au-dessus d'une feuille. Une carte
-  flottante persistante s'écarte tant qu'une feuille est ouverte. Un menu ouvert passe devant les
-  cartes flottantes : sonner se posait sinon à 999999999 et masquait le dernier élément d'un menu.
-  Le cliquet `layers.test.ts` tient l'échelle.
-- **Thème sombre** : le fond est le plus sombre ; la carte, puis ce qui flotte, s'éclaircissent
-  (voir §2).
+### Un angle par élément
 
-## 5. La signature : l'étiquette pays
+Les mêmes dans les deux thèmes et les deux modes. Le cliquet `engine-theme-contrast.test.ts` tient
+les jetons ; le cliquet `geometry-usage.test.ts` tient leur usage dans les primitives.
+
+| Élément | Angle | Utilitaire | Jeton |
+|---|---|---|---|
+| Bouton à libellé, onglet, filtre, sélecteur | pilule | `rounded-pill` | `--ui2-button-radius` ; pistes, onglets et filtres : `--esp-r-chrome` (999 px) |
+| Badge, petite étiquette de 11 px d'une carte | 6 px | `rounded-badge` | `--ui2-badge-radius` |
+| Puce | 10 px | `rounded-chip` | `--esp-chip-radius` |
+| Page en avatar (une personne reste ronde) | 12 px | `rounded-page` | `--esp-avatar-page-radius` |
+| Champ (`Input`, `Textarea`) | 14 px | `rounded-field` | `--esp-field-radius` |
+| Média dans une carte | 16 px | `rounded-media` | `--esp-media-radius` |
+| Bouton Créer (« + » du téléphone, bouton du rail) | 18 px | `rounded-fab` | `--esp-fab-radius` |
+| Carte | 24 px | `rounded-card` | `--ui2-card-radius`, `--rp-surface-radius` |
+| Barre d'onglets du téléphone | 28 px | `rounded-dock` | `--esp-mobilebar-radius` |
+
+- **Tout bouton à libellé est une pilule**, de préférence par la primitive `Button` ; un bouton
+  fait à la main suit la même règle (décision du 30/11/2026). Créer reste à 18 px.
+- **Les petites étiquettes de 11 px des cartes** prennent l'angle des badges (décision du
+  30/11/2026). L'étiquette pays garde sa forme propre (§ 5).
+- **Un contenu posé dans une carte** prend un angle plus petit qu'elle : un média à 16 px dans une
+  carte à 24.
+- **Aucun angle à la main** sur un contrôle de formulaire : un champ lit `rounded-field` (cliquet).
+- Le code fixe aussi : la feuille à 16 px (en haut au téléphone, aux quatre coins au bureau),
+  la case à cocher à 4 px, l'interrupteur en pilule.
+- L'échelle générique reste pour ce que le tableau ne nomme pas : `rounded-xs` 4 · `sm` 10 ·
+  `md` 12 · `lg` 12 · `xl` 12 · `2xl` 16 · `3xl` 16 · `4xl` 16.
+
+### Relief
+
+- **Aucun contour ni aucune ombre autour d'une carte** (`--esp-surface-border` et
+  `--esp-shadow-card` transparents). Une carte se détache par la clarté (§ 2).
+- **Un contour seulement à couleur égale.** Les traits fonctionnels restent : le contour des
+  champs, des cases et des choix radio (`--input`, 3:1 au moins sur la carte et le fond) et les
+  filets de séparation (`--border`).
+- **Seul ce qui flotte porte une ombre** : cartes flottantes et menus (`shadow-float`), feuilles
+  (`shadow-sheet`), barre basse du téléphone (`--esp-mobilebar-shadow`). Une seule valeur, en clair
+  `0 14px 30px -12px rgb(0 0 0 / 0.25), 0 2px 6px rgb(0 0 0 / 0.06)`, en sombre
+  `0 14px 30px -10px rgb(0 0 0 / 0.8), 0 2px 6px rgb(0 0 0 / 0.45)`.
+- **Voile sous une feuille** : l'encre à 42 % en clair, à 72 % en sombre (`bg-scrim`). Sur une
+  photo ou une vidéo (tuile « +N », commandes), un voile d'encre à 65 % porte un texte papier,
+  identique dans les deux modes.
+
+### Sélection : jamais par un contour
+
+- **Filtre choisi** : la pilule prend l'aplat d'identité et son texte (`bg-chosen`,
+  `text-chosen-foreground`), libellé en gras, état `aria-pressed`.
+- **Curseur d'un sélecteur** (onglets chemise) : la carte posée sur le creux de sa piste, encre
+  bleue `--primary-700`. Le cliquet exige au moins 1,05:1 entre le curseur et la piste.
+- **Option, pays ou ligne non lue choisis** : la teinte de sélection `--primary-50` (`#D4DEE2` en
+  clair, `#384550` en sombre). En sombre, elle se lève au-dessus de la carte (1,2:1 au moins).
+- **Navigation active** (rail, barre basse) : la teinte de sélection et l'encre `--esp-accent-deep`,
+  ou l'encre seule en gras ; `aria-current="page"`.
+- L'état se lit toujours aussi sans la couleur : `aria-pressed` ou `aria-current`, pastille radio
+  remplie, coche, graisse du libellé.
+
+### Couches
+
+Barres (en-tête, barre basse) 40 < feuilles (voile et panneau) 50 < pile des avis 55 < menus et
+bulles 60. Un avis passager reste lisible au-dessus d'une feuille. Une carte flottante persistante
+s'écarte tant qu'une feuille est ouverte. Un menu ouvert passe devant les cartes flottantes : sonner
+se posait sinon à 999999999 et masquait le dernier élément d'un menu. Le cliquet `layers.test.ts`
+tient l'échelle : tout contenu de menu ou de bulle porte `z-60`.
+
+## 5. La signature : l'étiquette pays
 
 Le pays est le contexte permanent du réseau. DIASPORA.GA lui donne une forme qu'aucune
-autre application du programme n'a : **l'étiquette**, celle qu'on accroche à une
+autre application du programme n'a : **l'étiquette**, celle qu'on accroche à une
 valise.
 
 ```text
@@ -219,271 +279,253 @@ valise.
   ◖• ⊕  Toute la diaspora ▏   portée diaspora (icône globe, jamais un drapeau)
 ```
 
-- **Forme** : bord gauche taillé en pointe douce, œillet de 6 px percé dans la couleur du
-  fond, code ISO en IBM Plex Mono 600 en capitales, ville en Plex Sans 500.
-- **Partout où un contenu a un pays** (spec P2 : carte, page, évènement, annonce) :
+- **Forme** : bord gauche taillé en pointe douce, angles droits à 10 px, œillet de 6 px percé dans
+  la couleur du fond et cerclé du contour de champ, code ISO en DM Mono, capitales, 11 px, ville en
+  Inter 500. Fond : le creux ; ville en texte secondaire ; code en encre. La portée diaspora
+  prend la teinte et l'encre d'Écrire.
+- **Partout où un contenu a un pays** (spec P2 : carte, page, évènement, annonce) :
   `CountryTag` pour un pays, `ScopeTag` pour la portée diaspora, pastille d'origine pour
   un contenu diaspora venu d'un autre pays (EXF-DG-16).
-- **En grand, une fois par écran, dans l'en-tête du hub** : le code ISO devient
-  monumental (« FR », Plex Mono 600, 96 px sur bureau, 64 px sur téléphone), à côté du
-  titre « La communauté de France » en Plex Condensed. C'est **le risque esthétique
+- **En grand, une fois par écran, dans l'en-tête du hub** : le code ISO devient
+  monumental (« FR », DM Mono : 48 px sur un téléphone étroit, 64 px dès 420 px de large,
+  96 px dès 768 px), à côté du titre « La communauté de France » en Familjen Grotesk. C'est **le risque esthétique
   assumé** de la charte.
-  - *Pourquoi le code plutôt que le drapeau ou le nom* : le code est ce que le système
-    stocke ; il se lit pareil en français et en anglais ; et une diaspora qui vit entre
+  - *Pourquoi le code plutôt que le drapeau ou le nom* : le code est ce que le système
+    stocke ; il se lit pareil en français et en anglais ; et une diaspora qui vit entre
     deux aéroports le reconnaît avant le nom, comme sur une carte d'embarquement.
-  - *Ce qu'on refuse* : un drapeau emoji géant, une carte du monde en fond, un dégradé.
-- Le nom du pays n'est jamais écrit en dur : il est calculé par `Intl.DisplayNames` dans
-  la langue de la personne.
+  - *Ce qu'on refuse* : un drapeau emoji géant, une carte du monde en fond, un dégradé.
+- Le nom du pays n'est jamais écrit en dur : il est calculé par `Intl.DisplayNames` dans
+  la langue de la personne. Le code est décoratif (`aria-hidden`) ; le nom est annoncé.
 
 ## 6. La confiance, toujours visible (P1)
 
+Les badges sont en angle de badge (6 px), 11 px de texte (12 px en taille `md`), avec une icône
+et un libellé.
+
 | Badge | Traitement | Icône (lucide) | Règle |
 |---|---|---|---|
-| **Officiel** | **tampon d'encre** : fond `Encre`, texte `Sable`, capitales mono 11 px | `Landmark` | inversé en sombre (fond sable, texte encre) ; jamais imitable par une teinte de statut |
-| **Vérifié** | pastille vert succès, texte `#0F5F2F` sur teinte `#E3F1E8` | `BadgeCheck` | calculé côté serveur (IDN `loa ≥ 2` ou attestation) |
-| **Agent public** | pastille bleu, texte `#004C7D` sur `#EEF7FF` | `IdCard` | lien `administration` vivant |
-| **Communauté** | puce sable `#EFEBE0`, texte Grès | `Users` | l'absence des autres, jamais un rang |
-| **Sponsorisé** (D4) | puce sable, libellé toujours présent | `Megaphone` | un seul emplacement par écran ; jamais dans la messagerie |
+| **Officiel** | **tampon d'encre** : fond encre, texte de la couleur du fond de page, DM Mono en capitales, interlettrage +0,08 em | `Landmark` | s'inverse avec le mode (fond clair, texte nuit en sombre) ; jamais imitable par une teinte de statut |
+| **Vérifié** | teinte de Suivre (sarcelle mêlée à la carte), encre de Suivre | `BadgeCheck` | calculé côté serveur (IDN `loa ≥ 2` ou attestation) |
+| **Agent public** | teinte d'Écrire, encre d'Écrire | `IdCard` | lien `administration` vivant |
+| **Communauté** | creux, texte secondaire | `Users` | l'absence des autres, jamais un rang |
+| **Sponsorisé** (D4) | creux, texte principal, libellé toujours présent | `Megaphone` | un seul emplacement par écran ; jamais dans la messagerie |
 
-**Écart assumé à la spec P1.** La spec donne à « Officiel » une puce grise (S2). La charte
-en fait un **tampon d'encre inversé**, pour tenir la règle de la spec elle-même : un
+**Écart assumé à la spec P1.** La spec donne à « Officiel » une puce grise (S2). La charte
+en fait un **tampon d'encre inversé**, pour tenir la règle de la spec elle-même : un
 contenu institutionnel ne doit jamais pouvoir être confondu avec un contenu
-communautaire. Le gris S2 est trop proche de la puce « Communauté ».
+communautaire. Le gris S2 est trop proche de la puce « Communauté ».
 
 ## 7. États de modération (P4) et états vides (P5)
 
-- **Cartes flottantes (v2)** — la forme unique des avis (`FloatingNotice`) : une carte posée
-  devant la page, sans contour ni liseré, le ton porté par la seule pastille d'icône, le titre
-  en encre, une **croix** (cible de 44 px) pour l'écarter. Les avis de page (démonstration,
-  statut d'adhésion) passent dans la pile flottante de l'application (sonner : en bas à
-  droite au bureau, pleine largeur au-dessus de la barre basse au téléphone). Une carte
-  écartée le reste (stockage du navigateur : la session pour la démonstration, durablement
-  pour un statut, jusqu'au prochain changement). Seuls un marqueur bloquant (« TODO
-  JURISTE ») et un code à recopier n'ont pas de croix.
-- **Avis de modération** pour l'auteur seulement, en carte flottante en tête de la carte :
-  - *En relecture* : ambre, `Clock` ;
-  - *Publié* : vert, `CircleCheck` ;
-  - *Refusé* : rose, `CircleAlert`, avec le motif.
+- **Cartes flottantes** — la forme unique des avis (`FloatingNotice`) : une carte posée
+  devant la page, sur la surface de ce qui flotte, sans contour ni liseré, avec l'ombre des
+  éléments flottants. Le ton est porté par la seule pastille d'icône : alerte, succès, danger,
+  information (teinte de sélection) ou démonstration. Le titre est en encre ; une **croix**
+  (cible de 44 px) l'écarte. Les avis de page (démonstration, statut d'adhésion) passent dans
+  la pile flottante de l'application (sonner : en bas à droite au bureau, pleine largeur
+  au-dessus de la barre basse au téléphone). Une carte écartée le reste (stockage du navigateur :
+  la session pour la démonstration, durablement pour un statut, jusqu'au prochain changement).
+  Seuls un marqueur bloquant (« TODO JURISTE ») et un code à recopier n'ont pas de croix.
+- **Avis de modération** pour l'auteur seulement, en carte flottante en tête de la carte :
+  - *En relecture* : ton d'alerte (ambre), `Clock` ;
+  - *Publié* : teinte de Valider (vert), `CircleCheck` ;
+  - *Refusé* : teinte de Supprimer (rouge), `CircleAlert`, avec le motif.
 
   Les autres membres ne voient jamais un contenu non publié.
-- **États vides génératifs** : une phrase qui dit ce qui manque, puis l'action qui le
-  comble (« Aucun évènement en Belgique pour l'instant. Proposez le premier. »). Jamais
-  un écran muet, jamais un compteur à zéro en vitrine : un hub sans contenu dit
-  « bientôt » (`hubs.ts`).
-- **Mode démonstration** : tant que le fournisseur factice est actif, une carte flottante
-  l'explique (« Démonstration : toutes les données sont fictives »), et un **repère
-  permanent « Démo »** reste dans l'en-tête, même la carte écartée (un clic la rouvre). Aucune
+- **États vides génératifs** : une phrase qui dit ce qui manque, puis l'action qui le
+  comble (« Aucun évènement en Belgique pour l'instant. Proposez le premier. »). Jamais
+  un écran muet, jamais un compteur à zéro en vitrine : un hub sans contenu dit
+  « bientôt » (`hubs.ts`).
+- **Mode démonstration** : tant que le fournisseur factice est actif, une carte flottante
+  l'explique (« Démonstration : toutes les données sont fictives »), et un **repère
+  permanent « Démo »** reste dans l'en-tête, même la carte écartée (un clic la rouvre). Aucune
   capture ne peut faire passer une donnée de démonstration pour réelle.
 
 ## 8. Le squelette, hérité de l'espace agent
 
-Le squelette se duplique avec le code (cahier §15). Seuls les jetons changent.
+Le squelette se duplique avec le code (cahier §15). Seuls les jetons changent. Coque :
+`apps/diaspora_ga/src/components/app-shell.tsx`.
 
-- **Bureau (≥ 960 px)** : rail de navigation à gauche ; colonne du fil de 680 à 792 px ;
-  rail droit de 312 px (iCom, suggestions, pages, évènements). La grille passe à deux
-  colonnes dès 1 008 px de conteneur (`@container`).
-- **Onglets chemise** : les volets et les portées du fil (« Mon pays », « Toute la
-  diaspora », « Récents », « Pour vous ») sont des onglets à languette sur une piste en
-  pilule. L'onglet actif est la surface la plus claire de la piste : papier en clair, survol
-  levé en sombre (v3.2).
-- **Composeur en feuille** : la création s'ouvre en feuille (bas d'écran au téléphone,
-  centrée au bureau). La portée (étiquette pays ou diaspora) et la case « Publier aussi
-  sur ANTSIA » y sont visibles avant l'envoi.
-- **Téléphone (< 960 px)** :
-  - en-tête collant (mot-symbole, cloche, action « Publier » ronde de 44 px, avatar qui
-    ouvre la feuille du compte) ;
-  - barre basse flottante en pilule, sable translucide en clair, opaque en sombre, à cinq
-    destinations (plan global, DG-005, 18/10/2026) : Fil · Explorer · Services ·
-    Communautés · Messages (Messages seulement quand iCom est servi ; la démonstration
-    garde quatre onglets sans trou) ;
-  - feuille du compte : Profil, Réglages, Mes demandes, Mon activité, Relations,
-    Enregistrements, Parrainer, Mes données.
-- **Bureau, depuis le 18/10/2026** : le rail porte le pays de résidence, les cinq
-  destinations, le groupe « Mon espace », le bouton Publier, puis la carte de l'avatar qui
-  ouvre le menu du compte (flèches, Échap, focus rendu au déclencheur). Publier n'est pas un
-  bouton flottant : la pile des cartes flottantes occupe déjà le bas de l'écran.
-- **Format téléphone unique** (A6) : 440 × 956, plancher 375. Il sert à la carte iCom
-  détachée et aux cartes flottantes.
-- **Mot-symbole**. Les signatures de navigation et de téléchargement utilisent les tracés vectoriels de L’envol (voir §1).
+- **Bureau (≥ 960 px)** : rail de navigation à gauche (pays de résidence, destinations, bouton
+  Créer, puis la carte de l'avatar qui ouvre le menu du compte : flèches, Échap, focus rendu au
+  déclencheur) ; colonne du fil de 792 px au plus ; rail droit de 312 px dès 1 280 px, dont la
+  première place revient à la carte iCom. Entre 960 et 1 279 px, le rail droit est retiré et la
+  carte iCom s'ouvre détachée.
+- **Une page, une vue** : dans une fenêtre d'au moins 600 px de haut, la coque tient l'écran et
+  l'écran prend la hauteur qui reste. Plus bas (téléphone couché, zoom à 200 %), la page
+  redevient un document qui défile.
+- **Onglets chemise** : les volets et les portées du fil sont des onglets sur une piste en
+  pilule, posée sur le creux. L'onglet actif est la carte posée sur la piste (§ 4).
+- **Composeur en feuille** : la création s'ouvre en feuille (bas d'écran au téléphone,
+  centrée au bureau). La portée (étiquette pays ou diaspora) et la case « Publier aussi
+  sur ANTSIA » y sont visibles avant l'envoi.
+- **Téléphone (< 960 px)** :
+  - en-tête collant sur la carte (mot-symbole, bouton « + » de création de 44 px à l'angle de
+    Créer, cloche, avatar qui ouvre la feuille du compte) ;
+  - barre basse flottante à l'angle de 28 px : la carte translucide à 88 %, floutée, dans les
+    deux modes, avec l'ombre des éléments flottants ;
+  - les mêmes destinations qu'au bureau.
+- **Destinations de la barre** : cinq au plus, dans cet ordre : Fil · Membres · Services ·
+  Communautés · Messages. Fil et Membres toujours ; Services avec son module ; Communautés dès
+  qu'un module y a de quoi montrer ; Messages avec iCom.
+- **Menu du compte**, sous l'avatar : Profil, Réglages, Mon espace, puis les entrées
+  personnelles quand elles ont un contenu ou que leur module est ouvert (Mes demandes, Mon
+  activité, Mes associations, Mes candidatures, Mon mentorat, Relations, Enregistrements,
+  Parrainer ; Modération pour les responsables), Mes données, « Informations » et « Se
+  déconnecter partout ».
+- **Publier n'est pas un bouton flottant** : au-dessus de la barre basse se tient la pile des
+  cartes flottantes.
+- **Mot-symbole** : les signatures de navigation et de téléchargement utilisent les tracés
+  vectoriels de L’envol (§ 1).
 
 ## 9. Mouvement
 
-Le mouvement est sobre et sert la compréhension :
-- entrée des cartes : 160 ms `cubic-bezier(0.16, 1, 0.3, 1)`, translation de 4 px et
-  opacité, en cascade de 30 ms dans le hub ;
-- feuilles : 220 ms, même courbe.
+Le mouvement est sobre et sert la compréhension. Il lit les jetons de `extras.css` ; seuls les
+fichiers de jetons écrivent des durées (cliquet `motion-tokens.test.ts`).
 
-Pas d'animation sur une action au clavier. `prefers-reduced-motion` coupe tout.
+| Jeton | Valeur | Utilitaires | Usage |
+|---|---|---|---|
+| `--dg-ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | `ease-charte` | toutes les entrées et transitions de la charte |
+| `--dg-duration-fast` | 160 ms | `duration-fast`, `animate-rise` | entrées (une carte monte de 4 px et apparaît) et contrôles (boutons, champs, cases, interrupteur) |
+| `--dg-duration-base` | 220 ms | `duration-base`, `animate-fade`, `animate-sheet` | feuilles (le panneau monte, le voile apparaît en fondu) et curseur des onglets chemise |
+| `--dg-stagger-step` | 30 ms | `stagger-rise` | cascade d'entrée des cartes dans les listes du hub, huit cartes au plus |
+| `--dg-duration-peek` | 4 s | — | coup d'œil de l'onglet consulat.ga, lent et rare |
 
-**Porte d’entrée**. La signature verticale DIASPORA utilise le tracé approuvé de L’envol dans les deux thèmes.
+- Le panneau d'une feuille entre comme une carte (`animate-rise`) ; son voile en fondu.
+- Dans une liste `stagger-rise`, la huitième carte et les suivantes partent ensemble.
+- **Mouvement réduit** (`prefers-reduced-motion`) : les trois jetons passent à 0 ms, et toute
+  animation ou transition est ramenée à 0,01 ms.
 
-## 10. Accessibilité — paires mesurées (WCAG 2.1)
+## 10. Accessibilité
 
-Valeurs de la v3.2 (15/10/2026). Elles sont aussi **mesurées en direct** sur `/charte`, dans le
-thème affiché. Zone de confort (v3, tenue par le cliquet) : le texte principal reste entre 12 et
-16:1 — fort, sans le noir sur blanc pur ni le halo du blanc sur noir.
+Les contrastes ne se recopient pas : la page `/charte` les **mesure en direct** dans le thème
+affiché. Le cliquet `engine-theme-contrast.test.ts` (paquet `@diaspora-ga/features`) les
+recalcule à travers la cascade réelle (base du moteur, thème, rôles propres), pour Sable et
+Gaboma, en clair et en sombre. Il exige :
 
-| Paire | Ratio | | Paire (sombre) | Ratio |
-|---|---|---|---|---|
-| Encre `#25211E` / Sable `#F1EFEB` | 13,91 | | texte `#E9E7E1` / fond `#151311` | 14,99 |
-| Encre / Papier `#FDFDFB` | 15,68 | | texte / carte `#24221F` | 12,83 |
-| Grès `#595550` / Sable | 6,44 | | grès clair `#B8B4AC` / carte | 7,68 |
-| Grès / Papier | 7,26 | | grès clair / fond | 8,97 |
-| Bleu Gabon `#0167A8` / Papier (lien) | 5,88 | | bleu `#5BA5E5` / carte (lien) | 6,01 |
-| Bleu Gabon / Sable (lien) | 5,21 | | encre `#151311` / bleu `#5BA5E5` (bouton) | 7,02 |
-| Bleu Gabon / creux `#ECEAE5` (lien sur un aplat) | 4,98 | | texte / teinte de sélection `#243849` | 9,78 |
-| papier / Bleu Gabon (bouton) | 5,88 | | vert `#6EBE85` / carte | 7,08 |
-| vert `#0F5F2F` / teinte `#E3F7E7` | 6,94 | | ambre `#D7AD63` / carte | 7,59 |
-| ambre `#8A5E00` / teinte `#FBF0DB` | 5,05 | | rose `#E18C85` / carte | 6,26 |
-| rose `#B3261E` / teinte `#FFEAE7` | 5,66 | | contour de champ `#78746E` / carte | 3,42 |
-| contour de champ `#8B8882` / Papier | 3,47 | | texte discret `#9C9790` / carte | 5,47 |
-| texte discret `#6B6761` / Sable | 4,89 | | texte discret / carte flottante `#302E2A` | 4,67 |
-| texte discret / creux | 4,67 | | grès clair / carte flottante | 6,56 |
-| pilule choisie : papier `#F9F8F5` / encre | 15,04 | | pilule choisie : nuit / sable `#E9E7E1` | 14,99 |
-| anneau de focus (bleu plein) / Papier | 5,88 | | anneau de focus / carte | 6,01 |
+- **texte ≥ 4,5:1** : texte sur le fond, la carte et ce qui flotte ; texte secondaire sur ces
+  trois surfaces et sur le creux ; encre bleue sur la carte, le fond et le creux ; texte de chaque
+  aplat de famille ; encre des familles sur la carte (Réagir : icône, 3:1) ; boutons tonals ;
+  badges, étiquette pays, cartes flottantes, avis de modération,
+  sélection, navigation active, statuts, avatars ; titre de la bannière sur les deux arrêts de
+  son dégradé ;
+- **contours ≥ 3:1** : contour de champ et anneau de focus sur la carte et le fond, icône de
+  réaction sur la carte ;
+- **texte principal de Sable entre 12 et 16:1** : fort, sans le noir sur blanc pur ni le halo du
+  blanc sur noir ;
+- les marches de surface (§ 2) et la sélection levée en sombre (§ 4).
 
-Règles non chromatiques :
-- focus toujours visible (v3) : liseré de fond de 2 px puis anneau bleu plein de 2 px (`--shadow-focus`), 5,88:1 sur le papier, 6,01:1 sur la carte sombre (le halo à 35 % de la v2 ne tenait que 1,67:1) ;
-- cibles de 44 px au minimum ;
-- une information n'est jamais portée par la seule couleur : chaque badge a son icône et
-  son libellé ;
-- les titres se suivent sans saut de niveau ;
+Règles non chromatiques :
+- focus toujours visible : un liseré de la couleur du fond de 2 px, puis un anneau de 2 px à
+  l'encre bleue (`--shadow-focus`), jamais le contour du navigateur ;
+- cibles de 44 px : tailles `md` et `icon` du `Button`, croix des cartes flottantes et des
+  feuilles ; les tailles `sm` et `icon-sm` (36 px) sont réservées aux actions secondaires en
+  ligne, espacées d'au moins 8 px ;
+- une information n'est jamais portée par la seule couleur : chaque badge a son icône et
+  son libellé ;
+- le corps ne descend jamais sous 13 px ; aucune information n'est portée par une taille
+  inférieure à 11 px ;
+- les titres se suivent sans saut de niveau ;
 - tout tient sans défilement horizontal à 320 px.
 
-Le cliquet `engine-theme-contrast.test.ts` (paquet `@diaspora-ga/features`) recalcule ces
-paires depuis la cascade réelle (base du moteur, thème, rôles propres), dans les deux thèmes ;
-depuis la v3.2, il tient aussi la sélection sans contour (teinte levée en sombre, curseur plus clair
-que sa piste, pilule choisie à 7:1 au moins sur le fond).
-
-## 11. Mise en œuvre (depuis PD0, sur le moteur ANTSIA)
+## 11. Mise en œuvre (sur le moteur ANTSIA)
 
 La charte vit en trois couches, importées dans cet ordre par
-`apps/diaspora_ga/src/app/globals.css`, après `@import "tailwindcss"` :
+`apps/diaspora_ga/src/app/globals.css`, après `@import "tailwindcss"` :
 
-1. **Charte de base du moteur** — `@antsia/ui/styles.css` : déclare TOUS les jetons du contrat
-   sur `[data-charte]` (échelles ui-v2, noms sémantiques shadcn, primitives et rôles `--esp-*`),
-   relie les utilitaires Tailwind et pose la base (corps, titres, barres de défilement).
-2. **Thème DIASPORA.GA** — `ANTSIA/packages/ui/src/themes/diaspora-ga.css` (écrit par la session
-   DIASPORA.GA) : réaccorde les primitives du contrat à la palette Sable (bleu Gabon `#0167A8` au
-   barreau 500, sable, grès, encre, nuit brune, tons, avatars) et redéclare tous les rôles, en
-   clair comme en sombre. Il ne déclare QUE des jetons du contrat (cliquet `theme-contract` du
-   moteur) et c'est le SEUL endroit où vivent les couleurs de DIASPORA.GA.
-3. **Rôles propres** — `packages/diaspora-ga-features/src/styles/extras.css` : étiquette pays,
-   badges, bandeaux de modération et de démonstration, bouton destructif, voile, mouvement.
-   Chaque rôle RENVOIE à un jeton du contrat ; aucune couleur n'y est littérale (v2). Puis
-   `tailwind-theme.css` : les utilitaires de ces rôles (`bg-tag`, `text-official-foreground`…),
-   les reliefs nommés, trois écarts de base bornés au nœud DIASPORA.GA (un lien d'interface hérite
-   sa couleur ; anneau de focus de la charte ; sous-titres `h2`–`h6` en Plex Sans 600).
+1. **Charte de base du moteur** — `@antsia/ui/styles.css` : polices embarquées, relais Tailwind,
+   puis la charte de base, qui déclare TOUS les jetons du contrat sur `[data-charte]`.
+2. **Thèmes de DIASPORA.GA** — `packages/ui/src/themes/diaspora-ga.css` (Sable) puis
+   `diaspora-ga-gaboma.css` (Gaboma), dans le dépôt ANTSIA, écrits par la session DIASPORA.GA.
+   Chacun a trois blocs : clair, sombre, puis un bloc commun aux deux modes. Ils ne déclarent QUE
+   des jetons du contrat (cliquet `theme-contract` du moteur). C'est le SEUL endroit où naissent
+   les couleurs de DIASPORA.GA.
+3. **Rôles propres** — `packages/diaspora-ga-features/src/styles/extras.css` : teintes douces et
+   survols des familles, étiquette pays, badges, tons des cartes flottantes, sélection, voiles,
+   mouvement. Chaque rôle RENVOIE à un jeton du contrat ou en mêle deux (`color-mix`) ; aucune
+   couleur n'y est littérale. Puis `tailwind-theme.css` : les utilitaires des familles, des angles
+   et des rôles (`bg-social-fill`, `rounded-card`, `text-official-foreground`…), les reliefs nommés,
+   le mouvement, et des écarts de base bornés au nœud DIASPORA.GA : un lien d'interface hérite sa
+   couleur et ne se souligne pas au survol ; `h3` à `h6` en Inter 700 ; anneau de focus de la
+   charte ; mouvement réduit.
 
-- **Pose** : `data-charte="diaspora-ga"` sur `<html>`, où le fournisseur d'apparence du moteur
-  pose aussi la classe `dark` (et, avant l'affichage, son script d'amorçage). Les portails (feuilles, menus, toasts) héritent donc de la charte.
-- **Cascade sombre** : le bloc sombre de la base (`.dark[data-charte]`, spécificité 0,2,0)
-  l'emporte sur le bloc clair du thème (0,1,0). Le thème redéclare donc en sombre CHAQUE rôle du
-  bloc sombre de la base, sinon le bleu du moteur reparaîtrait.
-- **Cartes flottantes** : la primitive `FloatingNotice` (`@diaspora-ga/features`) ; la pile
+- **Pose** : `data-charte="diaspora-ga"` sur `<html>` (Sable par défaut), où le fournisseur
+  d'apparence du moteur pose aussi la classe `dark` (et, avant l'affichage, son script
+  d'amorçage). Les portails (feuilles, menus, avis) héritent donc de la charte.
+- **Cascade sombre** : base et thème ont la même spécificité ; l'ordre d'import tranche. Le bloc
+  sombre de la base passe avant le bloc clair du thème : le thème redéclare donc en sombre CHAQUE
+  rôle du bloc sombre de la base, sinon le bleu du moteur reparaîtrait (cliquet).
+- **Application installée** : ses couleurs (barre du système, icônes, page hors ligne) ne
+  s'écrivent nulle part ; elles sont lues dans les jetons de la charte
+  (`apps/diaspora_ga/src/lib/install-palette.ts`).
+- **Cartes flottantes** : la primitive `FloatingNotice` (`@diaspora-ga/features`) ; la pile
   flottante et la mémoire des cartes écartées dans `apps/diaspora_ga/src/components/floating-cards.tsx`
   (sonner, `useFloatingCard`, `useDismissal`).
-- **Cliquets** : `engine-theme-contrast.test.ts` rejoue la cascade base, thème, rôles propres
-  dans les deux thèmes (texte ≥ 4,5:1, contours et focus ≥ 3:1, titre de bannière sur les deux
-  arrêts du dégradé), vérifie l'élévation par la clarté dans les deux thèmes (carte au-dessus du
-  fond, carte flottante au-dessus de la carte ; marches d'au moins 1,15 et 1,12 en sombre), les
-  rayons de la v2 et l'absence de toute couleur du drapeau ;
-  `theme-contract` et `no-hardcoded-colors` côté moteur ; le cliquet de couleurs de
-  l'application n'admet plus aucune couleur littérale.
+- **Cliquets** :
+  - `packages/diaspora-ga-features/src/styles/engine-theme-contrast.test.ts` : contrastes des deux
+    thèmes, marches de surface, angles (`GEOMETRY`), aucun contour ni ombre de carte, Familjen
+    Grotesk et Inter, parité de structure entre Sable et Gaboma, rôles propres sans couleur
+    littérale ni nom de drapeau ;
+  - `packages/diaspora-ga-features/src/styles/layers.test.ts` : les couches ;
+  - `apps/diaspora_ga/src/ratchets/geometry-usage.test.ts` : les angles dans les primitives ;
+  - `apps/diaspora_ga/src/ratchets/motion-tokens.test.ts` : les durées lues dans les jetons ;
+  - `apps/diaspora_ga/src/ratchets/no-hardcoded-colors.test.ts` : aucune couleur littérale dans
+    le produit ;
+  - côté moteur : `theme-contract`, `no-hardcoded-colors` et l'isolation des thèmes.
 
 ## 12. Interdits
 
 | Interdit | À la place |
 |---|---|
-| Une couleur littérale hors du fichier de jetons (hex, `rgb()`, classe Tailwind brute `bg-blue-500`) | un rôle (`bg-card`, `text-muted-foreground`, `var(--dg-tag-bg)`) |
-| Toute référence au drapeau (filet tricolore, couleurs du drapeau) | rien : la v2 l'a retirée |
-| Un contour épais, un liseré coloré, une ombre large | une carte sans filet, un souffle d'ombre |
+| Une couleur littérale hors des fichiers de jetons (hex, `rgb()`, classe Tailwind brute `bg-blue-500`, `text-white`) | un rôle (`bg-card`, `text-muted-foreground`, `var(--dg-tag-bg)`) |
+| Un jeton ou un rôle « drapeau », un filet tricolore | rien : le drapeau n'est pas une couleur d'interface |
+| Un contour ou une ombre autour d'une carte, un liseré coloré | la clarté de la carte ; l'ombre pour ce qui flotte |
+| Une sélection marquée par un contour | l'aplat, la teinte de sélection ou le curseur (§ 4) |
+| Un angle repris à la main sur une carte, un champ, un badge ou un bouton à libellé | l'utilitaire de l'élément (§ 4) |
+| Une durée ou un délai écrits en dur (`duration-300`, `200ms`) | `duration-fast`, `duration-base`, `stagger-rise` |
 | Un bandeau à plat pour un avis | une carte flottante, avec sa croix |
-| Noir pur ou blanc pur en thème sombre | nuit, encre et texte sable `#F7F6F2` |
-| Blanc sur le bouton primaire en sombre | encre `#14130F` sur `#449FE9` (6,53) |
-| Un drapeau emoji comme seul indicateur de pays | l'étiquette : code ISO + nom calculé |
-| Un chiffre en vitrine qui n'est pas un compteur matérialisé | « bientôt », ou rien |
-| Une coordonnée (e-mail, téléphone) sur une surface | le bouton « Écrire » (messagerie) |
-| Plus d'un titre en Plex Condensed par écran | Plex Sans 600 pour les sous-titres |
+| Noir pur ou blanc pur pour le fond ou le texte courant en sombre, dans Sable | nuit `#151311` et texte `#E7E4DE` |
+| Blanc sur l'aplat d'une famille en sombre, dans Sable | l'encre nuit `#151311` (sur `#5BA5E5` pour Publier) |
+| Un drapeau emoji comme seul indicateur de pays | l'étiquette : code ISO + nom calculé |
+| Un chiffre en vitrine qui n'est pas un compteur matérialisé | « bientôt », ou rien |
+| Une coordonnée (e-mail, téléphone) sur une surface | le bouton « Écrire » (messagerie) |
 
 ## 13. Écarts assumés
 
 1. **Variante Sable plutôt que Consulaire blanc.** Le réseau est un lieu où l'on reste, pas
-   un guichet. La variante Sable est celle que les inscrits connaissent déjà sur
-   consulat.ga.
-2. **IBM Plex en trois largeurs** plutôt qu'Inter et Plus Jakarta Sans (typographie de la
-   variante Consulaire citée au cahier §15). Sable et consulat.ga sont en Plex : la
-   continuité réelle des inscrits passe par Plex.
-3. **Tampon « Officiel » inversé** plutôt que la puce S2 de la spec P1 (voir §6).
-4. **Ambre de texte `#8A5E00`** plutôt que `#A16E00` ou `#986800` : ce sont les seules
-   valeurs qui tiennent 4,5:1 sur la teinte d'alerte comme sur le sable.
-5. **Le bleu Gabon `#0072B9`** (cahier §15) plutôt que le `#0B4F9C` de l'espace agent et
-   de consulat.ga. Le bleu profond reste celui de l'administration ; DIASPORA.GA prend le
-   bleu de la famille Consulaire, plus clair et plus chaleureux sur le sable. En v3.2, sur décision
-   du propriétaire, il est légèrement foncé à teinte égale : `#0167A8`. Le lien tient ainsi 5,21:1
-   sur le sable au lieu de 4,57, et 4,98:1 sur un aplat au lieu de 4,33.
-6. **Trois teintes d'avatar assombries.** Le socle affirme que le blanc tient sur ses six
-   teintes ; mesuré sous des initiales de 13 px, trois échouent : `#0E8A4D` (4,41:1),
-   `#DF7F0A` (2,93:1) et `#1D8B96` (4,05:1). Elles sont assombries dans la même teinte —
-   `#0C7A44`, `#A35A09`, `#167580` — et tiennent toutes au moins 5,07:1. L'ordre des six
-   teintes est conservé : une personne garde sa couleur d'un réseau à l'autre.
-   En v3.1, les six teintes sont réglées au validateur de palette du skill dataviz (simulation
-   Machado 2009, toutes paires, puisque deux avatars quelconques peuvent se suivre dans un fil) :
-   `#2971D5 · #01793D · #9A5600 · #804DAE · #C94050 · #238090`. La pire paire passe de ΔE 9,2 à
-   12,5 en vision normale et de 2,2 à 6,3 en daltonisme (le bleu et le violet se confondaient pour
-   un deutéranope) ; le blanc tient au moins 4,6:1 ; l'écart moyen aux teintes d'avant est
-   ΔE 3 (même identité visuelle). Le seuil de 15 en vision normale sur toutes les paires n'est pas
-   atteignable avec six familles assez foncées pour des initiales blanches : l'identité ne repose
-   jamais sur la seule couleur (initiales et nom l'accompagnent toujours). Le sarcelle plafonne à
-   une chroma de 0,08, limite du gamut sRGB à cette clarté.
-7. **Texte discret `#736E61`** plutôt que `#767164` : la première valeur, annoncée à
-   4,50:1 sur le sable, mesurait en réalité 4,499:1. Le cliquet de contraste l'a refusée
-   le 14 octobre 2026 ; la nouvelle valeur tient 4,70:1 sur le sable et 5,08:1 sur le papier.
+   un guichet.
+2. **Typographie de la maquette « sept thèmes »** (Familjen Grotesk, Inter, DM Mono) plutôt
+   qu'IBM Plex (versions 1 à 3.3) ou qu'Inter et Plus Jakarta Sans (variante Consulaire du
+   cahier §15).
+3. **Tampon « Officiel » inversé** plutôt que la puce S2 de la spec P1 (voir §6).
+4. **Ambre de texte `#8A5E00`** plutôt que `#A16E00` : le cliquet le tient à 4,5:1 au moins sur
+   la teinte d'alerte et sur la carte.
+5. **Bleu Gabon `#0167A8`** : le bleu de la famille Consulaire du cahier (`#0072B9`, §15), foncé à
+   teinte égale en v3.2 sur décision du propriétaire.
+6. **Teintes d'avatar assombries et réglées au validateur de palette** (daltonisme compris, toutes
+   paires, puisque deux avatars quelconques peuvent se suivre dans un fil). L'ordre des six teintes
+   est conservé. L'identité ne repose jamais sur la seule couleur.
+7. **Démonstration fermable** : la carte de démonstration a une croix ; l'invariant est tenu par
+   le repère « Démo » permanent de l'en-tête.
+8. **Géométrie propre face à antsia.ga.** DIASPORA.GA garde sa carte à 24 px, son média à 16,
+   son Créer à 18, sa barre à 28 et son corps à 15 px, même quand antsia.ga resserre les siens
+   (ADR-0037 du moteur, 22/10/2026). Le cliquet le tient.
+9. **Thèmes au choix du membre (19/10/2026, demande du propriétaire)** : cette charte est le
+   thème **« Sable »**, celui par défaut. Le membre peut lui préférer **« Gaboma »**, le thème du
+   réseau ANTSIA (vert, safran et bleu, blanc franc et noir absolu), dans Réglages > Langue et
+   apparence. Le choix s'applique tout de suite et se pose avant le premier affichage (script
+   d'amorçage du moteur, sous le préfixe `antsia:diaspora-ga:`). En session, le compte fait foi
+   (identifiants `sable` et `gaboma`, communs avec antsia.ga) ; hors session, l'appareil. Gaboma
+   vit dans `packages/ui/src/themes/diaspora-ga-gaboma.css` du dépôt ANTSIA
+   (`data-charte="diaspora-ga-gaboma"`) : la structure de Sable jeton pour jeton — mêmes rôles,
+   mêmes angles, mêmes polices, mêmes avatars — avec les couleurs d'`antsia.css`. Les rôles propres
+   (`extras.css`) et les écarts de base (`tailwind-theme.css`) couvrent les deux chartes. C'est le
+   seul endroit où les couleurs du drapeau reviennent, et seulement par le geste du membre. Le
+   cliquet compare les deux structures et rejoue tous les contrastes des deux thèmes. Toute
+   modification d'un rôle dans `diaspora-ga.css` se reporte dans `diaspora-ga-gaboma.css`. Aperçu
+   (`--esp-theme-swatch-1` à 3) : sarcelle `#238090`, sable doré `#D7AD63`, bleu Gabon `#0167A8`
+   pour Sable ; vert `#007E4D`, safran `#F4BB44`, bleu `#2F67B5` pour Gaboma. Inversement,
+   antsia.ga propose Sable en septième thème (`antsia-sable.css`, mêmes trois couleurs, sur la
+   géométrie et les polices du réseau).
 
-8. **Couches du sombre renforcées (v2)** : sans filet autour des cartes, les marches de clarté
-   s'écartent (carte `#24211C` à 1,16:1 du fond, au lieu de `#201D18` à 1,11:1 en v1) ; le creux
-   (aplats, survol dans une carte) passe sous la carte, la carte flottante au-dessus. Le 15/10,
-   une première version de la v2 inversait le sombre (carte plus profonde que le fond) ; le
-   propriétaire l'a écartée le jour même : le fond reste la couche la plus sombre.
-9. **Démonstration fermable (v2)** : la carte de démonstration a une croix, à rebours du bandeau
-   permanent de la v1 ; l'invariant est tenu par le repère « Démo » permanent de l'en-tête.
-10. **Texte secondaire assombri (v2)** : `#5C5952` plutôt que `#66635D` (6,46:1 au lieu de
-    5,54:1 sur le sable), texte discret `#6B675D` (5,22:1) ; en sombre, grès clair `#B0AA99`.
-
-11. **Palette confort (v3, même jour)** : une seule teinte chaude par thème et une chroma basse,
-    graduée (OKLCH) ; texte principal ramené dans la zone 12–16:1 (encre `#25211E`, texte sombre
-    `#E9E7E1`) au lieu de 18,59 et 17,19 ; papier `#FDFDFB` au lieu du blanc pur ; sable `#F4F2EE`
-    (le bleu Gabon y tient 4,57:1) ; bleu et tons du sombre moins saturés ; anneau de focus plein.
-
-12. **Harmonisation (v3.1, même jour)** : teintes de statut à clarté et saturation égales dans
-    chaque thème ; aplats sombres au-dessus de la carte (le survol éclaircit) ; avatars réglés au
-    validateur de palette (voir n° 6) ; étiquette « Toute la diaspora » sur la teinte bleue de
-    statut dans les deux thèmes.
-
-13. **Bleu foncé, fond posé, sélection sans contour (v3.2, même jour, décision du propriétaire)** :
-    bleu Gabon `#0167A8` (voir n° 5) ; sable `#F1EFEB`, creux, puce et filet d'un même pas (carte à
-    1,13:1 du fond au lieu de 1,10) ; grès `#595550` et discret `#6B6761` plus fermes, et en
-    sombre grès clair `#B8B4AC` et discret `#9C9790` (4,45:1 sur ce qui flotte avant : sous le
-    seuil) ; échelle sombre requantifiée à teinte constante ; sélection sans contour ni bleu nuit
-    (§4) ; la navigation active et la barre basse redéclarent `--esp-accent-*` en sombre (le libellé
-    actif de la barre basse tombait à 1,8:1) ; la pastille « info » prend la teinte de statut bleue.
-
-14. **Thèmes au choix du membre (19/10/2026, demande du propriétaire)** : cette charte devient le
-    thème **« Sable »**, celui par défaut. Le membre peut lui préférer **« Gaboma »**, le thème du
-    réseau ANTSIA (vert, jaune et bleu du drapeau, blanc franc et noir absolu), dans Réglages >
-    Langue et apparence ; le choix est immédiat, reste sur l'appareil et se pose avant le premier
-    affichage (fournisseur d'apparence et script d'amorçage du moteur, clé
-    `antsia:diaspora-ga:theme`). Gaboma vit dans `ANTSIA/packages/ui/src/themes/diaspora-ga-gaboma.css`
-    (`data-charte="diaspora-ga-gaboma"`) : la structure de Sable jeton pour jeton — mêmes rôles,
-    géométrie, IBM Plex et avatars — avec les couleurs d'`antsia.css` ; les rôles propres
-    (`extras.css`) et les écarts de base (`tailwind-theme.css`) couvrent les deux chartes. C'est le
-    seul endroit où les couleurs du drapeau reviennent (§12), et seulement par le geste du membre.
-    Le cliquet `engine-theme-contrast.test.ts` compare les deux structures, la parité avec
-    `antsia.css`, et rejoue tous les contrastes des deux thèmes, en clair et en sombre. Toute
-    modification d'un rôle ou d'une mesure dans `diaspora-ga.css` se reporte dans
-    `diaspora-ga-gaboma.css`. Aperçu (`--esp-theme-swatch-1` à 3) : sarcelle `#238090`, sable doré
-    `#D7AD63`, bleu Gabon `#0167A8` pour Sable ; vert, safran et bleu pour Gaboma. Inversement,
-    antsia.ga propose Sable en septième thème (`antsia-sable.css`, mêmes trois couleurs, sur la
-    géométrie et les polices du réseau).
-
-*Fin de la charte DIASPORA.GA — version 4 du 20 octobre 2026, adoptée le 2 novembre 2026.*
+*Fin de la charte DIASPORA.GA — version 5, réécrite le 30 novembre 2026.*

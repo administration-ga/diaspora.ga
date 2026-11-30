@@ -75,6 +75,7 @@ import enCommentPages from "./locales/en/comment-pages.json"
 import enObjectReports from "./locales/en/object-reports.json"
 import enHubShortcuts from "./locales/en/hub-shortcuts.json"
 import enHubAbout from "./locales/en/hub-about.json"
+import enHelp from "./locales/en/help.json"
 import enCommunityRules from "./locales/en/community-rules.json"
 import enReportEmergency from "./locales/en/report-emergency.json"
 import enMessagesUnread from "./locales/en/messages-unread.json"
@@ -167,6 +168,7 @@ import frCommentPages from "./locales/fr/comment-pages.json"
 import frObjectReports from "./locales/fr/object-reports.json"
 import frHubShortcuts from "./locales/fr/hub-shortcuts.json"
 import frHubAbout from "./locales/fr/hub-about.json"
+import frHelp from "./locales/fr/help.json"
 import frCommunityRules from "./locales/fr/community-rules.json"
 import frReportEmergency from "./locales/fr/report-emergency.json"
 import frMessagesUnread from "./locales/fr/messages-unread.json"
@@ -269,6 +271,7 @@ export const LOCALE_PARTS = {
     "object-reports": frObjectReports,
     "hub-shortcuts": frHubShortcuts,
     "hub-about": frHubAbout,
+    help: frHelp,
     "community-rules": frCommunityRules,
     "report-emergency": frReportEmergency,
     "messages-unread": frMessagesUnread,
@@ -375,6 +378,7 @@ export const LOCALE_PARTS = {
     "object-reports": enObjectReports,
     "hub-shortcuts": enHubShortcuts,
     "hub-about": enHubAbout,
+    help: enHelp,
     "community-rules": enCommunityRules,
     "report-emergency": enReportEmergency,
     "messages-unread": enMessagesUnread,

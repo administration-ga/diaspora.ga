@@ -47,6 +47,7 @@ afterEach(() => {
 
 const t = getFixedT("fr")
 const INFORMATION = [
+  ["Aide", routes.help()],
   ["Mentions légales", routes.legalNotice()],
   ["Confidentialité", routes.privacy()],
   ["Conditions d'utilisation", routes.terms()],

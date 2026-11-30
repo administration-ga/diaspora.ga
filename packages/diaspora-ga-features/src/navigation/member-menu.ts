@@ -47,7 +47,8 @@ export const MEMBER_DATA_ENTRY = "myData" as const
  */
 export const MEMBER_MY_SPACE_ENTRY = "mySpace" as const
 /** Le groupe « Informations » du menu du compte : les textes du site. */
-export const MEMBER_INFORMATION_ENTRIES = ["legalNotice", "privacy", "terms", "communityRules", "contact", "charte"] as const
+// UX-04 : l'aide en tête du groupe, avant les textes du site.
+export const MEMBER_INFORMATION_ENTRIES = ["help", "legalNotice", "privacy", "terms", "communityRules", "contact", "charte"] as const
 /**
  * Les formats de « Créer », dans l'ordre : un live, une actu, puis les deux inscriptions. Le live
  * passe en tête comme la conférence du réseau de l'administration, juste après la publication
@@ -102,6 +103,7 @@ export type MemberMenuRouteKey =
   | "terms"
   | "communityRules"
   | "contact"
+  | "help"
   | "charte"
   | "newStory"
   | "newPage"
@@ -186,6 +188,7 @@ export const MEMBER_MENU_ENTRIES: Readonly<Record<MemberMenuEntryId, MemberMenuE
   moderation: { routeKey: "moderationDesk", labelKey: "nav.moderation", feature: CORE, audience: "moderator" },
   myData: { routeKey: "settingsData", labelKey: "nav.myData", feature: CORE, audience: "everyone" },
   // Les textes du site, mêmes libellés que le pied des pages publiques.
+  help: { routeKey: "help", labelKey: "nav.help", feature: CORE, audience: "everyone" },
   legalNotice: { routeKey: "legalNotice", labelKey: "footer.legalNotice", feature: CORE, audience: "everyone" },
   privacy: { routeKey: "privacy", labelKey: "footer.privacy", feature: CORE, audience: "everyone" },
   terms: { routeKey: "terms", labelKey: "footer.terms", feature: CORE, audience: "everyone" },

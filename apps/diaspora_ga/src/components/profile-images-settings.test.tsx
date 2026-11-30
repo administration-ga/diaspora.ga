@@ -126,7 +126,7 @@ describe("ProfileImagesSettings — gardes de l'éditeur du profil commun", () =
     expect(mocks.editor).not.toHaveBeenCalled()
   })
 
-  it("annonce une erreur fermée et propose un vrai rechargement du client", () => {
+  it("annonce une erreur fermée ; « Réessayer » relance la lecture sans recharger la page (UX-09)", () => {
     mocks.profile = { status: "error", code: "PRIVATE_PROFILE_FAILURE" }
     render(tree())
 
@@ -135,12 +135,10 @@ describe("ProfileImagesSettings — gardes de l'éditeur du profil commun", () =
     expect(screen.queryByText("PRIVATE_PROFILE_FAILURE")).not.toBeInTheDocument()
     expect(mocks.editor).not.toHaveBeenCalled()
     expect(screen.queryByRole("status")).not.toBeInTheDocument()
-    vi.stubGlobal("window", new Proxy(window, {
-      get(target, property) {
-        return property === "location" ? { reload: mocks.reload } : Reflect.get(target, property, target)
-      },
-    }))
+    mocks.profile = { status: "ready", data: profile }
     fireEvent.click(within(alert).getByRole("button", { name: t("profile.reload") }))
-    expect(mocks.reload).toHaveBeenCalledOnce()
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
+    expect(mocks.editor).toHaveBeenCalled()
+    expect(mocks.reload).not.toHaveBeenCalled()
   })
 })

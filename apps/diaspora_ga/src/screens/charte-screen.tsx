@@ -697,7 +697,7 @@ function ThemeMock(props: { variant: "light" | "dark" }) {
           <p className={cn("text-[13px]", light ? "text-[var(--esp-neutral-600)]" : "text-[var(--esp-night-soft)]")}>{t("charte.theme.secondary")}</p>
           <span
             className={cn(
-              "mt-1 inline-flex h-9 items-center self-start rounded-md px-3.5 text-sm font-medium",
+              "mt-1 inline-flex h-9 items-center self-start rounded-pill px-3.5 text-sm font-medium",
               light ? "bg-[var(--esp-blue-500)] text-[var(--esp-neutral-0)]" : "bg-[var(--esp-blue-400)] text-[var(--esp-on-blue)]",
             )}
           >
