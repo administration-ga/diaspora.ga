@@ -28,6 +28,7 @@ import enDoorVision from "./locales/en/door-vision.json"
 import enHubNotices from "./locales/en/hub-notices.json"
 import enHubEvents from "./locales/en/hub-events.json"
 import enNavigation from "./locales/en/navigation.json"
+import enThematicGroups from "./locales/en/thematic-groups.json"
 import enPageAdmin from "./locales/en/page-admin.json"
 import enPageSleep from "./locales/en/page-sleep.json"
 import enPageBrowsing from "./locales/en/page-browsing.json"
@@ -45,7 +46,6 @@ import enPageServiceFilters from "./locales/en/page-service-filters.json"
 import enPageReviews from "./locales/en/page-reviews.json"
 import enPages from "./locales/en/pages.json"
 import enServiceRequests from "./locales/en/service-requests.json"
-import enThematicGroups from "./locales/en/thematic-groups.json"
 import enServiceNotifications from "./locales/en/service-notifications.json"
 import enServiceReviews from "./locales/en/service-reviews.json"
 import enServices from "./locales/en/services.json"
@@ -122,6 +122,7 @@ import frDoorVision from "./locales/fr/door-vision.json"
 import frHubNotices from "./locales/fr/hub-notices.json"
 import frHubEvents from "./locales/fr/hub-events.json"
 import frNavigation from "./locales/fr/navigation.json"
+import frThematicGroups from "./locales/fr/thematic-groups.json"
 import frPageAdmin from "./locales/fr/page-admin.json"
 import frPageSleep from "./locales/fr/page-sleep.json"
 import frPageBrowsing from "./locales/fr/page-browsing.json"
@@ -139,7 +140,6 @@ import frPageServiceFilters from "./locales/fr/page-service-filters.json"
 import frPageReviews from "./locales/fr/page-reviews.json"
 import frPages from "./locales/fr/pages.json"
 import frServiceRequests from "./locales/fr/service-requests.json"
-import frThematicGroups from "./locales/fr/thematic-groups.json"
 import frServiceNotifications from "./locales/fr/service-notifications.json"
 import frServiceReviews from "./locales/fr/service-reviews.json"
 import frServices from "./locales/fr/services.json"
@@ -221,6 +221,7 @@ export const LOCALE_PARTS = {
     "hub-notices": frHubNotices,
     "hub-events": frHubEvents,
     navigation: frNavigation,
+    "thematic-groups": frThematicGroups,
     "page-admin": frPageAdmin,
     "page-sleep": frPageSleep,
     "page-browsing": frPageBrowsing,
@@ -238,7 +239,6 @@ export const LOCALE_PARTS = {
     "page-reviews": frPageReviews,
     pages: frPages,
     "service-requests": frServiceRequests,
-    "thematic-groups": frThematicGroups,
     "service-notifications": frServiceNotifications,
     "service-reviews": frServiceReviews,
     services: frServices,
@@ -329,6 +329,7 @@ export const LOCALE_PARTS = {
     "hub-notices": enHubNotices,
     "hub-events": enHubEvents,
     navigation: enNavigation,
+    "thematic-groups": enThematicGroups,
     "page-admin": enPageAdmin,
     "page-sleep": enPageSleep,
     "page-browsing": enPageBrowsing,
@@ -346,7 +347,6 @@ export const LOCALE_PARTS = {
     "page-reviews": enPageReviews,
     pages: enPages,
     "service-requests": enServiceRequests,
-    "thematic-groups": enThematicGroups,
     "service-notifications": enServiceNotifications,
     "service-reviews": enServiceReviews,
     services: enServices,
