@@ -43,6 +43,7 @@ Le texte des versions précédentes reste dans l'historique git du dépôt.
 | 5 | 27/11/2026 | Signature L'envol : DIASPORA dans les applications, DIASPORA.GA pour le partage. |
 | 5 | 30/11/2026 | Décisions du propriétaire : les angles de la charte partout (carte 24, champ 14, page 12, média 16, badge 6 et petites étiquettes des cartes, puce 10, Créer 18, barre basse 28, tout bouton à libellé en pilule) ; mouvement lu dans les jetons (160 ms, 220 ms, cascade de 30 ms) ; ce document réécrit sur la charte en vigueur. |
 | 5 | 30/11/2026 | Cas douteux tranchés en autonomie, révocables par le propriétaire (ADR du vault `diasporale/decisions/2026-11-30-cas-douteux-de-la-charte`) : un seul titre display par écran, `h2` en Inter ; interligne 1,5 ; codes en DM Mono 500 ; aucune animation sur une action au clavier ; ce qui flotte ou se choisit en tuile à 18 px ; ni ombre de Créer ni ombre de curseur ; étiquette cliquable de 11 px à 6 px ; contrôle segmenté, bouton d'icône et bouton dans un champ en pilule ou en rond ; Créer du rail et interrupteur à l'aplat d'identité. |
+| 5 | 30/11/2026 | Balayage : aucun intertitre en display dans les écrans ni la console (titres de section, de carte et de feuille en Inter 700) ; codes en DM Mono 500 partout ; menu du compte, carte de l'avatar du rail et bulle d'information de Créer à 18 px. Rapport : `docs/recette/charte-finition-2026-11-30/RAPPORT.md`, section « Balayage ». |
 
 ## 1. Le sujet, et la seule tâche de l'identité
 
@@ -199,24 +200,28 @@ dans le thème Gaboma (§ 13, écart 9).
 | **Codes** | DM Mono, 500 | `--font-mono`, `font-mono` | codes pays ISO, monument du hub, tampon « Officiel », compteurs |
 
 - **Un seul titre display par écran** : le titre de l'écran (`h1`). Les intertitres, `h2`
-  compris, sont en Inter 700. L'écart est posé dans la couche de DIASPORA.GA
-  (`tailwind-theme.css`, borné à `[data-charte]`) ; la base du moteur, que lisent les autres
-  réseaux, garde `h1` et `h2` en display. Un intertitre qui demande encore `font-display` est
-  une dette à résorber, pas une exception.
+  compris, sont en Inter 700, comme les titres de section, de carte et de feuille. L'écart est
+  posé dans la couche de DIASPORA.GA (`tailwind-theme.css`, borné à `[data-charte]`) ; la base
+  du moteur, que lisent les autres réseaux, garde `h1` et `h2` en display. Aucun intertitre ne
+  demande `font-display` (balayage du 30/11/2026). Hors d'un `h1`, la police display ne sert
+  qu'à la marque (le lien d'accueil de la porte d'entrée, le nom du réseau dans l'en-tête de la
+  console), au chiffre « +N » posé sur un média et aux échantillons de la vitrine.
 - **Corps** : 15 px (`--body-font-size`), interligne 1,5 (celui de la base), pour un public qui
   lit sur téléphone.
 - **L'échelle est celle de la vitrine** (`/charte`), sans niveaux : display 40 (Familjen
   Grotesk 700) · titre 20 et sous-titre 17 (Inter 700) · corps 15/22,5 · légende 13/19,5 ·
   code 11 (DM Mono 500, capitales, interlettrage +0,06 em).
 - **Les codes sont en DM Mono 500**, la plus forte graisse embarquée : un `font-semibold` sur un
-  code ferait fabriquer le gras au navigateur. Un code en mono encore en `font-semibold` dans un
-  écran (dates des cartes d'évènement, prix, numéros des textes, console) est une dette à résorber.
+  code ferait fabriquer le gras au navigateur. Les dates des cartes d'évènement, les prix, les
+  numéros des textes, le code de démonstration, les compteurs et les chiffres de la console y
+  sont passés le 30/11/2026 (`font-medium`) : aucun `font-mono` ne demande plus de 500.
 - Les titres `h1` à `h3` sont équilibrés sur leurs lignes (`text-wrap: balance`).
 - Les polices sont embarquées par le moteur (`@antsia/ui/styles.css`) : aucune requête externe à
   l'exécution. DM Mono est embarquée en 400 et 500.
 - Le cliquet `typography-usage.test.ts` tient la règle des intertitres, l'interligne, la graisse
-  des codes (étiquette pays, monument, tampon « Officiel », choix du pays, compteurs, vitrine) et le titre
-  display unique de la vitrine.
+  des codes et le titre display unique, dans l'application, la console et le paquet de surfaces :
+  `font-display` hors d'un `h1` est refusé, sauf les exceptions motivées qu'il liste ; `font-mono`
+  avec `font-semibold` ou `font-bold` est refusé partout.
 
 ## 4. Géométrie et relief
 
@@ -234,7 +239,7 @@ les jetons ; le cliquet `geometry-usage.test.ts` tient leur usage dans les prim
 | Champ (`Input`, `Textarea`) | 14 px | `rounded-field` | `--esp-field-radius` |
 | Média dans une carte | 16 px | `rounded-media` | `--esp-media-radius` |
 | Bouton Créer (« + » du téléphone, bouton du rail) | 18 px | `rounded-fab` | `--esp-fab-radius` |
-| Ce qui flotte ou se choisit en tuile : carte flottante (`FloatingNotice`), menu Créer, option en tuile (`RadioCard`) | 18 px | `rounded-float` | `--esp-fab-radius` |
+| Ce qui flotte ou se choisit en tuile : carte flottante (`FloatingNotice`), menu Créer, menu du compte et carte de l'avatar du rail qui l'ouvre, bulle d'information de Créer, option en tuile (`RadioCard`) | 18 px | `rounded-float` | `--esp-fab-radius` |
 | Carte | 24 px | `rounded-card` | `--ui2-card-radius`, `--rp-surface-radius` |
 | Barre d'onglets du téléphone | 28 px | `rounded-dock` | `--esp-mobilebar-radius` |
 
@@ -249,6 +254,10 @@ les jetons ; le cliquet `geometry-usage.test.ts` tient leur usage dans les prim
   d'icône est rond ; un bouton du moteur monté dans la page lit le jeton du thème
   (`--ui2-button-radius`, une pilule). Seul le symbole de la marque, lien d'accueil, garde son
   angle : ce n'est pas un bouton d'icône.
+- **Ce qui flotte reste à reprendre en partie** : les avis passagers (sonner, application et
+  console), les menus « … » d'un objet et d'une publication et la barre des réactions sont
+  encore à 12 px. Le cliquet `geometry-usage.test.ts` les liste comme dette : elle ne peut que
+  décroître, et toute nouvelle surface flottante lit `rounded-float`.
 - **Un contenu posé dans une carte** prend un angle plus petit qu'elle : un média à 16 px dans une
   carte à 24.
 - **Aucun angle à la main** sur un contrôle de formulaire : un champ lit `rounded-field` (cliquet).
@@ -501,11 +510,12 @@ La charte vit en trois couches, importées dans cet ordre par
   - `apps/diaspora_ga/src/ratchets/geometry-usage.test.ts` : les angles dans les primitives et
     les composants (ce qui flotte à 18 px, étiquettes de 11 px, boutons faits à la main, contrôles
     segmentés, boutons d'icône), ni ombre de Créer ni ombre de curseur, l'aplat d'identité de
-    Créer et de l'interrupteur ;
+    Créer et de l'interrupteur ; la dette des surfaces flottantes encore à 12 px y est listée et
+    ne peut que décroître ;
   - `apps/diaspora_ga/src/ratchets/motion-tokens.test.ts` : les durées lues dans les jetons, et
     aucune transition sur l'anneau de focus ;
-  - `apps/diaspora_ga/src/ratchets/typography-usage.test.ts` : intertitres en Inter, interligne,
-    codes en DM Mono 500 ;
+  - `apps/diaspora_ga/src/ratchets/typography-usage.test.ts` : un seul titre display (`h1`),
+    intertitres en Inter, interligne, codes en DM Mono 500, dans tout le produit ;
   - `apps/diaspora_ga/src/ratchets/no-hardcoded-colors.test.ts` : aucune couleur littérale dans
     le produit ;
   - côté moteur : `theme-contract`, `no-hardcoded-colors` et l'isolation des thèmes.
