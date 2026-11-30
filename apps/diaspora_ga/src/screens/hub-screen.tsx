@@ -45,6 +45,7 @@ import { FeedPages } from "@/components/feed-pages"
 import { ArrivalCard } from "@/components/arrival-card"
 import { Gate } from "@/components/gate"
 import { HubAbout, HubCountersNote, hubCountersMeasured } from "@/components/hub-about"
+import { Retryable } from "@/components/retryable"
 import { countryEventsReader, HubEventsTab } from "@/components/hub-events"
 import { HubJobsTab } from "@/components/job-hub-tab"
 import { StatusBanner } from "@/components/status-banner"
@@ -83,7 +84,8 @@ function Hub(props: { iso: string; membership: MembershipView }) {
       />
     )
   }
-  return <HubContent country={parsed.value} membership={props.membership} locale={locale} />
+  // UX-09 : « Recharger » relance la lecture du hub, sans recharger la page.
+  return <Retryable>{(retry) => <HubContent country={parsed.value} membership={props.membership} locale={locale} retry={retry} />}</Retryable>
 }
 
 function CountryJump(props: { membership: MembershipView; label: string; current?: CountryCode; compact?: boolean }) {
@@ -109,6 +111,7 @@ function CountryJump(props: { membership: MembershipView; label: string; current
 
 interface HubContentProps {
   readonly country: CountryCode
+  readonly retry: () => void
   readonly membership: MembershipView
   readonly locale: string
 }
@@ -242,7 +245,7 @@ function HubBody(props: HubContentProps & { readonly pages: HubPagesQuery | null
             <h2 className="font-semibold">{t("hub.errorTitle")}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{t("hub.errorBody")}</p>
           </div>
-          <Button variant="outline" onClick={() => window.location.reload()}>{t("hub.reload")}</Button>
+          <Button variant="outline" onClick={props.retry}>{t("hub.reload")}</Button>
         </Card>
       ) : (
         <HubSections

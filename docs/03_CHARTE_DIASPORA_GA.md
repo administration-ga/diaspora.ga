@@ -387,7 +387,7 @@ fichiers de jetons écrivent des durées (cliquet `motion-tokens.test.ts`).
 |---|---|---|---|
 | `--dg-ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | `ease-charte` | toutes les entrées et transitions de la charte |
 | `--dg-duration-fast` | 160 ms | `duration-fast`, `animate-rise` | entrées (une carte monte de 4 px et apparaît) et contrôles (boutons, champs, cases, interrupteur) |
-| `--dg-duration-base` | 220 ms | `duration-base`, `animate-fade` | feuilles (le voile apparaît en fondu) et curseur des onglets chemise |
+| `--dg-duration-base` | 220 ms | `duration-base`, `animate-fade`, `animate-sheet` | feuilles (le panneau monte, le voile apparaît en fondu) et curseur des onglets chemise |
 | `--dg-stagger-step` | 30 ms | `stagger-rise` | cascade d'entrée des cartes dans les listes du hub, huit cartes au plus |
 | `--dg-duration-peek` | 4 s | — | coup d'œil de l'onglet consulat.ga, lent et rare |
 

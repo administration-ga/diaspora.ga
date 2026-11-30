@@ -542,8 +542,8 @@
   },
   "hub": {
     "errorTitle": "Information about this country is unavailable.",
-    "errorBody": "Check your connection and reload the page to try again.",
-    "reload": "Reload the page",
+    "errorBody": "Check your connection, then try again.",
+    "reload": "Try again",
     "metaTitle": "Country hub",
     "title": "The community — {{country}}",
     "open": "Open country",
@@ -606,7 +606,7 @@
     "bookmarks": "My saved posts",
     "errorTitle": "The profile could not be displayed.",
     "errorBody": "This profile could not be loaded. Please try again shortly.",
-    "reload": "Reload profile",
+    "reload": "Try again",
     "previewPostsUnavailable": "Posts and albums are hidden in this preview. Their visibility depends on each reader.",
     "images": {
       "edit": "Edit my images",
@@ -692,7 +692,7 @@
       "title": "Profile publication",
       "globalScope": "This profile is shared by ANTSIA and DIASPORA. These settings apply in both applications; the DIASPORA directory is configured separately.",
       "loadError": "Your personal profile could not be loaded.",
-      "reload": "Reload profile",
+      "reload": "Try again",
       "unavailable": "Profile settings are unavailable for this session.",
       "state": {
         "published": "Profile publication recorded.",

@@ -158,7 +158,7 @@ export function SheetContent(props: {
         onCloseAutoFocus={props.onCloseAutoFocus}
         onInteractOutside={keepOpenOnNotice}
         className={cn(
-          "fixed z-50 flex max-h-[min(88dvh,780px)] flex-col overflow-hidden bg-card text-card-foreground shadow-sheet focus:outline-none data-[state=open]:animate-rise",
+          "fixed z-50 flex max-h-[min(88dvh,780px)] flex-col overflow-hidden bg-card text-card-foreground shadow-sheet focus:outline-none data-[state=open]:animate-sheet",
           // Téléphone : feuille basse, coins hauts de 12 px, réserve de la zone sûre.
           "inset-x-0 bottom-0 rounded-t-2xl pb-[env(safe-area-inset-bottom)]",
           // Bureau : panneau centré.
