@@ -17,11 +17,16 @@
  *   moteur retirent tous leurs gestes qui LANCENT un appel ; la couche qui en
  *   REÇOIT un reste montée.
  * - En démonstration, iCom est fermé (`useIcomState()` : `off`, raison `demo`).
+ * - Messages dans la coque (décision du 30/11/2026) : chaque îlot déclare au moteur la présentation
+ *   `"workspace"` de Messages — la page Messages en vues (Discussions, Appels quand ils sont
+ *   ouverts), hébergée par notre coque, sans barre iCom ni lien de sortie, sans Statuts ni
+ *   Contacts ; la carte ne se rend pas sous `/messages` et part rétractée. Retour arrière : retirer
+ *   cette déclaration.
  */
 import { NetworkProvider } from "@antsia/api/network"
 import { NextRouterAdapter } from "@antsia/api/routing/next"
 import { IcomContactToolsProvider, type IcomContactTools } from "@antsia/social-features/messagerie/contact-tools"
-import { conversationHref, dockStore, draftKey } from "@antsia/social-features/messagerie"
+import { conversationHref, dockStore, draftKey, IcomListSessionBoundary } from "@antsia/social-features/messagerie"
 import { CommunicationShell } from "@antsia/social-features/shell"
 import { useOptionalAppearance } from "@antsia/social-features/shell/appearance"
 import { useIsReseauMobile } from "@antsia/ui/overlay"
@@ -109,6 +114,7 @@ export function IcomIsland(props: { network: IcomNetwork; children: ReactNode })
         callsAvailable={callsAreOpen()}
         liveAvailable={liveIsOpen()}
         liveStudioPreview
+        messagesPresentation="workspace"
       >
         <IcomContactToolsProvider value={contactTools}>{props.children}</IcomContactToolsProvider>
       </NetworkProvider>
@@ -116,7 +122,11 @@ export function IcomIsland(props: { network: IcomNetwork; children: ReactNode })
   )
 }
 
-/** Mode moteur : le droit à iCom, et la couche de communication montée une fois, à côté de l'arbre des pages. */
+/**
+ * Mode moteur : le droit à iCom, et la couche de communication montée une fois, à côté de l'arbre
+ * des pages, avec la frontière de session de la liste des Messages (vue, filtre et recherche
+ * retenus d'une page à l'autre, purgés au changement de personne et à la sortie).
+ */
 export function EngineIcom(props: { children: ReactNode }) {
   const session = useSession()
   const network = useQuery(api.modules.networks.networks.getBySlug, { slug: DIASPORA_GA_NETWORK_SLUG })
@@ -139,6 +149,7 @@ export function EngineIcom(props: { children: ReactNode }) {
         {state.status === "on" ? (
           <IcomIsland network={state.network}>
             <CommunicationShell />
+            <IcomListSessionBoundary />
           </IcomIsland>
         ) : null}
       </IcomStateContext.Provider>
