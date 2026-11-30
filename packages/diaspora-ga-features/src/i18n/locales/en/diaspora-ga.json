@@ -836,7 +836,7 @@
   },
   "charte": {
     "title": "“Diaspora sand” charter",
-    "eyebrow": "Design charter · version 5 · 27 November 2026",
+    "eyebrow": "Design charter · version 5 · 30 November 2026",
     "heading": "Diaspora sand",
     "lead": "DIASPORA's components, mounted with fictitious data, to review and accept the interface in both themes.",
     "tocLabel": "Charter contents",
@@ -864,7 +864,7 @@
       },
       "type": {
         "title": "Typography",
-        "lead": "Familjen Grotesk for headings, Inter for text and the interface, DM Mono for codes. One large heading per screen; subheadings in Inter."
+        "lead": "Familjen Grotesk for the main heading, Inter for text, subheadings and the interface, DM Mono for codes. One main heading per screen."
       },
       "shape": {
         "title": "Geometry",
@@ -919,7 +919,7 @@
       },
       "bleu": {
         "name": "Gabon blue",
-        "role": "Publish, write, link, focus"
+        "role": "Publish, Create, Send, switch"
       },
       "gres": {
         "name": "Sandstone",
@@ -959,34 +959,34 @@
       },
       "title": {
         "role": "Heading",
-        "spec": "Inter · 600 · 20/26",
+        "spec": "Inter · 700 · 20/26",
         "sample": "Upcoming events"
       },
       "subtitle": {
         "role": "Subheading",
-        "spec": "Inter · 600 · 17/24",
+        "spec": "Inter · 700 · 17/24",
         "sample": "Community cultural evening"
       },
       "body": {
         "role": "Body",
-        "spec": "Inter · 400 · 15/23",
+        "spec": "Inter · 400 · 15/22.5",
         "sample": "Inter carries text and the interface, at 15 pixels for people reading on phones."
       },
       "caption": {
         "role": "Caption",
-        "spec": "Inter · 400 · 13/18",
+        "spec": "Inter · 400 · 13/19.5",
         "sample": "5 hours ago · Lyon"
       },
       "code": {
         "role": "Code",
-        "spec": "DM Mono · 11 · caps",
+        "spec": "DM Mono · 500 · 11 · caps",
         "sample": "FR · CA · 12/150"
       }
     },
     "shape": {
       "badge": {
         "value": "6 px",
-        "use": "Badges"
+        "use": "Badges, 11 px labels"
       },
       "chip": {
         "value": "10 px",
@@ -1007,6 +1007,10 @@
       "fab": {
         "value": "18 px",
         "use": "Create button"
+      },
+      "float": {
+        "value": "18 px",
+        "use": "Floating cards, Create menu, tile options"
       },
       "card": {
         "value": "24 px",

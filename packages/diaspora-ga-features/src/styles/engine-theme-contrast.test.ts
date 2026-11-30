@@ -131,6 +131,8 @@ const TEXT_PAIRS: readonly (readonly [string, string])[] = [
   ...[1, 2, 3, 4, 5, 6].map((index) => ["--esp-on-avatar", `--esp-ava-${index}`] as const),
   // Une couleur par famille d'actions (maquette) : le texte de chaque bouton plein sur son aplat…
   ["--primary-fill-on", "--primary-fill"],
+  // Créer du rail au survol (remarque 4 du 30/11 : l'aplat d'identité, pas l'encre).
+  ["--primary-fill-on", "--primary-fill-hover"],
   ["--role-social-on", "--role-social-fill"],
   ["--role-message-on", "--role-message-fill"],
   ["--role-react-on", "--role-react-fill"],
@@ -157,6 +159,10 @@ const NON_TEXT_PAIRS: readonly (readonly [string, string])[] = [
   ["--ring", "--background"],
   // L'icône d'une réaction (cœur rempli) : une encre non textuelle, ≥ 3:1.
   ["--role-react-ink", "--card"],
+  // L'interrupteur allumé (remarque 4 du 30/11) : son curseur, la carte, sur l'aplat d'identité (la
+  // même paire dit l'aplat sur une carte), et l'aplat sur le fond de page.
+  ["--card", "--primary-fill"],
+  ["--primary-fill", "--background"],
 ]
 
 /** Les angles du système épuré, un par élément, communs aux deux thèmes. */

@@ -836,7 +836,7 @@
   },
   "charte": {
     "title": "Charte « Sable de la diaspora »",
-    "eyebrow": "Charte graphique · version 5 · 27 novembre 2026",
+    "eyebrow": "Charte graphique · version 5 · 30 novembre 2026",
     "heading": "Sable de la diaspora",
     "lead": "Les composants de DIASPORA, montés avec des données fictives, pour relire et recetter l'interface dans les deux thèmes.",
     "tocLabel": "Sommaire de la charte",
@@ -864,7 +864,7 @@
       },
       "type": {
         "title": "Typographie",
-        "lead": "Familjen Grotesk pour les titres, Inter pour le texte et l'interface, DM Mono pour les codes. Un seul grand titre par écran ; les sous-titres en Inter."
+        "lead": "Familjen Grotesk pour le grand titre, Inter pour le texte, les intertitres et l'interface, DM Mono pour les codes. Un seul grand titre par écran."
       },
       "shape": {
         "title": "Géométrie",
@@ -919,7 +919,7 @@
       },
       "bleu": {
         "name": "Bleu Gabon",
-        "role": "Publier, écrire, lien, focus"
+        "role": "Publier, Créer, Envoyer, interrupteur"
       },
       "gres": {
         "name": "Grès",
@@ -959,34 +959,34 @@
       },
       "title": {
         "role": "Titre",
-        "spec": "Inter · 600 · 20/26",
+        "spec": "Inter · 700 · 20/26",
         "sample": "Évènements à venir"
       },
       "subtitle": {
         "role": "Sous-titre",
-        "spec": "Inter · 600 · 17/24",
+        "spec": "Inter · 700 · 17/24",
         "sample": "Soirée culturelle de la communauté"
       },
       "body": {
         "role": "Corps",
-        "spec": "Inter · 400 · 15/23",
+        "spec": "Inter · 400 · 15/22,5",
         "sample": "Inter porte le texte et l'interface, à 15 pixels pour un public qui lit sur téléphone."
       },
       "caption": {
         "role": "Légende",
-        "spec": "Inter · 400 · 13/18",
+        "spec": "Inter · 400 · 13/19,5",
         "sample": "Il y a 5 heures · Lyon"
       },
       "code": {
         "role": "Code",
-        "spec": "DM Mono · 11 · capitales",
+        "spec": "DM Mono · 500 · 11 · capitales",
         "sample": "FR · CA · 12/150"
       }
     },
     "shape": {
       "badge": {
         "value": "6 px",
-        "use": "Badges"
+        "use": "Badges, étiquettes de 11 px"
       },
       "chip": {
         "value": "10 px",
@@ -1007,6 +1007,10 @@
       "fab": {
         "value": "18 px",
         "use": "Bouton Créer"
+      },
+      "float": {
+        "value": "18 px",
+        "use": "Cartes flottantes, menu Créer, options en tuile"
       },
       "card": {
         "value": "24 px",

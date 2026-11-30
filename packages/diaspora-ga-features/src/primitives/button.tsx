@@ -22,7 +22,7 @@ import { cn } from "../lib/cn"
  *   · `ghost` — transparent ; `link` — lien souligné.
  */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill font-semibold transition-[background-color,color,box-shadow] duration-fast ease-charte select-none disabled:pointer-events-none disabled:opacity-55 focus-visible:shadow-focus [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill font-semibold transition-colors duration-fast ease-charte select-none disabled:pointer-events-none disabled:opacity-55 focus-visible:shadow-focus [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
   {
     variants: {
       variant: {
