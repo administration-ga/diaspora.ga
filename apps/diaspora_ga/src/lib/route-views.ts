@@ -46,6 +46,8 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   "/mentorat": "stream",
   "/kit-arrivee": "stream",
   "/agenda": "stream",
+  // DS-09 : les groupes thématiques, un annuaire puis la page d'un groupe — une page de flux.
+  "/groupes": "stream",
   "/notifications": "stream",
   "/publication/[id]": "stream",
   "/profil/[handle]": "stream",

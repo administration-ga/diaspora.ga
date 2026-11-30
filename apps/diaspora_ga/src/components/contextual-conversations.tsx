@@ -14,7 +14,7 @@
  *    la règle pure du domaine ; le moteur relit tout à la lecture et à l'ouverture.
  */
 import { useContextualMessages } from "@antsia/social-features/messagerie"
-import type { ContextualObjectRefView, ContextualThreadView } from "@antsia/social-features/features/messagerie/contextual-entry"
+import type { ContextualAnyObjectRefView, ContextualObjectRefView, ContextualThreadView } from "@antsia/social-features/features/messagerie/contextual-entry"
 import { Button } from "@diaspora-ga/features"
 import { CONVERSATION_TEXT_REFUSALS, type ConversationPhase, type ConversationSide, type ConversationTextRefusal } from "@diaspora-ga/domain"
 import { useConversations, type ConversationObjectRef, type ConversationsCapability } from "@diaspora-ga/features/data"
@@ -39,9 +39,11 @@ function isDiasporaGaRule(code: string): code is ConversationTextRefusal {
 /**
  * L'écran d'un objet, de mon côté : une demande se relit à la même adresse des deux
  * côtés (la fiche sait qui la lit) ; une candidature s'ouvre chez la personne qui
- * candidate ou dans les emplois de l'équipe.
+ * candidate ou dans les emplois de l'équipe ; une prise de contact (IM-06) se gère
+ * depuis « Mes pages » pour l'équipe, et se relit dans l'annuaire des pages pour qui
+ * a écrit (la conversation ne porte que l'identifiant de l'objet, jamais l'adresse de la page).
  */
-export function contextualObjectHref(object: ContextualObjectRefView, side: ConversationSide | null): string {
+export function contextualObjectHref(object: ContextualObjectRefView | ContextualAnyObjectRefView, side: ConversationSide | null): string | null {
   switch (object.kind) {
     case "diasporaServiceRequest":
       return routes.serviceRequest(object.id)
@@ -49,6 +51,11 @@ export function contextualObjectHref(object: ContextualObjectRefView, side: Conv
       return routes.myMentoring()
     case "diasporaJobApplication":
       return side === "responder" ? routes.myActivity("emplois") : routes.myApplications()
+    case "diasporaPageContact":
+      return side === "responder" ? routes.myActivity("pages") : routes.pages()
+    // Une nature d'ANTSIA (collaboration professionnelle) n'est jamais servie dans ce réseau.
+    case "professionalCollaboration":
+      return null
   }
 }
 
@@ -67,7 +74,13 @@ export function useDiasporaGaContextualMessages() {
       return null
     },
     onOpenObject: (object: ContextualObjectRefView) => {
-      router.push(contextualObjectHref(object, sides.current.get(object.id) ?? null))
+      const href = contextualObjectHref(object, sides.current.get(object.id) ?? null)
+      if (href !== null) router.push(href)
+    },
+    // IM-06 : la prise de contact, postérieure aux trois natures V1, se rouvre par le geste de toute nature.
+    onOpenContextualObject: (object: ContextualAnyObjectRefView) => {
+      const href = contextualObjectHref(object, sides.current.get(object.id) ?? null)
+      if (href !== null) router.push(href)
     },
   }), [t, router])
   return useContextualMessages(options)

@@ -157,6 +157,8 @@ export const ROUTE_DESTINATIONS: Readonly<Record<RouteKey, RouteHome>> = {
   hub: member("communities", routes.hub(SEGMENT as CountryCode)),
   hubWelcome: member("communities", routes.hubWelcome(SEGMENT as CountryCode)),
   agenda: member("communities", routes.agenda()),
+  // DS-09 : les groupes thématiques du réseau, sous Communautés (décision 5 du plan 02).
+  groups: member("communities", routes.groups()),
   associationGroup: member("communities", routes.associationGroup(SEGMENT)),
   associationEvent: member("communities", routes.associationEvent(SEGMENT, SEGMENT)),
   mutualAid: member("communities", routes.mutualAid()),

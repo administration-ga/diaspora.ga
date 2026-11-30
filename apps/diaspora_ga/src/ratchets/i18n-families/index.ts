@@ -22,6 +22,7 @@ import { FAMILIES as REPORTER_NOTICES } from "./reporter-notices"
 import { FAMILIES as LEGAL_TEXTS } from "./legal-texts"
 import { FAMILIES as NETWORK_FEATURES } from "./network-features"
 import { FAMILIES as HELP } from "./help"
+import { FAMILIES as PAGE_CONTACTS } from "./page-contacts"
 
 export const LOT_FAMILIES: readonly string[] = [
   ...PAGES,
@@ -47,4 +48,5 @@ export const LOT_FAMILIES: readonly string[] = [
   ...REPORTER_NOTICES,
   ...LEGAL_TEXTS,
   ...NETWORK_FEATURES,
+  ...PAGE_CONTACTS,
 ]

@@ -55,6 +55,8 @@ import {
   UserRoundXIcon,
   UsersIcon,
   UsersRoundIcon,
+  UserCogIcon,
+  MegaphoneIcon,
   UserXIcon,
   AtSignIcon,
   UserMinusIcon,
@@ -71,11 +73,14 @@ import {
   ICOM_NOTIFICATION_KINDS,
   LIVE_NOTIFICATION_KINDS,
   PAGE_GOVERNANCE_NOTIFICATION_KINDS,
+  PAGE_TEAM_NOTIFICATION_KINDS,
+  ASSOCIATION_ANNOUNCEMENT_NOTIFICATION_KINDS,
   REPORTER_NOTIFICATION_KINDS,
   SERVICE_NOTIFICATION_KINDS,
   type NotificationKind,
   type NotificationView,
 } from "../data/types"
+import type { PageTeamRole } from "../data/page-admin-port"
 import { useDiasporaGaT } from "../i18n/client"
 import { cn } from "../lib/cn"
 import { formatRelative } from "../lib/format"
@@ -153,6 +158,10 @@ const KIND_ICONS: Readonly<Record<NotificationKind, LucideIcon>> = {
   // PG-01 du moteur : invitation à signer pour une page, revendication tranchée.
   page_signatory_invite: KeyRoundIcon,
   page_claim_decided: LandmarkIcon,
+  // AS-10 du moteur : le rôle dans l'équipe d'une page a changé.
+  page_role_changed: UserCogIcon,
+  // AS-09 du moteur : l'annonce d'une association à ses adhérents.
+  association_announcement: MegaphoneIcon,
   // IM-04 : message et invitation de groupe, appel manqué, message vocal.
   group_message: MessageSquareMoreIcon,
   group_added: UserRoundPlusIcon,
@@ -224,9 +233,20 @@ export const BELL_SYSTEM_KINDS = [
   "membership_changed",
   "badge_changed",
   ...PAGE_GOVERNANCE_NOTIFICATION_KINDS,
+  // AS-10 : sans carte de page relue (le lecteur a quitté l'équipe), la phrase du système.
+  ...PAGE_TEAM_NOTIFICATION_KINDS,
+  // AS-09 : sans carte de l'association relue (le lecteur a quitté le groupe), la phrase du système.
+  ...ASSOCIATION_ANNOUNCEMENT_NOTIFICATION_KINDS,
   "other",
 ] as const satisfies readonly NotificationKind[]
 type SystemKind = (typeof BELL_SYSTEM_KINDS)[number]
+
+/** AS-10 : ce que le lecteur fait désormais dans l'équipe de la page, par son rôle actuel. */
+const PAGE_ROLE_NOW: Readonly<Record<PageTeamRole, string>> = {
+  admin: "bell.pageRole.now.admin",
+  signatory: "bell.pageRole.now.signatory",
+  moderator: "bell.pageRole.now.moderator",
+}
 
 /** La clé d'une phrase du système : un genre nouveau, sans phrase ni nom devant, ne compile pas. */
 function systemSentence(kind: SystemKind): `bell.system.${SystemKind}` {
@@ -362,6 +382,18 @@ function NoticeSentence(props: { item: NotificationView; onNavigate: () => void 
         {t("bell.kind.page_post")}
       </>
     )
+  }
+  // AS-09 du moteur : l'association qui annonce, nommée par sa carte relue — jamais l'annonce elle-même.
+  if (item.kind === "association_announcement" && item.page) return <>{t("bell.announcement.named", { page: item.page.name })}</>
+  // AS-10 du moteur : la page de l'équipe nommée par sa carte relue, l'administrateur de la page qui a
+  // fait le geste s'il se nomme, puis le rôle ACTUEL — un verbe, jamais un titre accordé.
+  if (item.kind === "page_role_changed") {
+    const sentence = item.page
+      ? item.actor
+        ? t("bell.pageRole.changedBy", { actor: item.actor.displayName, page: item.page.name })
+        : t("bell.pageRole.changed", { page: item.page.name })
+      : t(systemSentence(item.kind))
+    return <>{item.pageRole ? `${sentence} ${t(PAGE_ROLE_NOW[item.pageRole])}` : sentence}</>
   }
   // NP-04 : un fichier retenu que l'analyse a depuis libéré se dit tel quel.
   if (item.kind === "file_withheld" && item.fileReleased) return <>{t("bell.fileReleased")}</>

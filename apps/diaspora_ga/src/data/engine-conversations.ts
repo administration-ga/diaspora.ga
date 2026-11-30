@@ -39,6 +39,8 @@ export function toEngineContext(object: ConversationObjectRef): EngineContext | 
       return { kind: object.kind, id: id as Id<"mentoringRequests"> }
     case "diasporaJobApplication":
       return { kind: object.kind, id: id as Id<"jobApplications"> }
+    case "diasporaPageContact":
+      return { kind: object.kind, id: id as Id<"pageContacts"> }
   }
 }
 

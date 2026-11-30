@@ -75,6 +75,7 @@ import { createDemoMentoring } from "./mentoring"
 import { createDemoJobs } from "./jobs"
 import { createDemoModerationDesk } from "./moderation-desk"
 import { createDemoPageDecisions } from "./page-decisions"
+import { createDemoPageContacts } from "./page-contacts"
 import { createDemoCallSettings } from "./call-settings"
 import { createDemoDeviceNotifications } from "./device-notifications"
 import { createDemoEntryPrefill } from "./entry-prefill"
@@ -193,6 +194,8 @@ export function createDemoDataSource(store: DemoStore): DiasporaGaDataSource {
     moderationDesk: createDemoModerationDesk(store),
     // P16 · G9 : décisions qui ont retiré un contenu porté par une page, relues pour un signataire vivant.
     pageDecisions: createDemoPageDecisions(store, demoPageTeams),
+    // IM-06 : écrire à une page, prises de contact fictives le temps de la page (aucune conversation).
+    pageContacts: createDemoPageContacts(store),
     // IM-02 : réglages d'appel et de présence, fictifs, le temps de la page.
     callSettings: createDemoCallSettings(store),
     // DS-14 (volet push) : aucune notification n'est envoyée en démonstration ; l'état le dit.

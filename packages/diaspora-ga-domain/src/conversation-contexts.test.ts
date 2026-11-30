@@ -11,11 +11,13 @@ import {
   jobApplicationConversation,
   lowestStatusWith,
   mentoringConversation,
+  pageContactConversation,
   serviceRequestConversation,
   type ConversationFacts,
 } from "./conversation-contexts"
 import { JOB_APPLICATION_STATUSES } from "./jobs"
 import { MENTORING_REQUEST_STATUSES } from "./mentoring"
+import { PAGE_CONTACT_STATUSES } from "./page-contacts"
 import { SERVICE_REQUEST_STATUSES, serviceTextRefusal } from "./service-requests"
 
 /**
@@ -32,7 +34,7 @@ const AWAITING: ConversationFacts = { phase: "open", callsEngaged: false, respon
 
 describe("conversations contextuelles — valeurs du contrat", () => {
   it("reprend à l'identique les natures, phases, côtés et voix du moteur", () => {
-    expect(CONVERSATION_KINDS).toEqual(["diasporaServiceRequest", "diasporaMentoring", "diasporaJobApplication"])
+    expect(CONVERSATION_KINDS).toEqual(["diasporaServiceRequest", "diasporaMentoring", "diasporaJobApplication", "diasporaPageContact"])
     expect(CONVERSATION_PHASES).toEqual(["not_open", "open", "closed"])
     expect(CONVERSATION_SIDES).toEqual(["requester", "responder"])
     expect(CONVERSATION_VOICES).toEqual(["person", "page"])
@@ -123,6 +125,28 @@ describe("candidature — phase", () => {
 
   it("chaque statut de candidature a sa phase", () => {
     for (const status of JOB_APPLICATION_STATUSES) expect(CONVERSATION_PHASES).toContain(at(status).phase)
+  })
+})
+
+describe("prise de contact avec une page (IM-06) — phase", () => {
+  const TEXT_ONLY: ConversationFacts = { phase: "open", callsEngaged: false, responderFirst: false, attachments: { requester: false, responder: false } }
+
+  it("demandée ou déclinée : aucune conversation", () => {
+    expect(pageContactConversation({ status: "requested", acceptedAt: null })).toEqual(NOT_OPEN)
+    expect(pageContactConversation({ status: "declined", acceptedAt: null })).toEqual(NOT_OPEN)
+  })
+
+  it("acceptée : ouverte aux deux côtés, texte seul, aucun appel", () => {
+    expect(pageContactConversation({ status: "accepted", acceptedAt: NOW })).toEqual(TEXT_ONLY)
+  })
+
+  it("close après une acceptation : lecture seule ; retirée avant : jamais ouverte", () => {
+    expect(pageContactConversation({ status: "closed", acceptedAt: NOW })).toEqual(CLOSED)
+    expect(pageContactConversation({ status: "closed", acceptedAt: null })).toEqual(NOT_OPEN)
+  })
+
+  it("chaque état de prise de contact a sa phase", () => {
+    for (const status of PAGE_CONTACT_STATUSES) expect(CONVERSATION_PHASES).toContain(pageContactConversation({ status, acceptedAt: null }).phase)
   })
 })
 

@@ -10,7 +10,7 @@
  */
 import { isJobEmployerOwnerKind, isServiceProviderOwnerKind, type PageOwnerKind } from "@diaspora-ga/domain"
 
-export const PAGE_MANAGE_TABS = ["publications", "services", "demandes", "avis", "emplois", "identite", "equipe", "revendications", "decisions"] as const
+export const PAGE_MANAGE_TABS = ["publications", "services", "demandes", "avis", "emplois", "contacts", "identite", "equipe", "revendications", "decisions"] as const
 export type PageManageTab = (typeof PAGE_MANAGE_TABS)[number]
 
 /** Ce que le réseau et le fournisseur servent ; une valeur absente : non servie. */
@@ -23,6 +23,8 @@ export interface PageManageServed {
   readonly jobs?: boolean
   /** Le fournisseur sert les décisions de modération d'une page (P16 · G9). */
   readonly decisions?: boolean
+  /** IM-06 : le fournisseur sert la prise de contact avec une page. */
+  readonly contacts?: boolean
 }
 
 /** Cet onglet est-il offert par une page de cette nature, compte tenu de ce qui est servi ? */
@@ -38,6 +40,9 @@ export function pageManageTabOffered(tab: PageManageTab, ownerKind: PageOwnerKin
       return served.jobs === true && isJobEmployerOwnerKind(ownerKind)
     case "decisions":
       return served.decisions === true
+    case "contacts":
+      // IM-06 : toute page reçoit des prises de contact si elle les accueille ; l'onglet dit la règle de confiance.
+      return served.contacts === true
     default:
       return true
   }

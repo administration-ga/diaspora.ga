@@ -28,6 +28,7 @@ import enDoorVision from "./locales/en/door-vision.json"
 import enHubNotices from "./locales/en/hub-notices.json"
 import enHubEvents from "./locales/en/hub-events.json"
 import enNavigation from "./locales/en/navigation.json"
+import enThematicGroups from "./locales/en/thematic-groups.json"
 import enPageAdmin from "./locales/en/page-admin.json"
 import enPageSleep from "./locales/en/page-sleep.json"
 import enPageBrowsing from "./locales/en/page-browsing.json"
@@ -45,6 +46,7 @@ import enPageServiceFilters from "./locales/en/page-service-filters.json"
 import enPageReviews from "./locales/en/page-reviews.json"
 import enPages from "./locales/en/pages.json"
 import enServiceRequests from "./locales/en/service-requests.json"
+import enPageContacts from "./locales/en/page-contacts.json"
 import enServiceNotifications from "./locales/en/service-notifications.json"
 import enServiceReviews from "./locales/en/service-reviews.json"
 import enServices from "./locales/en/services.json"
@@ -94,6 +96,8 @@ import enAidOnTheWay from "./locales/en/aid-on-the-way.json"
 import enInstallableApp from "./locales/en/installable-app.json"
 import enNotificationsCenter from "./locales/en/notifications-center.json"
 import enIcomNotices from "./locales/en/icom-notices.json"
+import enPageTeamNotices from "./locales/en/page-team-notices.json"
+import enAssociationAnnouncements from "./locales/en/association-announcements.json"
 import enFeedRail from "./locales/en/feed-rail.json"
 import enMemberBrowse from "./locales/en/member-browse.json"
 import enSms from "./locales/en/sms.json"
@@ -121,6 +125,7 @@ import frDoorVision from "./locales/fr/door-vision.json"
 import frHubNotices from "./locales/fr/hub-notices.json"
 import frHubEvents from "./locales/fr/hub-events.json"
 import frNavigation from "./locales/fr/navigation.json"
+import frThematicGroups from "./locales/fr/thematic-groups.json"
 import frPageAdmin from "./locales/fr/page-admin.json"
 import frPageSleep from "./locales/fr/page-sleep.json"
 import frPageBrowsing from "./locales/fr/page-browsing.json"
@@ -138,6 +143,7 @@ import frPageServiceFilters from "./locales/fr/page-service-filters.json"
 import frPageReviews from "./locales/fr/page-reviews.json"
 import frPages from "./locales/fr/pages.json"
 import frServiceRequests from "./locales/fr/service-requests.json"
+import frPageContacts from "./locales/fr/page-contacts.json"
 import frServiceNotifications from "./locales/fr/service-notifications.json"
 import frServiceReviews from "./locales/fr/service-reviews.json"
 import frServices from "./locales/fr/services.json"
@@ -187,6 +193,8 @@ import frAidOnTheWay from "./locales/fr/aid-on-the-way.json"
 import frInstallableApp from "./locales/fr/installable-app.json"
 import frNotificationsCenter from "./locales/fr/notifications-center.json"
 import frIcomNotices from "./locales/fr/icom-notices.json"
+import frPageTeamNotices from "./locales/fr/page-team-notices.json"
+import frAssociationAnnouncements from "./locales/fr/association-announcements.json"
 import frFeedRail from "./locales/fr/feed-rail.json"
 import frMemberBrowse from "./locales/fr/member-browse.json"
 import frSms from "./locales/fr/sms.json"
@@ -219,6 +227,7 @@ export const LOCALE_PARTS = {
     "hub-notices": frHubNotices,
     "hub-events": frHubEvents,
     navigation: frNavigation,
+    "thematic-groups": frThematicGroups,
     "page-admin": frPageAdmin,
     "page-sleep": frPageSleep,
     "page-browsing": frPageBrowsing,
@@ -236,6 +245,7 @@ export const LOCALE_PARTS = {
     "page-reviews": frPageReviews,
     pages: frPages,
     "service-requests": frServiceRequests,
+    "page-contacts": frPageContacts,
     "service-notifications": frServiceNotifications,
     "service-reviews": frServiceReviews,
     services: frServices,
@@ -291,6 +301,10 @@ export const LOCALE_PARTS = {
     "installable-app": frInstallableApp,
     "notifications-center": frNotificationsCenter,
     "icom-notices": frIcomNotices,
+    // AS-10 du moteur : l’avis d’un changement de rôle dans l’équipe d’une page.
+    "page-team-notices": frPageTeamNotices,
+    // AS-09 du moteur : « Annoncer aux adhérents » et l’avis de l’annonce.
+    "association-announcements": frAssociationAnnouncements,
     // CH-816 (P2) : le rappel du parrainage en fin de rail du fil.
     "feed-rail": frFeedRail,
     // CH-816 (P3) : parcourir l’annuaire par pays, ville et confiance.
@@ -326,6 +340,7 @@ export const LOCALE_PARTS = {
     "hub-notices": enHubNotices,
     "hub-events": enHubEvents,
     navigation: enNavigation,
+    "thematic-groups": enThematicGroups,
     "page-admin": enPageAdmin,
     "page-sleep": enPageSleep,
     "page-browsing": enPageBrowsing,
@@ -343,6 +358,7 @@ export const LOCALE_PARTS = {
     "page-reviews": enPageReviews,
     pages: enPages,
     "service-requests": enServiceRequests,
+    "page-contacts": enPageContacts,
     "service-notifications": enServiceNotifications,
     "service-reviews": enServiceReviews,
     services: enServices,
@@ -397,6 +413,10 @@ export const LOCALE_PARTS = {
     "installable-app": enInstallableApp,
     "notifications-center": enNotificationsCenter,
     "icom-notices": enIcomNotices,
+    // AS-10 du moteur : l’avis d’un changement de rôle dans l’équipe d’une page.
+    "page-team-notices": enPageTeamNotices,
+    // AS-09 du moteur : « Annoncer aux adhérents » et l’avis de l’annonce.
+    "association-announcements": enAssociationAnnouncements,
     "feed-rail": enFeedRail,
     // CH-816 (P3) : parcourir l’annuaire par pays, ville et confiance.
     "member-browse": enMemberBrowse,

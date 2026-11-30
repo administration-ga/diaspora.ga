@@ -1,0 +1,25 @@
+{
+  "associationActivities": {
+    "announce": {
+      "title": "Annoncer aux adhérents",
+      "lead": "Votre annonce est publiée dans le groupe, et chaque adhérent entré dans le groupe en est prévenu dans sa cloche, sans le texte. Deux annonces par semaine au plus pour l’association.",
+      "body": "Votre annonce",
+      "hint": "Un message court : une date, un rendez-vous, une nouvelle de l’association.",
+      "submit": "Annoncer aux adhérents",
+      "sent": "Annonce publiée : les adhérents du groupe sont prévenus.",
+      "pending": "Votre annonce attend la relecture : les adhérents ne sont pas prévenus."
+    }
+  },
+  "bell": {
+    "openAssociationGroup": "Ouvrir le groupe",
+    "system": {
+      "association_announcement": "Une de vos associations a publié une annonce."
+    },
+    "announcement": {
+      "named": "{{page}} a publié une annonce pour ses adhérents."
+    }
+  },
+  "errors": {
+    "association_announcement_limit": "Deux annonces par semaine au plus pour l’association : la prochaine sera possible dans quelques jours."
+  }
+}

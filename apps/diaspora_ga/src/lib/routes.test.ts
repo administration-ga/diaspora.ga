@@ -58,6 +58,11 @@ describe("routes de l'arborescence — cinq destinations et espace personnel (DG
     expect(routes.communities()).toBe("/communautes")
   })
 
+  it("DS-09 : les groupes thématiques ont leur route, la page d'un groupe s'ouvre par l'adresse", () => {
+    expect(routes.groups()).toBe("/groupes")
+    expect(routes.groups("g 1")).toBe("/groupes?groupe=g%201")
+  })
+
   it("porte les filtres du catalogue dans l'adresse, sans valeur vide ni pays invalide", () => {
     expect(routes.services({})).toBe("/services")
     expect(routes.services({ q: "  coiffure ", country: "FR", city: " Paris ", category: "beaute", delivery: "onsite" })).toBe(

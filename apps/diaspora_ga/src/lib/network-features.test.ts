@@ -42,6 +42,7 @@ describe("adresses et fonctionnalités du réseau", () => {
     expect(featureOfPath(routes.associationGroup("amicale"))).toBe("groupsAndEvents")
     expect(featureOfPath(routes.associationEvent("amicale", "e-1"))).toBe("groupsAndEvents")
     expect(featureOfPath(routes.agenda())).toBe("groupsAndEvents")
+    expect(featureOfPath(routes.groups("groupe-1"))).toBe("groupsAndEvents")
     expect(featureOfPath(routes.services())).toBe("services")
     expect(featureOfPath(routes.serviceOffer("o-1"))).toBe("services")
     expect(featureOfPath(routes.myServiceRequests())).toBe("services")

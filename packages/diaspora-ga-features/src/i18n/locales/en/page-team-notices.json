@@ -1,0 +1,17 @@
+{
+  "bell": {
+    "openPageTeam": "See the team",
+    "system": {
+      "page_role_changed": "Your role in a page team has changed."
+    },
+    "pageRole": {
+      "changed": "Your role in the {{page}} team has changed.",
+      "changedBy": "{{actor}} changed your role in the {{page}} team.",
+      "now": {
+        "admin": "You now manage this page.",
+        "signatory": "You now publish on behalf of this page.",
+        "moderator": "You now moderate comments on this page."
+      }
+    }
+  }
+}

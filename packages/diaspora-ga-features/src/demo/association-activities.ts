@@ -139,6 +139,10 @@ function galleryMediaKey(media: readonly PublishMediaInput[]): string {
   return JSON.stringify(media.map(({ upload, altText }) => ({ ref: upload.ref, kind: upload.kind, mimeType: upload.mimeType, sizeBytes: upload.sizeBytes, width: upload.width, height: upload.height, durationMs: upload.durationMs, altText: altText.trim() })))
 }
 
+/** AS-09 : deux annonces aux adhérents par association, sur sept jours glissants (le seau du moteur). */
+const ANNOUNCEMENTS_PER_WINDOW = 2
+const ANNOUNCEMENT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000
+
 export function createDemoAssociationActivities(store: DemoStore, deps: DemoAssociationActivitiesDeps): { readonly groups: AssociationGroupsCapability; readonly events: AssociationEventsCapability } {
   const teams = deps.teams ?? demoPageAdminContext(store)
   const storage = deps.storage === undefined ? defaultStorage() : deps.storage
@@ -176,6 +180,7 @@ export function createDemoAssociationActivities(store: DemoStore, deps: DemoAsso
     return () => { listeners.delete(listener); subscriptions.forEach((unsubscribe) => unsubscribe()) }
   }
   const snapshot = () => `${store.getVersion()}:${version}:${teams.getVersion()}:${deps.associations.getVersion()}`
+
   const useSnapshot = () => useSyncExternalStore(subscribe, snapshot, () => "")
   const refusal = (write = false) => demoViewerRefusal(store.getState(), store.now(), write ? "publish" : "read_network")
   const viewerId = () => store.getState().session.personId as string
@@ -201,6 +206,26 @@ export function createDemoAssociationActivities(store: DemoStore, deps: DemoAsso
     if (role === "signatory") return "moderator"
     return deps.associations.membershipOf(group.pageId, me)?.role === "animator" ? "moderator" : "member"
   }
+  /** La publication d'un membre dans le groupe (texte seul) : celle du composeur, et celle d'une annonce (AS-09). */
+  async function publishGroupPost({ groupId, body, idempotencyKey }: { readonly groupId: string; readonly body: string; readonly idempotencyKey: string }): ReturnType<AssociationGroupsCapability["publish"]> {
+    const code = refusal(true)
+    if (code) return fail(code)
+    const data = current()
+    const group = data.groups.find((row) => row.id === groupId)
+    if (!group || group.closedAt !== null || groupRole(group) === null) return fail("not_found")
+    const replay = data.posts.find((row) => row.authorId === viewerId() && row.idempotencyKey === idempotencyKey)
+    // Une publication déjà retirée n'a plus d'état publiable à dire : seulement son identifiant.
+    if (replay) return { ok: true, value: { postId: replay.id, created: false, ...(replay.moderation === "removed" ? {} : { moderation: replay.moderation }) } }
+    const text = body.trim()
+    if (!text) return fail("post_empty")
+    if (text.length > PERSONAL_POST_MAX_LENGTH) return fail("post_too_long")
+    if (!idempotencyKey.trim() || idempotencyKey.length > 200) return fail("unknown")
+    const postId = `publication-association-demo-${data.sequence}`
+    commit({ ...data, sequence: data.sequence + 1, posts: [...data.posts, { id: postId, groupId, authorId: viewerId(), body: text, idempotencyKey, moderation: "pending_review", createdAt: store.now(), removedAt: null }] })
+    return { ok: true, value: { postId, created: true, moderation: "pending_review" } }
+  }
+  /** AS-09 : les annonces de chaque association (page), dans ce navigateur, pour tenir le plafond hebdomadaire. */
+  const announcedAt = new Map<string, readonly number[]>()
   function groupView(group: GroupRow): AssociationGroupView {
     const role = groupRole(group)
     const active = group.closedAt === null
@@ -754,22 +779,35 @@ export function createDemoAssociationActivities(store: DemoStore, deps: DemoAsso
         commit({ ...data, groups: data.groups.map((row) => row.id === groupId ? { ...row, closedAt: null } : row) })
         return OK
       },
-      async publish({ groupId, body, idempotencyKey }) {
-        const code = refusal(true)
-        if (code) return fail(code)
-        const data = current()
-        const group = data.groups.find((row) => row.id === groupId)
-        if (!group || group.closedAt !== null || groupRole(group) === null) return fail("not_found")
-        const replay = data.posts.find((row) => row.authorId === viewerId() && row.idempotencyKey === idempotencyKey)
-        // Une publication déjà retirée n'a plus d'état publiable à dire : seulement son identifiant.
-        if (replay) return { ok: true, value: { postId: replay.id, created: false, ...(replay.moderation === "removed" ? {} : { moderation: replay.moderation }) } }
-        const text = body.trim()
-        if (!text) return fail("post_empty")
-        if (text.length > PERSONAL_POST_MAX_LENGTH) return fail("post_too_long")
-        if (!idempotencyKey.trim() || idempotencyKey.length > 200) return fail("unknown")
-        const postId = `publication-association-demo-${data.sequence}`
-        commit({ ...data, sequence: data.sequence + 1, posts: [...data.posts, { id: postId, groupId, authorId: viewerId(), body: text, idempotencyKey, moderation: "pending_review", createdAt: store.now(), removedAt: null }] })
-        return { ok: true, value: { postId, created: true, moderation: "pending_review" } }
+      publish: publishGroupPost,
+      // AS-09 : l'annonce fictive suit la publication du groupe — elle attend la modération, qu'aucun
+      // faux modérateur n'approuve ici : publiée sans prévenir personne, l'écran le dit. Le plafond
+      // (deux annonces par semaine et par association) est tenu dans ce navigateur.
+      announcements: {
+        useStanding(groupId) {
+          const tick = useSnapshot()
+          return useMemo<Loadable<{ readonly canAnnounce: boolean }>>(() => {
+            if (tick === "") return LOADING
+            const group = current().groups.find((row) => row.id === groupId)
+            return ready({ canAnnounce: refusal(true) === null && group !== undefined && group.closedAt === null && pageRole(group.pageId) !== null && groupRole(group) !== null })
+          }, [tick, groupId])
+        },
+        async announce({ groupId, body, idempotencyKey }) {
+          const code = refusal(true)
+          if (code) return fail(code)
+          const group = current().groups.find((row) => row.id === groupId)
+          if (!group || group.closedAt !== null || pageRole(group.pageId) === null || groupRole(group) === null) return fail("not_found")
+          const replay = current().posts.find((row) => row.authorId === viewerId() && row.idempotencyKey === idempotencyKey)
+          if (!replay) {
+            const since = store.now() - ANNOUNCEMENT_WINDOW_MS
+            if ((announcedAt.get(group.pageId) ?? []).filter((at) => at > since).length >= ANNOUNCEMENTS_PER_WINDOW) return fail("association_announcement_limit")
+          }
+          const published = await publishGroupPost({ groupId, body, idempotencyKey })
+          if (!published.ok) return published
+          if (published.value.created) announcedAt.set(group.pageId, [...(announcedAt.get(group.pageId) ?? []), store.now()])
+          const moderation = published.value.moderation === "published" ? "published" : "pending_review"
+          return { ok: true, value: { postId: published.value.postId, created: published.value.created, moderation, announced: false } }
+        },
       },
       async removePost({ groupId, postId }) {
         const code = refusal()
