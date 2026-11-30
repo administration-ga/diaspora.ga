@@ -4,9 +4,9 @@ import { isCommunityRule, LEGAL_TEXTS, type CommunityRule, type LegalTextEdition
 import { cn, FloatingNotice, ViewPane } from "@diaspora-ga/features"
 import { reportReasonsOfRule } from "@diaspora-ga/features/data"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
-import { ArrowLeftIcon, ArrowRightIcon, FilePenLineIcon, ScaleIcon } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, BookOpenTextIcon, FilePenLineIcon, ScaleIcon } from "lucide-react"
 import NextLink from "next/link"
-import { useEffect, useRef, useSyncExternalStore, type MouseEvent } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react"
 
 import { parseLegalBody } from "@/lib/legal-body"
 import { LEGAL_SECTION_LINKS, legalSectionAnchor, legalSummaryAnchor } from "@/lib/legal-texts"
@@ -67,7 +67,9 @@ export function LegalReader(props: LegalReaderProps) {
   const active = props.active !== null && sections.includes(props.active) ? props.active : null
   // Le registre du domaine donne au moins une rubrique à chaque texte (test du domaine).
   const shown = active ?? sections[0] ?? ""
-  const view = active === null ? "summary" : "section"
+  // CH-832 lot 4 : « Lire tout le texte à la suite » — toutes les rubriques, l'une après l'autre, dans le volet du texte.
+  const [continuous, setContinuous] = useState(false)
+  const view = continuous ? "continuous" : active === null ? "summary" : "section"
   const position = sections.indexOf(shown)
   const previous = position > 0 ? sections[position - 1] : undefined
   const next = position >= 0 && position < sections.length - 1 ? sections[position + 1] : undefined
@@ -119,7 +121,7 @@ export function LegalReader(props: LegalReaderProps) {
           className={cn(
             "flex shrink-0 flex-col gap-1 bg-muted px-2 py-3 print:hidden",
             // Après l'hydratation, à l'étroit : un niveau à la fois. Avant : le sommaire, borné, puis le texte.
-            hydrated ? (view === "section" ? "@max-2xl/reader:hidden" : "tall:flex-1") : "@max-2xl/reader:tall:max-h-[40%]",
+            hydrated ? (view === "section" || view === "continuous" ? "@max-2xl/reader:hidden" : "tall:flex-1") : "@max-2xl/reader:tall:max-h-[40%]",
           )}
         >
           <p className="px-2 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("legal.summary")}</p>
@@ -141,6 +143,16 @@ export function LegalReader(props: LegalReaderProps) {
               </li>
             ))}
           </ol>
+          {hydrated && !continuous ? (
+            <button
+              type="button"
+              onClick={() => setContinuous(true)}
+              className="mt-2 inline-flex min-h-11 items-center gap-2 self-start rounded-lg px-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:shadow-focus"
+            >
+              <BookOpenTextIcon aria-hidden className="size-4" />
+              {t("legal.readAll")}
+            </button>
+          ) : null}
         </ViewPane>
 
         <ViewPane
@@ -149,6 +161,16 @@ export function LegalReader(props: LegalReaderProps) {
           // Une adresse ou un courriel du texte se coupe plutôt que d'élargir la page (320 px).
           className={cn("flex flex-col gap-6 px-1 pb-2 wrap-break-word tall:flex-1", hydrated && view === "summary" && "@max-2xl/reader:hidden")}
         >
+          {continuous ? (
+            <button
+              type="button"
+              onClick={() => setContinuous(false)}
+              className="inline-flex min-h-11 items-center gap-2 self-start rounded-lg text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:shadow-focus"
+            >
+              <ArrowLeftIcon aria-hidden className="size-4" />
+              {t("legal.readBySection")}
+            </button>
+          ) : null}
           {sections.map((section, index) => {
             const link = LEGAL_SECTION_LINKS[props.kind][section]
             const rule = props.kind === "community" && isCommunityRule(section) ? section : null
@@ -158,7 +180,7 @@ export function LegalReader(props: LegalReaderProps) {
                 id={legalSectionAnchor(props.kind, section)}
                 data-section={section}
                 // Jamais l'attribut `hidden` : la rubrique reste dans le document, la recherche et l'impression.
-                data-inactive={hydrated && section !== shown ? "" : undefined}
+                data-inactive={hydrated && !continuous && section !== shown ? "" : undefined}
                 className="flex scroll-mt-4 flex-col gap-3 data-[inactive]:hidden print:data-[inactive]:flex"
               >
                 <Heading data-section-heading="" tabIndex={-1} className="font-display text-xl font-bold outline-none focus-visible:shadow-none">
@@ -179,7 +201,7 @@ export function LegalReader(props: LegalReaderProps) {
               </section>
             )
           })}
-          {hydrated ? (
+          {hydrated && !continuous ? (
             <nav aria-label={t("legal.pager")} className="grid grid-cols-2 gap-3 border-t border-border pt-4 print:hidden">
               {previous === undefined ? null : (
                 <PagerLink

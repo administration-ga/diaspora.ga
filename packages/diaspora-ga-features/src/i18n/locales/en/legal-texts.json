@@ -3,6 +3,8 @@
     "edition": "Version {{version}}, {{date}}",
     "sectionNumber": "{{number}}.",
     "summary": "Contents",
+    "readAll": "Read the whole text",
+    "readBySection": "Back to the contents",
     "pager": "Previous and next sections",
     "previous": "Previous",
     "next": "Next",

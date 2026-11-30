@@ -22,6 +22,7 @@ import { ArrowRightIcon, InfoIcon } from "lucide-react"
 import NextLink from "next/link"
 
 import { routes } from "@/lib/routes"
+import { LegalTextLink } from "./legal-text-link"
 
 /**
  * Les compteurs du hub se montrent-ils ? Ceux de la démonstration, toujours
@@ -81,10 +82,10 @@ export function HubAbout(props: { readonly open: boolean; readonly countryLabel:
               </dd>
             </div>
           </dl>
-          <NextLink href={routes.communityRules()} className={LINK_CLASS}>
+          <LegalTextLink kind="community" className={LINK_CLASS}>
             {t("hubAbout.rulesLink")}
             <ArrowRightIcon aria-hidden className="size-4" />
-          </NextLink>
+          </LegalTextLink>
         </div>
       </details>
     </Card>
