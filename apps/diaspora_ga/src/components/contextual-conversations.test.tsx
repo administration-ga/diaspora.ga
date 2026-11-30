@@ -148,5 +148,9 @@ describe("injection dans la messagerie du moteur (CC-6)", () => {
     expect(contextualObjectHref({ kind: "diasporaMentoring", id: "m-1" }, null)).toBe(routes.myMentoring())
     expect(contextualObjectHref({ kind: "diasporaJobApplication", id: "c-1" }, "requester")).toBe(routes.myApplications())
     expect(contextualObjectHref({ kind: "diasporaJobApplication", id: "c-1" }, "responder")).toBe(routes.myActivity("emplois"))
+    // IM-06 : la prise de contact se gère dans « Mes pages » pour l'équipe, se relit dans l'annuaire pour qui a écrit.
+    expect(contextualObjectHref({ kind: "diasporaPageContact", id: "pc-1" }, "responder")).toBe(routes.myActivity("pages"))
+    expect(contextualObjectHref({ kind: "diasporaPageContact", id: "pc-1" }, "requester")).toBe(routes.pages())
+    expect(contextualObjectHref({ kind: "professionalCollaboration", id: "pro-1" }, "requester")).toBeNull()
   })
 })

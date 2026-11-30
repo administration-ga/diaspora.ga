@@ -93,13 +93,16 @@ function PageContactsList(props: { readonly capability: PageContactsCapability; 
           <ul className="flex flex-col gap-3">
             {contacts.data.items.map((contact) => <li key={contact.id}><PageContactCard capability={props.capability} contact={contact} /></li>)}
           </ul>
-          {contacts.data.continueCursor !== null ? (
-            <Button variant="outline" className="self-start" onClick={() => setCursor(contacts.data?.continueCursor ?? null)}>{t("pageContacts.team.more")}</Button>
-          ) : null}
+          {contacts.data.continueCursor !== null ? <MoreButton cursor={contacts.data.continueCursor} onMore={setCursor} /> : null}
         </>
       )}
     </section>
   )
+}
+
+function MoreButton(props: { readonly cursor: string; readonly onMore: (cursor: string) => void }) {
+  const { t } = useDiasporaGaT()
+  return <Button variant="outline" className="self-start" onClick={() => props.onMore(props.cursor)}>{t("pageContacts.team.more")}</Button>
 }
 
 function PageContactCard(props: { readonly capability: PageContactsCapability; readonly contact: PageContactView }) {
