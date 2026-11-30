@@ -35,7 +35,7 @@ function PageCardFrame(props: { page: PageView; kindLabel: ReactNode; className?
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold leading-snug text-foreground">{page.name}</h3>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-[var(--radius-xs)] bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+            <span className="rounded-badge bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
               {props.kindLabel}
             </span>
             {page.badge !== "community" ? <TrustBadge badge={page.badge} /> : null}

@@ -10,7 +10,8 @@ import { productSources } from "./sources"
  *
  * carte 24 (`rounded-card`) · champ 14 (`rounded-field`) · page 12 (`rounded-page`) · média 16
  * (`rounded-media`) · badge 6 (`rounded-badge`) · barre basse du téléphone 28 (`rounded-dock`) ·
- * puce 10 (`rounded-chip`) et Créer 18 (`rounded-fab`), décidés le 30/11 (« comme la charte »).
+ * puce 10 (`rounded-chip`) et Créer 18 (`rounded-fab`), décidés le 30/11 (« comme la charte ») ; petites
+ * étiquettes de 11 px des cartes à l'angle des badges, décidé le 30/11 (« Badge, 6 px »).
  */
 const sources = productSources([".ts", ".tsx"]).filter((file) => !/\.test\.tsx?$/.test(file.path))
 const read = (path: string) => {
@@ -62,6 +63,16 @@ describe("angles de la charte v4 — usage dans les primitives", () => {
     for (const path of ["apps/diaspora_ga/src/components/job-parts.tsx", "apps/diaspora_ga/src/components/arrival-kit-parts.tsx", "apps/diaspora_ga/src/components/mutual-aid-parts.tsx", "packages/diaspora-ga-features/src/components/cards/community-cards.tsx"]) {
       expect(read(path), path).toMatch(/const chip(Class)? = "[^"]*\brounded-chip\b/)
     }
+  })
+
+  it("les petites étiquettes de 11 px des cartes lisent l'angle des badges (6), décision du propriétaire du 30/11 (« Badge, 6 px »)", () => {
+    const offenders = sources.flatMap((file) =>
+      file.text.split("\n").map((line, index) => ({ line, at: `${file.path}:${index + 1}` }))
+        .filter(({ line }) => line.includes("text-[11px]") && line.includes("rounded-[var(--radius-xs)]")),
+    ).map(({ at }) => at)
+    expect(offenders).toEqual([])
+    const event = read("packages/diaspora-ga-features/src/components/cards/event-card.tsx")
+    expect(event.match(/rounded-badge/g)?.length ?? 0).toBeGreaterThanOrEqual(3)
   })
 
   // La case à cocher (4 px) et l'échantillon de la page charte gardent leur angle propre : hors du motif des champs.

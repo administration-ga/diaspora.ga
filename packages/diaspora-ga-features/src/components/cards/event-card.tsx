@@ -45,16 +45,16 @@ export function EventCard(props: {
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-[var(--radius-xs)] bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+          <span className="rounded-badge bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
             {t(`event.category.${event.category}`)}
           </span>
           {full ? (
-            <span className="rounded-[var(--radius-xs)] bg-rejected px-1.5 py-0.5 text-[11px] font-semibold text-rejected-foreground">
+            <span className="rounded-badge bg-rejected px-1.5 py-0.5 text-[11px] font-semibold text-rejected-foreground">
               {t("event.full")}
             </span>
           ) : null}
           {past ? (
-            <span className="rounded-[var(--radius-xs)] bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+            <span className="rounded-badge bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
               {t("event.past")}
             </span>
           ) : null}

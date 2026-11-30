@@ -424,7 +424,7 @@ export function CharteScreen() {
                       <td className="px-4 py-2.5 text-right font-mono tabular-nums">{ratio === null ? "—" : `${ratioFormat.format(ratio)}:1`}</td>
                       <td className="px-4 py-2.5">
                         {level ? (
-                          <span className={cn("inline-flex rounded-[var(--radius-xs)] px-1.5 py-0.5 text-[11px] font-semibold", level.className)}>{t(level.label)}</span>
+                          <span className={cn("inline-flex rounded-badge px-1.5 py-0.5 text-[11px] font-semibold", level.className)}>{t(level.label)}</span>
                         ) : null}
                       </td>
                     </tr>

@@ -163,7 +163,7 @@ export function MentorCard(props: { mentor: MentorView; className?: string }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <h3 className="font-semibold">{mentor.shortName}</h3>
-            <span className="inline-flex h-6 items-center gap-1 rounded-[var(--radius-xs)] bg-verified px-2 text-[11px] font-semibold text-verified-foreground">
+            <span className="inline-flex h-6 items-center gap-1 rounded-badge bg-verified px-2 text-[11px] font-semibold text-verified-foreground">
               <HandHeartIcon className="size-3.5" aria-hidden />
               {t("mentor.badge")}
             </span>
