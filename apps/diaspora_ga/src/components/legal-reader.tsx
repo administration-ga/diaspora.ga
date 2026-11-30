@@ -124,7 +124,7 @@ export function LegalReader(props: LegalReaderProps) {
             hydrated ? (view === "section" || view === "continuous" ? "@max-2xl/reader:hidden" : "tall:flex-1") : "@max-2xl/reader:tall:max-h-[40%]",
           )}
         >
-          <p className="px-2 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("legal.summary")}</p>
+          <p className="px-2 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-muted-foreground">{t("legal.summary")}</p>
           <ol className="flex flex-col gap-0.5">
             {sections.map((section, index) => (
               <li key={section}>
@@ -183,8 +183,8 @@ export function LegalReader(props: LegalReaderProps) {
                 data-inactive={hydrated && !continuous && section !== shown ? "" : undefined}
                 className="flex scroll-mt-4 flex-col gap-3 data-[inactive]:hidden print:data-[inactive]:flex"
               >
-                <Heading data-section-heading="" tabIndex={-1} className="font-display text-xl font-bold outline-none focus-visible:shadow-none">
-                  <span className="font-mono text-base font-semibold text-muted-foreground">{t("legal.sectionNumber", { number: index + 1 })}</span>{" "}
+                <Heading data-section-heading="" tabIndex={-1} className="text-xl font-bold outline-none focus-visible:shadow-none">
+                  <span className="font-mono text-base font-medium text-muted-foreground">{t("legal.sectionNumber", { number: index + 1 })}</span>{" "}
                   {t(`${base}.${section}.title`)}
                 </Heading>
                 <SectionBody body={t(`${base}.${section}.body`)} />

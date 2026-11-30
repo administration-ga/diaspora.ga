@@ -49,7 +49,7 @@ function GalleryReader(props: GalleryProps & { readonly member: MembershipView }
   const canPublish = canManage && state.canPublish
   const audienceLabel = t(state.audience === "association" ? "eventGallery.associationAudience" : "eventGallery.networkAudience")
   return <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3 rounded-lg border border-border p-4">
-    <h2 id={id} className="font-display text-xl font-bold">{t("eventGallery.title")}</h2>
+    <h2 id={id} className="text-xl font-bold">{t("eventGallery.title")}</h2>
     <p className="text-sm text-muted-foreground">{t("eventGallery.lead")}</p>
     {props.capability.mode === "demonstration" ? <p className="rounded-lg bg-muted p-3 text-sm">{t("eventGallery.demo")}</p> : null}
     {!available ? <>

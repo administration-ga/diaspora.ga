@@ -78,7 +78,8 @@
   --radius-field: var(--esp-field-radius);
   --radius-media: var(--esp-media-radius);
   --radius-fab: var(--esp-fab-radius);
-  /* Cartes flottantes, carte du rail, options en tuile : 18 px, comme Créer. */
+  /* Ce qui flotte ou se choisit en tuile prend l'angle de Créer, 18 px (D8, 30/11/2026) :
+     la carte flottante (`FloatingNotice`), le menu Créer et l'option en tuile (`RadioCard`). */
   --radius-float: var(--esp-fab-radius);
   --radius-card: var(--ui2-card-radius);
   --radius-dock: var(--esp-mobilebar-radius);
@@ -127,13 +128,13 @@
   --color-avatar-6: var(--esp-ava-6);
 
   /* Reliefs nommés de la charte : seul ce qui flotte porte une ombre (la carte
-     n'en a plus : `shadow-card` est transparent dans les deux thèmes). */
+     n'en a plus : `shadow-card` est transparent dans les deux thèmes). Créer, posé
+     dans l'en-tête ou le rail, ne flotte plus, et le curseur d'un sélecteur est
+     la carte posée sur le creux : ni l'un ni l'autre n'a d'ombre (D9, D10). */
   --shadow-card: var(--esp-shadow-card);
   --shadow-card-hover: var(--esp-shadow-card-hover);
   --shadow-float: var(--esp-shadow-float);
-  --shadow-fab: var(--esp-fab-shadow);
   --shadow-sheet: var(--dg-shadow-sheet);
-  --shadow-thumb: var(--dg-shadow-thumb);
   --shadow-focus: var(--shadow-focus);
 
   /* Mouvement */
@@ -156,16 +157,19 @@
     text-wrap: balance;
   }
 
-  /* Titres de la maquette : les grands titres (h1, h2) en Familjen Grotesk 700,
-     comme la base du moteur ; les intertitres (h3 et au-delà) en Inter 700. Un
-     intertitre qui doit rester en display le demande (`font-display`). */
-  :is([data-charte="diaspora-ga"], [data-charte="diaspora-ga-gaboma"]) :is(h3, h4, h5, h6) {
+  /* Un seul titre display par écran (D1, 30/11/2026) : le titre de l'écran (h1) en
+     Familjen Grotesk 700, comme la base du moteur ; les intertitres (h2 et au-delà)
+     en Inter 700. L'écart reste borné au nœud DIASPORA.GA : la base du moteur, que
+     lisent les autres réseaux, garde h1 et h2 en display. */
+  :is([data-charte="diaspora-ga"], [data-charte="diaspora-ga-gaboma"]) :is(h2, h3, h4, h5, h6) {
     font-family: var(--font-sans);
     font-weight: 700;
     letter-spacing: -0.005em;
   }
 
-  /* Focus : l'anneau de la charte (3 px, `--shadow-focus`), jamais le contour du navigateur. */
+  /* Focus : l'anneau de la charte (`--shadow-focus` : un liseré de la couleur du fond de 2 px,
+     puis un anneau de 2 px à l'encre bleue), jamais le contour du navigateur. Il apparaît
+     d'un coup : aucune animation sur une action au clavier (D6). */
   :is([data-charte="diaspora-ga"], [data-charte="diaspora-ga-gaboma"]) :focus-visible {
     outline: none;
     box-shadow: var(--shadow-focus);

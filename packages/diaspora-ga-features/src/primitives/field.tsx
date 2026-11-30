@@ -5,10 +5,11 @@ import { cn } from "../lib/cn"
 
 /**
  * Champs de formulaire. Le contour (`--input`) tient 3:1 sur la carte dans
- * les deux thèmes (WCAG 1.4.11) ; le focus est l'anneau de la charte.
+ * les deux thèmes (WCAG 1.4.11) ; le focus est l'anneau de la charte, qui
+ * apparaît d'un coup : aucune animation sur une action au clavier (D6).
  */
 const controlBase =
-  "w-full rounded-field border border-input bg-card px-3 text-[15px] text-foreground placeholder:text-[var(--ink-500)] transition-[box-shadow,border-color] duration-fast ease-charte focus-visible:border-ring focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-55 aria-invalid:border-destructive"
+  "w-full rounded-field border border-input bg-card px-3 text-[15px] text-foreground placeholder:text-[var(--ink-500)] focus-visible:border-ring focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-55 aria-invalid:border-destructive"
 
 export function Input({ className, type = "text", ...props }: ComponentProps<"input">) {
   return <input data-slot="input" type={type} className={cn(controlBase, "h-11", className)} {...props} />

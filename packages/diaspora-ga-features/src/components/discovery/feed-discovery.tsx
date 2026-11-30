@@ -435,7 +435,7 @@ function DiscoverySession(props: FeedDiscoveryProps & { readonly positionKey: st
             {state.pending.length > 0 ? (
               <>
                 {" "}
-                <span aria-hidden className="rounded-full bg-primary px-1.5 font-mono text-[11px] font-semibold tabular-nums text-primary-foreground">{state.pending.length}</span>
+                <span aria-hidden className="rounded-full bg-primary px-1.5 font-mono text-[11px] font-medium tabular-nums text-primary-foreground">{state.pending.length}</span>
                 <span className="sr-only">{t("discovery.refresh.pending", { count: state.pending.length })}</span>
               </>
             ) : null}

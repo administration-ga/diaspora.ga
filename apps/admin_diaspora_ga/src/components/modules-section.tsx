@@ -141,7 +141,7 @@ function ModuleList(props: {
   const id = useId()
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4">
-      <h2 id={id} className="font-display text-xl font-bold">
+      <h2 id={id} className="text-xl font-bold">
         {t("modules.listTitle")}
       </h2>
       <ul className="grid min-w-0 gap-4 min-[1024px]:grid-cols-2">
@@ -223,7 +223,7 @@ function ModuleCard(props: { row: FeatureState; state: ModuleCardState; block: T
     <li className="min-w-0">
       <article aria-labelledby={titleId} className="flex h-full min-w-0 flex-col gap-4 rounded-xl bg-card p-5 text-card-foreground shadow-card">
         <header className="flex min-w-0 flex-wrap items-start justify-between gap-2">
-          <h3 id={titleId} className="min-w-0 break-words font-display text-lg font-bold">
+          <h3 id={titleId} className="min-w-0 break-words text-lg font-bold">
             {moduleName(row.feature)}
           </h3>
           <StateBadge state={props.state} />
@@ -300,7 +300,7 @@ function CodeSwitches() {
   const id = useId()
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className="font-display text-xl font-bold">
+      <h2 id={id} className="text-xl font-bold">
         {t("modules.code.title")}
       </h2>
       <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t("modules.code.lead")}</p>

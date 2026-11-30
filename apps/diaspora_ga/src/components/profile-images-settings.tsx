@@ -18,7 +18,7 @@ export function ProfileImagesSettings(props: { membership: MembershipView }) {
     <section id="images" aria-labelledby="images-titre" className="scroll-mt-20">
       <Card className="flex flex-col gap-4 p-5">
         <div>
-          <h2 id="images-titre" className="font-display text-xl font-bold">{t("profile.images.title")}</h2>
+          <h2 id="images-titre" className="text-xl font-bold">{t("profile.images.title")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">{t("profile.images.shared")}</p>
         </div>
         {props.membership.canPublish ? (

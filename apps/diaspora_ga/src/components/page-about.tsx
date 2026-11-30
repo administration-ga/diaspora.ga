@@ -33,7 +33,7 @@ export function PageAbout(props: { readonly page: PageView; readonly canEdit: bo
     <section aria-labelledby={titleId} className="min-w-0">
       <Card className="flex min-w-0 flex-col gap-5 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h2 id={titleId} className="font-display text-xl font-bold">{t("pagePresentation.about.title")}</h2>
+          <h2 id={titleId} className="text-xl font-bold">{t("pagePresentation.about.title")}</h2>
           {props.canEdit ? (
             <Button asChild variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal py-2 text-left">
               <NextLink href={routes.pageManage(page.handle, "identite")}>

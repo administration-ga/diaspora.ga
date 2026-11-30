@@ -49,7 +49,7 @@ export function DeviceNotificationsSettings({ membership }: { membership: Member
     <section id="notifications-appareil" aria-labelledby={titleId} className="scroll-mt-20">
       <Card className="flex min-w-0 flex-col gap-4 p-5">
         <div>
-          <h2 id={titleId} className="font-display text-xl font-bold">{t("settings.deviceNotifications.title")}</h2>
+          <h2 id={titleId} className="text-xl font-bold">{t("settings.deviceNotifications.title")}</h2>
           <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{t("settings.deviceNotifications.lead")}</p>
         </div>
         {demo ? <p className="rounded-lg bg-muted px-3 py-2 text-[13px] leading-snug">{t("settings.deviceNotifications.demoNotice")}</p> : null}

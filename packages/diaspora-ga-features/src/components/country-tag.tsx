@@ -14,6 +14,9 @@ import { countryName } from "../lib/countries"
  *
  * Accessibilité : le code ISO est décoratif (`aria-hidden`), le nom complet du
  * pays est annoncé ; la couleur ne porte aucune information.
+ *
+ * Graisse des codes (D4, 30/11/2026) : DM Mono 500 (`font-medium`), la plus forte
+ * que le moteur embarque ; un `font-semibold` ferait fabriquer le gras au navigateur.
  */
 const TAG_SHAPE =
   "[clip-path:polygon(9px_0,100%_0,100%_100%,9px_100%,0_50%)] rounded-r-[var(--radius-sm)]"
@@ -46,7 +49,7 @@ export function CountryTag(props: {
       )}
     >
       <Eyelet />
-      <span aria-hidden className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-tag-code">
+      <span aria-hidden className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-tag-code">
         {props.country}
       </span>
       {/* Sans ville, le nom s'affiche et s'annonce une seule fois ; avec une ville, le nom du pays reste annoncé et la ville s'affiche. */}
@@ -103,7 +106,7 @@ export function CountryMonument(props: { country: CountryCode; className?: strin
       aria-hidden
       data-slot="country-monument"
       className={cn(
-        "block font-mono text-[64px] font-semibold leading-[0.85] tracking-[-0.04em] text-monument md:text-[96px]",
+        "block font-mono text-[64px] font-medium leading-[0.85] tracking-[-0.04em] text-monument md:text-[96px]",
         props.className,
       )}
     >

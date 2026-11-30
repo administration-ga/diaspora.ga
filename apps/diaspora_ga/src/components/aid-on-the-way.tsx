@@ -74,7 +74,7 @@ function PageMissions(props: { readonly capability: MutualAidCapability; readonl
   if (missions.status !== "ready" || missions.data.length === 0) return null
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
-      <h2 id={id} className="font-display text-xl font-bold">{t("aidOnTheWay.page.title")}</h2>
+      <h2 id={id} className="text-xl font-bold">{t("aidOnTheWay.page.title")}</h2>
       <p className="text-sm text-muted-foreground">{t("aidOnTheWay.page.lead")}</p>
       <ul className="flex min-w-0 flex-col gap-3">
         {missions.data.map((mission) => <li key={mission.id} className="min-w-0"><MissionLine mission={mission} now={now} showPage={false} /></li>)}
@@ -137,7 +137,7 @@ function HubMutualAid(props: { readonly capability: MutualAidCapability; readonl
   if (questions.status !== "ready" || questions.data.items.length === 0) return null
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3 rounded-2xl bg-card p-5 shadow-card">
-      <h2 id={id} className="flex items-center gap-2 font-display text-xl font-bold">
+      <h2 id={id} className="flex items-center gap-2 text-xl font-bold">
         <HandHeartIcon aria-hidden className="size-5" />
         {t("aidOnTheWay.hub.title", { country: props.countryLabel })}
       </h2>

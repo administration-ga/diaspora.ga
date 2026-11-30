@@ -57,7 +57,7 @@ function GroupEntry(props: { readonly pageId: string; readonly handle: string; r
   if (query.status === "error") return <Card role="alert" className="p-4">{t(`errors.${query.code}`)}</Card>
   return (
     <Card className="flex flex-col gap-3 p-4">
-      <h2 className="font-display text-xl font-bold">{t("associationActivities.group.title")}</h2>
+      <h2 className="text-xl font-bold">{t("associationActivities.group.title")}</h2>
       <p className="text-sm text-muted-foreground">{t("associationActivities.group.lead")}</p>
       {query.data ? <Button asChild className="self-start"><NextLink href={routes.associationGroup(props.handle)}>{t("associationActivities.group.open")}</NextLink></Button> : (
         <>

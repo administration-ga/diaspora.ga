@@ -102,7 +102,7 @@ export function CountrySwitch(props: {
           selected && "bg-[var(--primary-50)]",
         )}
       >
-        <span aria-hidden className="w-7 font-mono text-xs font-semibold tracking-[0.06em] text-tag-code">
+        <span aria-hidden className="w-7 font-mono text-xs font-medium tracking-[0.06em] text-tag-code">
           {option.code}
         </span>
         <span className="min-w-0 flex-1 truncate">{option.name}</span>
@@ -127,13 +127,13 @@ export function CountrySwitch(props: {
             aria-invalid={props.invalid || undefined}
             aria-describedby={props.describedBy}
             className={cn(
-              "inline-flex h-11 w-full items-center gap-3 rounded-md bg-muted px-3 text-left text-[15px] transition-[box-shadow,border-color] duration-fast ease-charte hover:bg-muted focus-visible:border-ring focus-visible:shadow-focus aria-invalid:border-destructive",
+              "inline-flex h-11 w-full items-center gap-3 rounded-md bg-muted px-3 text-left text-[15px] hover:bg-muted focus-visible:border-ring focus-visible:shadow-focus aria-invalid:border-destructive",
               props.className,
             )}
           >
             {props.value ? (
               <>
-                <span aria-hidden className="font-mono text-xs font-semibold tracking-[0.06em] text-tag-code">
+                <span aria-hidden className="font-mono text-xs font-medium tracking-[0.06em] text-tag-code">
                   {props.value}
                 </span>
                 <span className="min-w-0 flex-1 truncate">{countryName(props.value, locale)}</span>

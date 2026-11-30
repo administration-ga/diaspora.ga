@@ -57,7 +57,7 @@ function CountryCard(props: { readonly row: CountryRow }) {
     <li className="flex min-w-0">
       <Card className="flex w-full min-w-0 flex-col gap-3 p-4">
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-          <h2 className="flex min-w-0 items-center gap-2 font-display text-lg font-bold">
+          <h2 className="flex min-w-0 items-center gap-2 text-lg font-bold">
             {isResidenceCountry(row.country) ? <CountryTag country={row.country} /> : <span className="break-words">{name}</span>}
           </h2>
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">

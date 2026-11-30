@@ -18,8 +18,9 @@ import { cn } from "../lib/cn"
 const trackClass =
   "flex w-full gap-1 overflow-x-auto rounded-[var(--esp-r-chrome)] bg-[var(--esp-neutral-chip)] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 const tabClass =
-  "inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-[var(--esp-r-chrome)] px-4 text-sm font-medium text-muted-foreground transition-[background-color,color,box-shadow] duration-base ease-charte hover:text-foreground focus-visible:shadow-focus"
-// Le curseur est la surface la plus claire de la piste, dans les deux thèmes (v3.2).
+  "inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-[var(--esp-r-chrome)] px-4 text-sm font-medium text-muted-foreground transition-colors duration-base ease-charte hover:text-foreground focus-visible:shadow-focus"
+// Piste et curseur en pilule (D14). Le curseur est la carte posée sur le creux de la piste (en
+// sombre, plus sombre qu'elle), sans ombre (D10) ; l'anneau de focus apparaît d'un coup (D6).
 const activeClass = "bg-thumb text-[var(--primary-700)] shadow-card"
 
 export interface FolderNavItem {

@@ -75,7 +75,7 @@ export function PageSleepSection(props: { readonly management: PageManagement; r
   }
   return (
     <section aria-labelledby="mettre-en-sommeil" className="flex flex-col items-start gap-3">
-      <h2 id="mettre-en-sommeil" className="flex items-center gap-2 font-display text-xl font-bold">
+      <h2 id="mettre-en-sommeil" className="flex items-center gap-2 text-xl font-bold">
         <MoonIcon aria-hidden className="size-5 shrink-0" />
         {t("pageSleep.section.title")}
       </h2>
@@ -217,7 +217,7 @@ function SleepingPagesList(props: { readonly management: PageManagement }) {
   return (
     <section aria-labelledby="mes-pages-en-sommeil" className="flex flex-col gap-3">
       <div>
-        <h2 id="mes-pages-en-sommeil" className="flex items-center gap-2 font-display text-xl font-bold">
+        <h2 id="mes-pages-en-sommeil" className="flex items-center gap-2 text-xl font-bold">
           <MoonIcon aria-hidden className="size-5 shrink-0" />
           {t("pageSleep.myPages.title")}
         </h2>

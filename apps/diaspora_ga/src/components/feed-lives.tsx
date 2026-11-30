@@ -75,7 +75,7 @@ function LivesNowCard(props: { now: number; className?: string }) {
   return (
     <Card data-lives-now="" className={cn("p-4", props.className)}>
       <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-3">
-        <h2 id={headingId} className="flex items-center gap-2 font-display text-lg font-bold">
+        <h2 id={headingId} className="flex items-center gap-2 text-lg font-bold">
           {/* Le point « en direct » : il ne pulse que si le mouvement est permis. */}
           <span data-live-dot="" aria-hidden className="size-2.5 shrink-0 rounded-full bg-danger-fill motion-safe:animate-pulse" />
           {t("feed.lives.title")}

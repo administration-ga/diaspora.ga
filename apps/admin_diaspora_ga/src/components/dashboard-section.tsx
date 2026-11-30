@@ -75,7 +75,7 @@ function Tile(props: { readonly href: string; readonly icon: ReactNode; readonly
           <span className="min-w-0 break-words">{props.title}</span>
           <ArrowRightIcon aria-hidden="true" className="ml-auto transition-transform duration-fast ease-charte group-hover:translate-x-0.5" />
         </span>
-        {props.value !== undefined ? <span className="font-mono text-2xl font-semibold leading-none tracking-tight">{props.value}</span> : null}
+        {props.value !== undefined ? <span className="font-mono text-2xl font-medium leading-none tracking-tight">{props.value}</span> : null}
         {props.children ? <span className="text-[13px] leading-snug text-muted-foreground">{props.children}</span> : null}
       </NextLink>
     </li>
@@ -87,7 +87,7 @@ function Overview() {
   const id = useId()
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
-      <h2 id={id} className="font-display text-xl font-bold">
+      <h2 id={id} className="text-xl font-bold">
         {t("dashboard.overviewTitle")}
       </h2>
       <ul className="grid min-w-0 gap-3 min-[640px]:grid-cols-2 min-[1024px]:grid-cols-3">
@@ -186,7 +186,7 @@ function LatestDecisions() {
   return (
     <Card className="flex min-w-0 flex-col gap-3 p-4">
       <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
-        <h2 id={id} className="flex items-center gap-2 font-display text-xl font-bold">
+        <h2 id={id} className="flex items-center gap-2 text-xl font-bold">
           <ScrollTextIcon aria-hidden="true" className="size-5" />
           {t("dashboard.decisionsTitle")}
         </h2>
@@ -228,7 +228,7 @@ function MembersDesk() {
   return (
     <Card className="flex min-w-0 flex-col gap-3 p-4">
       <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
-        <h2 id={id} className="flex items-center gap-2 font-display text-xl font-bold">
+        <h2 id={id} className="flex items-center gap-2 text-xl font-bold">
           <ShieldCheckIcon aria-hidden="true" className="size-5" />
           {t("dashboard.desk.title")}
         </h2>
