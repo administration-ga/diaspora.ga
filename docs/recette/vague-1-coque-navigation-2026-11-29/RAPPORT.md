@@ -82,6 +82,7 @@ la branche `vague-1/suite-coque`.
 - **C-04** : au bureau, rail droit affiché (≥ 1 280 px), une adresse de messagerie ouvre la carte iCom ANCRÉE au rail
   puis rend le fil ; sans rail, comportement du moteur inchangé. Constat de départ (29/11, 1 440 px) : fenêtre
   détachée de 385 × 836 px par-dessus le rail.
+  *Retiré par la vague 1 bis (30/11/2026, Messages dans la coque) : voir `docs/recette/vague-1-bis-icom-integre-2026-11-30/RAPPORT.md`.*
 - **N-07** : glossaire dans les surfaces du moteur (33 clés surchargées) — Messages, Discussions, Actus, Appels ;
   test du glossaire.
 - N-10 abandonné (décision du propriétaire : déconnexion partout seulement) ; N-09 fait avec N-03 ; N-06 sans

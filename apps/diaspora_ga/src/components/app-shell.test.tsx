@@ -1683,3 +1683,77 @@ describe("coque — une vue (« une page = une vue », lot 2a) : `layout=\"view\
     expect(screen.queryByRole("dialog")).toBeNull()
   })
 })
+
+/**
+ * Messages dans la coque (vague 1 bis, 30/11/2026) : Messages est une VUE de la coque. Au téléphone,
+ * une conversation ou un composeur est immersif (`immersiveOnPhone`) : l'en-tête, la barre basse et
+ * sa réserve se masquent EN CSS sous 960 px, sans changer d'arbre ; au bureau, rien ne change.
+ */
+describe("coque — Messages en vue, immersif au téléphone (`immersiveOnPhone`)", () => {
+  function messagesTree(options: { readonly pathname: string; readonly immersive: boolean }) {
+    mocks.pathname = options.pathname
+    mocks.icom = NETWORK
+    mocks.network = NETWORK
+    const source = createDemoDataSource(new DemoStore(null, () => NOW, 0))
+    return (
+      <I18nProvider locale="fr">
+        <DataSourceProvider source={source}>
+          <RoutingProvider routes={featureRoutes} Link={Link}>
+            <AppShell membership={MEMBER} layout="view" immersiveOnPhone={options.immersive}>
+              <ComposerProbe />
+            </AppShell>
+          </RoutingProvider>
+        </DataSourceProvider>
+      </I18nProvider>
+    )
+  }
+
+  const PHONE_HIDDEN = "max-[959px]:hidden"
+  const phoneHeader = () => document.querySelector<HTMLElement>("header.sticky")!
+  const phoneBar = () => mainNavigations().bar
+  const main = () => document.getElementById("contenu")!
+
+  it.each(["/messages", "/messages/chat/c-1", "/messages/nouveau"])("sur %s, « Messages » est la seule entrée courante, au rail comme dans la barre", (pathname) => {
+    render(messagesTree({ pathname, immersive: pathname !== "/messages" }))
+    const { rail, bar } = mainNavigations()
+    expect(currentLinks(rail)).toEqual(["Messages"])
+    expect(currentLinks(bar)).toEqual(["Messages"])
+  })
+
+  it("une conversation : l'en-tête, la barre et la réserve basse se masquent au téléphone, dans le même arbre", () => {
+    render(messagesTree({ pathname: "/messages/chat/c-1", immersive: true }))
+    expect(phoneHeader()).toHaveClass(PHONE_HIDDEN, "min-[960px]:hidden")
+    expect(phoneBar()).toHaveClass(PHONE_HIDDEN, "min-[960px]:hidden")
+    expect(main()).toHaveClass("max-[959px]:px-0", "max-[959px]:pt-0", "max-[959px]:pb-[env(safe-area-inset-bottom)]")
+    // Au bureau, la vue garde son cadre : rien d'autre ne change.
+    expect(main()).toHaveClass("min-[960px]:pb-6", "tall:flex-1")
+    expect(document.querySelector("[data-layout]")).toHaveAttribute("data-layout", "view")
+  })
+
+  it("la liste n'est pas immersive : la coque du téléphone reste visible", () => {
+    render(messagesTree({ pathname: "/messages", immersive: false }))
+    expect(phoneHeader()).not.toHaveClass(PHONE_HIDDEN)
+    expect(phoneBar()).not.toHaveClass(PHONE_HIDDEN)
+    expect(main()).not.toHaveClass("max-[959px]:pt-0")
+    expect(main()).toHaveClass("pb-[calc(var(--esp-reseau-tabbar-inset)+env(safe-area-inset-bottom)+1rem)]")
+  })
+
+  it("la barre basse porte le repère que mesurent les surfaces flottantes du moteur (`data-mobile-nav`)", () => {
+    render(messagesTree({ pathname: "/messages", immersive: false }))
+    expect(phoneBar()).toHaveAttribute("data-mobile-nav", "")
+    // Le rail du bureau n'est pas un obstacle bas : un seul repère dans la page.
+    expect(document.querySelectorAll("[data-mobile-nav]")).toHaveLength(1)
+  })
+
+  it("en flux comme en page large, l'option n'existe pas (vérifié par le typage, jamais exécuté)", () => {
+    function refusesImmersiveStream() {
+      // @ts-expect-error — seule une vue peut être immersive au téléphone.
+      return <AppShell membership={MEMBER} immersiveOnPhone>{null}</AppShell>
+    }
+    function refusesImmersiveWide() {
+      // @ts-expect-error — seule une vue peut être immersive au téléphone.
+      return <AppShell membership={MEMBER} layout="wide" immersiveOnPhone>{null}</AppShell>
+    }
+    expect([refusesImmersiveStream, refusesImmersiveWide]).toHaveLength(2)
+  })
+})

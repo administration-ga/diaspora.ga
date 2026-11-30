@@ -66,3 +66,14 @@ test("seuls les messages du site et un lien canonique peuvent ouvrir le partage"
   expect(smsComposerUrl("https://diaspora.ga/@awa", false)).toBe("sms:?body=https%3A%2F%2Fdiaspora.ga%2F%40awa")
   expect(smsComposerUrl("https://diaspora.ga/@awa", true)).toBe("sms:&body=https%3A%2F%2Fdiaspora.ga%2F%40awa")
 })
+
+test("Messages dans la coque : la vue demandée (`?brique=`) survit à l'ouverture, les traceurs tombent", () => {
+  const base = "https://diaspora.ga"
+  expect(incoming(base + "/messages?brique=iappel")).toBe(base + "/messages?brique=iappel")
+  expect(incoming(base + "/messages?brique=iappel&utm_source=push")).toBe(base + "/messages?brique=iappel")
+  expect(incoming(base + "/messages?brique=icontact")).toBe(base + "/messages?brique=icontact")
+  // Les Discussions gardent l'adresse nue ; une valeur inconnue n'est jamais transmise.
+  expect(incoming(base + "/messages?brique=ichat")).toBe(base + "/messages")
+  expect(incoming(base + "/messages?brique=%3Cscript%3E")).toBe(base + "/messages")
+  expect(incoming(base + "/messages")).toBe(base + "/messages")
+})
