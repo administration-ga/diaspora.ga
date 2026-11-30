@@ -1191,7 +1191,7 @@ function CreateMenu(props: { placement: "rail" | "header"; formats: readonly Cre
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button aria-label={t("nav.create.label")} type="button" className={mobile ? HEADER_PUBLISH_CLASS : "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 font-semibold text-primary-foreground hover:bg-[var(--primary-fill-hover)] focus-visible:shadow-focus"}>
+        <button aria-label={t("nav.create.label")} type="button" className={mobile ? HEADER_PUBLISH_CLASS : "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-fab bg-primary px-3 font-semibold text-primary-foreground hover:bg-[var(--primary-fill-hover)] focus-visible:shadow-focus"}>
           <PlusIcon aria-hidden className="size-5" />
           {mobile ? null : t("nav.create.label")}
         </button>
@@ -1410,7 +1410,7 @@ function MobileTabBar(props: { entries: readonly NavEntry[] }) {
  * la couleur forte de l'écran revient au contenu ; le geste garde sa place sur chaque écran.
  */
 const HEADER_PUBLISH_CLASS =
-  "grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary transition-colors hover:bg-primary-soft-hover focus-visible:shadow-focus"
+  "grid size-11 shrink-0 place-items-center rounded-fab bg-primary-soft text-primary transition-colors hover:bg-primary-soft-hover focus-visible:shadow-focus"
 
 /**
  * Publier, dans le rail (bouton plein) ou l'en-tête (rond de 44 px). Fermée, l'action

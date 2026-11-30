@@ -33,7 +33,7 @@ const PARTICIPATION_KEYS = {
   maybe: "post.announcement.event.participation.maybe",
 } as const satisfies Record<PersonalEventParticipationStatus, string>
 
-const BADGE = "inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-xs)] px-1.5 py-0.5 text-[11px] font-semibold"
+const BADGE = "inline-flex shrink-0 items-center gap-1.5 rounded-badge px-1.5 py-0.5 text-[11px] font-semibold"
 const EYEBROW = "text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground"
 
 /**

@@ -21,7 +21,7 @@ import type { ReactNode } from "react"
 import { routes } from "@/lib/routes"
 
 export const kitLinkClass = "break-words font-semibold text-primary underline-offset-4 hover:underline focus-visible:shadow-focus"
-const chipClass = "inline-flex items-center gap-1 rounded-[var(--radius-xs)] px-2 py-0.5 text-[13px] font-medium [&_svg]:size-3.5"
+const chipClass = "inline-flex items-center gap-1 rounded-chip px-2 py-0.5 text-[13px] font-medium [&_svg]:size-3.5"
 
 /**
  * Un lien EXTERNE n'est proposé que vers une adresse https sans identifiants de

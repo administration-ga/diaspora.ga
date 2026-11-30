@@ -30,7 +30,7 @@ type Translate = (key: string, options?: Record<string, unknown>) => string
 
 export const jobSelectClass = "h-11 w-full rounded-field border border-input bg-card px-3 text-[15px] focus-visible:shadow-focus aria-invalid:border-destructive disabled:opacity-55"
 
-const chipClass = "rounded-[var(--radius-xs)] bg-[var(--esp-neutral-chip)] px-2 py-0.5 text-[12px] font-medium text-foreground"
+const chipClass = "rounded-chip bg-[var(--esp-neutral-chip)] px-2 py-0.5 text-[12px] font-medium text-foreground"
 
 /** Une étiquette discrète (contrat, mode, état). */
 export function JobChip(props: { readonly children: ReactNode }) {

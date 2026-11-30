@@ -370,7 +370,7 @@ function OfferDetailBody(props: { readonly services: ServicesCapability; readonl
     <article className="flex min-w-0 flex-col gap-4" aria-labelledby="fiche-offre">
       <header className="flex min-w-0 flex-col gap-2">
         <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
-          <span className="rounded-[var(--radius-xs)] bg-[var(--esp-neutral-chip)] px-2 py-0.5 font-medium text-foreground">{t(`services.category.${offer.category}`)}</span>
+          <span className="rounded-chip bg-[var(--esp-neutral-chip)] px-2 py-0.5 font-medium text-foreground">{t(`services.category.${offer.category}`)}</span>
           {offer.viewerCanManage ? <span className="font-medium text-foreground">{t(`services.status.${offer.status}`)}</span> : null}
         </p>
         <h1 id="fiche-offre" className="break-words font-display text-3xl font-bold">{offer.title}</h1>

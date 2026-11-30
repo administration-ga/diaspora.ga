@@ -23,7 +23,7 @@ export function ServiceCard(props: { readonly offer: ServiceOfferCardView; reado
   return (
     <Card className="flex min-w-0 flex-col gap-2 p-4">
       <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
-        <span className="rounded-[var(--radius-xs)] bg-[var(--esp-neutral-chip)] px-2 py-0.5 font-medium text-foreground">{t(`services.category.${offer.category}`)}</span>
+        <span className="rounded-chip bg-[var(--esp-neutral-chip)] px-2 py-0.5 font-medium text-foreground">{t(`services.category.${offer.category}`)}</span>
         <span>{t(`services.delivery.${offer.delivery}`)}</span>
       </p>
       <h3 className="break-words text-base font-semibold leading-snug">
