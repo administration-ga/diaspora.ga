@@ -66,7 +66,7 @@ export function ModerationDeskClaims(props: { readonly desk: ModerationDeskCapab
   return (
     <section aria-labelledby={`${id}-titre`} className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h2 id={`${id}-titre`} className="font-display text-xl font-bold">{t("moderationDesk.claims.title")}</h2>
+        <h2 id={`${id}-titre`} className="text-xl font-bold">{t("moderationDesk.claims.title")}</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">{t("moderationDesk.claims.lead")}</p>
         <p className="text-[13px] leading-snug text-muted-foreground">{t("moderationDesk.claims.countryNote")}</p>
       </div>

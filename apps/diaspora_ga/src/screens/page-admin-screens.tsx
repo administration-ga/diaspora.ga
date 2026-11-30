@@ -262,7 +262,7 @@ function ManageView(props: { readonly management: PageManagement; readonly page:
           page.myRole === "admin" ? (
             <div className="flex flex-col gap-4">
               <div>
-                <h2 className="font-display text-xl font-bold">{t("pageAdmin.identity.title")}</h2>
+                <h2 className="text-xl font-bold">{t("pageAdmin.identity.title")}</h2>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("pageAdmin.identity.lead")}</p>
               </div>
               <GuestVisibilitySetting pageId={page.id} />
@@ -297,7 +297,7 @@ function ModeratorView(props: { readonly management: PageManagement; readonly pa
       <PageHeading page={page} title={t("pageAdmin.manage.moderatorTitle", { name: page.name })} lead={t("pageAdmin.manage.roleModerator")} />
       <Card className="p-5">
         <section aria-labelledby="moderer-les-commentaires" className="flex flex-col items-start gap-3">
-          <h2 id="moderer-les-commentaires" className="flex items-center gap-2 font-display text-xl font-bold">
+          <h2 id="moderer-les-commentaires" className="flex items-center gap-2 text-xl font-bold">
             <MessageSquareXIcon aria-hidden className="size-5 shrink-0" />
             {t("pageAdmin.manage.moderation.title")}
           </h2>
@@ -318,7 +318,7 @@ function IdentitySummary(props: { readonly page: ManagedPageDetailView }) {
   const { t } = useDiasporaGaT()
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="font-display text-xl font-bold">{t("pageAdmin.identity.title")}</h2>
+      <h2 className="text-xl font-bold">{t("pageAdmin.identity.title")}</h2>
       <p className="text-sm text-muted-foreground">{t("pageAdmin.identity.address", { handle: props.page.handle })}</p>
       <p className="font-semibold">{props.page.name}</p>
       {props.page.description ? <p className="whitespace-pre-line text-[15px] leading-relaxed">{props.page.description}</p> : null}
@@ -335,7 +335,7 @@ function VerificationPanel(props: { readonly management: PageManagement; readonl
   const pending = mine.some((claim) => claim.status === "pending")
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="font-display text-xl font-bold">{t("pageAdmin.verification.title")}</h2>
+      <h2 className="text-xl font-bold">{t("pageAdmin.verification.title")}</h2>
       <div className="flex items-start gap-3 rounded-xl bg-muted p-4">
         <TrustBadge badge={props.page.badge} size="md" />
         <p className="text-[15px] leading-relaxed">{t(`pageAdmin.verification.state.${props.page.badge}`)}</p>

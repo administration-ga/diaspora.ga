@@ -28,7 +28,7 @@ function PublicationsRead(props: { pageId: string; handle: string; membership: M
   return (
     <section className="flex min-w-0 flex-col gap-4" aria-labelledby="gestion-publications">
       <div>
-        <h2 id="gestion-publications" className="font-display text-xl font-bold">{t("pagePostManagement.title")}</h2>
+        <h2 id="gestion-publications" className="text-xl font-bold">{t("pagePostManagement.title")}</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("pagePostManagement.lead")}</p>
       </div>
       <div className="flex flex-wrap gap-2"><PagePublishButton page={page} membership={props.membership} role={viewer.role} /></div>

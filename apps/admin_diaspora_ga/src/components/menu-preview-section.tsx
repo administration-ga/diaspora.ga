@@ -101,7 +101,7 @@ function PreviewWorkbench(props: { rows: readonly FeatureState[] }) {
       </div>
       <div className="flex min-w-0 flex-col gap-4">
         <section aria-live="polite" aria-labelledby={`${comparisonId}-titre`} className="flex flex-col gap-3 rounded-xl bg-muted p-4">
-          <h2 id={`${comparisonId}-titre`} className="font-display text-lg font-bold">
+          <h2 id={`${comparisonId}-titre`} className="text-lg font-bold">
             {t("preview.comparison")}
           </h2>
           {added.length === 0 && removed.length === 0 ? <p className="text-sm text-muted-foreground">{t("preview.noChange")}</p> : null}
@@ -118,7 +118,7 @@ function PreviewWorkbench(props: { rows: readonly FeatureState[] }) {
             </div>
           ) : null}
         </section>
-        <h2 className="font-display text-lg font-bold">{t("preview.menuTitle")}</h2>
+        <h2 className="text-lg font-bold">{t("preview.menuTitle")}</h2>
         <MemberMenuPreview menu={menu} />
       </div>
     </div>
@@ -133,7 +133,7 @@ function ModulesFieldset(props: { keys: readonly NetworkFeature[]; ticked: reado
   const name = (feature: NetworkFeature) => members(`networkFeatures.names.${feature}`)
   return (
     <div role="group" aria-labelledby={`${id}-titre`} aria-describedby={`${id}-aide`} className="flex min-w-0 flex-col gap-3 rounded-xl bg-card p-4 text-card-foreground shadow-card">
-      <h2 id={`${id}-titre`} className="font-display text-base font-bold">
+      <h2 id={`${id}-titre`} className="text-base font-bold">
         {t("preview.modulesLegend")}
       </h2>
       <p id={`${id}-aide`} className="text-[13px] text-muted-foreground">
@@ -202,7 +202,7 @@ function PersonFieldset(props: { person: PreviewPerson; onChange: (next: Preview
   const id = useId()
   return (
     <div role="group" aria-labelledby={`${id}-titre`} className="flex min-w-0 flex-col gap-3 rounded-xl bg-card p-4 text-card-foreground shadow-card">
-      <h2 id={`${id}-titre`} className="font-display text-base font-bold">
+      <h2 id={`${id}-titre`} className="text-base font-bold">
         {t("preview.personLegend")}
       </h2>
       <p id={`${id}-adhesion`} className="text-sm font-medium">

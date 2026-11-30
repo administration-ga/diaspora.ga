@@ -175,7 +175,7 @@ function Profile(props: { handle: string; membership: MembershipView; retry: () 
 
       {tab === "publications" ? (
         <section aria-labelledby="profil-publications" className="flex flex-col gap-4">
-          <h2 id="profil-publications" className="font-display text-xl font-bold">
+          <h2 id="profil-publications" className="text-xl font-bold">
             {t("profile.posts")}
           </h2>
           {preview ? (
@@ -191,7 +191,7 @@ function Profile(props: { handle: string; membership: MembershipView; retry: () 
         </section>
       ) : (
         <section aria-labelledby="profil-albums" className="flex flex-col gap-4">
-          <h2 id="profil-albums" className="font-display text-xl font-bold">{tab === "photos" ? t("profile.photos") : t("profile.albums")}</h2>
+          <h2 id="profil-albums" className="text-xl font-bold">{tab === "photos" ? t("profile.photos") : t("profile.albums")}</h2>
           <ProfileAlbums
             key={`${view.handle}:${tab}:${preview}`}
             handle={view.handle}

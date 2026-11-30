@@ -28,7 +28,7 @@ export function ProfilePublicationSettings(props: { membership: MembershipView }
     <section id="profil" aria-labelledby={`${id}-titre`} className="scroll-mt-20">
       <Card className="flex flex-col gap-4 p-5">
         <div>
-          <h2 id={`${id}-titre`} className="font-display text-xl font-bold">{t("settings.profilePublication.title")}</h2>
+          <h2 id={`${id}-titre`} className="text-xl font-bold">{t("settings.profilePublication.title")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">{t("settings.profilePublication.globalScope")}</p>
         </div>
         <Retryable>

@@ -231,7 +231,7 @@ function ProfileImageForm(props: {
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3" aria-busy={busy}>
-      <h3 id={headingId} className="font-display text-lg font-bold">{t(isAvatar ? "profile.images.avatar" : "profile.images.cover")}</h3>
+      <h3 id={headingId} className="text-lg font-bold">{t(isAvatar ? "profile.images.avatar" : "profile.images.cover")}</h3>
       {currentUrl ? (
         <img
           src={currentUrl}

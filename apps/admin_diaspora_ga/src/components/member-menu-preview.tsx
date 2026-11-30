@@ -108,7 +108,7 @@ function PreviewPanel(props: { title: string; className?: string; children: Reac
   const id = useId()
   return (
     <section aria-labelledby={id} className={cn("flex min-w-0 flex-col gap-3 rounded-xl bg-card p-4 text-card-foreground shadow-card", props.className)}>
-      <h3 id={id} className="font-display text-base font-bold">
+      <h3 id={id} className="text-base font-bold">
         {props.title}
       </h3>
       {props.children}

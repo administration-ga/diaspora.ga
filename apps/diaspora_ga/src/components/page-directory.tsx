@@ -190,7 +190,7 @@ function Directory(props: PageDirectoryProps & { source: DiasporaGaDataSource; c
   return (
     <section aria-labelledby={`${ids}-titre`} className="flex min-w-0 flex-col gap-4">
       <div>
-        <h2 id={`${ids}-titre`} className="font-display text-xl font-bold">
+        <h2 id={`${ids}-titre`} className="text-xl font-bold">
           {props.followedOnly ? t("pageBrowsing.followedTitle") : t("page.directory.title")}
         </h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{props.followedOnly ? t("pageBrowsing.followedLead") : t("page.directory.lead")}</p>

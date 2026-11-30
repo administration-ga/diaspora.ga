@@ -37,7 +37,7 @@ export function ContentPreferencesSettings({ membership }: { membership: Members
     <section id="mon-fil" aria-labelledby={titleId} className="scroll-mt-20">
       <Card className="flex min-w-0 flex-col gap-4 p-5">
         <div>
-          <h2 id={titleId} className="font-display text-xl font-bold">{t("settings.contentPreferences.title")}</h2>
+          <h2 id={titleId} className="text-xl font-bold">{t("settings.contentPreferences.title")}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("settings.contentPreferences.lead")}</p>
         </div>
         <FolderTabs key={`${source.kind}:${membership.personId}`} defaultValue="hiddenPosts" className="min-w-0">

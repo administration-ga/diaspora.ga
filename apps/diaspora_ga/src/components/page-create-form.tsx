@@ -254,7 +254,7 @@ export function PageCreateForm(props: { readonly management: PageManagement; rea
           void form.handleSubmit(onValid, onInvalid)(event)
         }}
       >
-        <h2 ref={stepHeading} tabIndex={-1} className="font-display text-xl font-bold outline-none">
+        <h2 ref={stepHeading} tabIndex={-1} className="text-xl font-bold outline-none">
           {stepTitle}
         </h2>
 
@@ -508,7 +508,7 @@ export function VerifiedMembershipRequired(props: { readonly membership: Members
   const { t } = useDiasporaGaT()
   return (
     <Card className="flex flex-col gap-3 p-5">
-      <h2 className="font-display text-xl font-bold">{t("pageAdmin.create.verifiedOnly.title")}</h2>
+      <h2 className="text-xl font-bold">{t("pageAdmin.create.verifiedOnly.title")}</h2>
       <p className="text-[15px] leading-relaxed">
         {t("pageAdmin.create.verifiedOnly.body", { status: t(`membership.status.${props.membership.status}`) })}
       </p>

@@ -241,7 +241,7 @@ function PageFiche(props: { view: PageDetailView; membership: MembershipView; ca
 
       {page.ownerKind !== "association" && events.length > 0 ? (
         <section aria-labelledby="page-evenements" className="flex flex-col gap-3">
-          <h2 id="page-evenements" className="font-display text-xl font-bold">
+          <h2 id="page-evenements" className="text-xl font-bold">
             {t("page.events")}
           </h2>
           {events.map((event) => (
@@ -251,7 +251,7 @@ function PageFiche(props: { view: PageDetailView; membership: MembershipView; ca
       ) : null}
 
       <section aria-labelledby="page-publications" className="flex flex-col gap-4">
-        <h2 id="page-publications" className="font-display text-xl font-bold">
+        <h2 id="page-publications" className="text-xl font-bold">
           {t(publications?.media || hasPageReviews ? "pageMedia.section" : "page.posts")}
         </h2>
         <PageContentViews handle={page.handle} pageId={page.id} pageName={page.name} membership={props.membership} now={now} capability={publications}

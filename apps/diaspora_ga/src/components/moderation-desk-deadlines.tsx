@@ -115,7 +115,7 @@ export function ModerationDeskDeadlines(props: {
   return (
     <section aria-labelledby={`${id}-titre`} className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h2 id={`${id}-titre`} ref={heading} tabIndex={-1} className="rounded-md font-display text-xl font-bold focus-visible:shadow-focus">{t("moderationDesk.deadlines.title")}</h2>
+        <h2 id={`${id}-titre`} ref={heading} tabIndex={-1} className="rounded-md text-xl font-bold focus-visible:shadow-focus">{t("moderationDesk.deadlines.title")}</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">{t("moderationDesk.deadlines.lead", { ordinance: DESK_DEADLINES_ORDINANCE })}</p>
       </div>
       {props.notice}

@@ -98,7 +98,7 @@ function Teams() {
       <Card className="flex min-w-0 flex-col gap-4 p-4">
         <section aria-labelledby={`${id}-equipes`} className="flex min-w-0 flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <h2 id={`${id}-equipes`} className="flex items-center gap-2 font-display text-xl font-bold">
+            <h2 id={`${id}-equipes`} className="flex items-center gap-2 text-xl font-bold">
               <UsersIcon aria-hidden="true" className="size-5" />
               {t("team.teamsTitle")}
             </h2>
@@ -473,7 +473,7 @@ function CreateTeam(props: { readonly onCreated: (teamId: Id<"moderationTeams">)
 
   return (
     <Card className="flex min-w-0 flex-col gap-3 p-4">
-      <h2 className="flex items-center gap-2 font-display text-xl font-bold">
+      <h2 className="flex items-center gap-2 text-xl font-bold">
         <UsersIcon aria-hidden="true" className="size-5" />
         {t("team.createTitle")}
       </h2>

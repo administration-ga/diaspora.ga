@@ -176,7 +176,7 @@ export function SheetContent(props: {
             <DialogPrimitive.Title
               tabIndex={-1}
               data-slot="sheet-title"
-              className="font-display text-xl font-bold leading-tight outline-none focus-visible:shadow-none"
+              className="text-xl font-bold leading-tight outline-none focus-visible:shadow-none"
             >
               {props.title}
             </DialogPrimitive.Title>

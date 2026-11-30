@@ -107,7 +107,7 @@ function Section(props: { id: string; title: string; lead?: string; children: Re
     <section id={props.id} aria-labelledby={`${props.id}-titre`} className="scroll-mt-20">
       <Card className="flex flex-col gap-4 p-5">
         <div>
-          <h2 id={`${props.id}-titre`} className="font-display text-xl font-bold">
+          <h2 id={`${props.id}-titre`} className="text-xl font-bold">
             {props.title}
           </h2>
           {props.lead ? <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{props.lead}</p> : null}
@@ -252,7 +252,7 @@ function MembershipSection(props: { membership: MembershipView }) {
     <Section id="adhesions" title={t("settings.memberships")} lead={t("settings.membershipsLead")}>
       <dl className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl bg-muted p-4">
-          <dt className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{t("brand.name")}</dt>
+          <dt className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">{t("brand.name")}</dt>
           <dd className="mt-2 flex flex-col gap-2">
             <span className="font-semibold">{t(`membership.status.${membership.status}`)}</span>
             <TrustBadges badges={membership.badges} />
@@ -265,7 +265,7 @@ function MembershipSection(props: { membership: MembershipView }) {
           </dd>
         </div>
         <div className="rounded-xl bg-muted p-4">
-          <dt className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{t("settings.rootName")}</dt>
+          <dt className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">{t("settings.rootName")}</dt>
           <dd className="mt-2 flex flex-col gap-2">
             <span className="font-semibold">{t(`membership.status.${membership.root.status}`)}</span>
             <span className="text-[13px] leading-snug text-muted-foreground">{t("settings.rootDerived")}</span>

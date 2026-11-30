@@ -62,7 +62,7 @@ export function HubEventCard(props: { readonly event: CountryEventView }) {
   return (
     <Card className="flex min-w-0 gap-3 p-3">
       <div aria-hidden className="flex w-14 shrink-0 flex-col items-center justify-center rounded-lg bg-tag py-2 text-tag-code">
-        <span className="font-mono text-xl font-semibold leading-none">{day}</span>
+        <span className="font-mono text-xl font-medium leading-none">{day}</span>
         <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.06em]">{month}</span>
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
