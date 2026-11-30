@@ -28,6 +28,7 @@ import enDoorVision from "./locales/en/door-vision.json"
 import enHubNotices from "./locales/en/hub-notices.json"
 import enHubEvents from "./locales/en/hub-events.json"
 import enNavigation from "./locales/en/navigation.json"
+import enThematicGroups from "./locales/en/thematic-groups.json"
 import enPageAdmin from "./locales/en/page-admin.json"
 import enPageSleep from "./locales/en/page-sleep.json"
 import enPageBrowsing from "./locales/en/page-browsing.json"
@@ -122,6 +123,7 @@ import frDoorVision from "./locales/fr/door-vision.json"
 import frHubNotices from "./locales/fr/hub-notices.json"
 import frHubEvents from "./locales/fr/hub-events.json"
 import frNavigation from "./locales/fr/navigation.json"
+import frThematicGroups from "./locales/fr/thematic-groups.json"
 import frPageAdmin from "./locales/fr/page-admin.json"
 import frPageSleep from "./locales/fr/page-sleep.json"
 import frPageBrowsing from "./locales/fr/page-browsing.json"
@@ -221,6 +223,7 @@ export const LOCALE_PARTS = {
     "hub-notices": frHubNotices,
     "hub-events": frHubEvents,
     navigation: frNavigation,
+    "thematic-groups": frThematicGroups,
     "page-admin": frPageAdmin,
     "page-sleep": frPageSleep,
     "page-browsing": frPageBrowsing,
@@ -329,6 +332,7 @@ export const LOCALE_PARTS = {
     "hub-notices": enHubNotices,
     "hub-events": enHubEvents,
     navigation: enNavigation,
+    "thematic-groups": enThematicGroups,
     "page-admin": enPageAdmin,
     "page-sleep": enPageSleep,
     "page-browsing": enPageBrowsing,

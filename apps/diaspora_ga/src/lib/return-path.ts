@@ -94,6 +94,7 @@ const DESTINATIONS: readonly DestinationRule[] = [
   rule(routes.explore(), "read_network"),
   rule(routes.communities(), "read_network"),
   rule(routes.agenda(), "read_network"),
+  rule(routes.groups(), "read_network"),
   rule(routes.services(), "read_network"),
   rule(routes.serviceOffer(SEGMENT), "read_network"),
   rule(routes.myActivity(), "read_network"),
