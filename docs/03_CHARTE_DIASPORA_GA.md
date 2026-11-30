@@ -42,6 +42,7 @@ Le texte des versions précédentes reste dans l'historique git du dépôt.
 | — | 20/11/2026 | DIASPORALE devient DIASPORA.GA ; la charte se pose sur `data-charte="diaspora-ga"`. |
 | 5 | 27/11/2026 | Signature L'envol : DIASPORA dans les applications, DIASPORA.GA pour le partage. |
 | 5 | 30/11/2026 | Décisions du propriétaire : les angles de la charte partout (carte 24, champ 14, page 12, média 16, badge 6 et petites étiquettes des cartes, puce 10, Créer 18, barre basse 28, tout bouton à libellé en pilule) ; mouvement lu dans les jetons (160 ms, 220 ms, cascade de 30 ms) ; ce document réécrit sur la charte en vigueur. |
+| 5 | 30/11/2026 | Cas douteux tranchés en autonomie, révocables par le propriétaire (ADR du vault `diasporale/decisions/2026-11-30-cas-douteux-de-la-charte`) : un seul titre display par écran, `h2` en Inter ; interligne 1,5 ; codes en DM Mono 500 ; aucune animation sur une action au clavier ; ce qui flotte ou se choisit en tuile à 18 px ; ni ombre de Créer ni ombre de curseur ; étiquette cliquable de 11 px à 6 px ; contrôle segmenté, bouton d'icône et bouton dans un champ en pilule ou en rond ; Créer du rail et interrupteur à l'aplat d'identité. |
 
 ## 1. Le sujet, et la seule tâche de l'identité
 
@@ -90,7 +91,7 @@ ajoute. Le reste dérive de rampes régulières.
 | **Encre** | `#25211E` | texte en clair (`--foreground`) ; fond du tampon « Officiel » |
 | **Grès** | `#595550` | texte secondaire et discret, icônes au repos (`--muted-foreground`) |
 | **Nuit** | `#151311` | fond de page en sombre, la couche la plus basse |
-| **Bleu Gabon** | `#0167A8` | aplat d'identité (Publier, action principale) et aplat d'Envoyer ; sa rampe donne la bannière et le ton d'information |
+| **Bleu Gabon** | `#0167A8` | aplat d'identité (Publier, action principale, Créer, interrupteur allumé) et aplat d'Envoyer ; sa rampe donne la bannière et le ton d'information. Lien et anneau de focus prennent l'encre `#01609C` |
 
 Les rôles de surface, en clair et en sombre :
 
@@ -119,7 +120,7 @@ et l'**encre** (la même couleur en texte ou en icône sur la carte).
 
 | Famille | Gestes | Variante de `Button` | Clair : aplat · texte · encre | Sombre : aplat · texte · encre |
 |---|---|---|---|---|
-| Publier (identité) | publier, action principale | `primary` | `#0167A8` · blanc · `#01609C` | `#5BA5E5` · `#151311` · `#7EC2FF` |
+| Publier (identité) | publier, action principale, Créer, interrupteur allumé | `primary` | `#0167A8` · blanc · `#01609C` | `#5BA5E5` · `#151311` · `#7EC2FF` |
 | Suivre | suivre, se relier | `social` | `#238090` · blanc · `#1B6874` | `#4FB3C2` · `#151311` · `#6CC6D3` |
 | Écrire, Envoyer | écrire (tonal), envoyer un message (aplat) | `message`, `send` | `#0167A8` · blanc · `#01619E` ; tonal `#CDDBE1` | `#5BA5E5` · `#151311` · `#7EC2FF` ; tonal `#2C363D` |
 | Réagir | réagir | `react` | `#D7AD63` · `#25211E` · `#A1782D` | `#D7AD63` · `#151311` · `#D7AD63` |
@@ -136,7 +137,10 @@ Trois autres variantes : `secondary` (action d'identité secondaire, tonale), `
   `docs/recette/couleurs-par-famille-2026-11-03/`.
 - **L'encre n'est pas l'aplat.** `--primary` est l'encre bleue (texte, lien, anneau de focus),
   plus foncée que l'aplat en clair. Un bouton plein prend l'aplat de sa famille
-  (`bg-primary-fill`, `bg-social-fill`…) et son texte (`text-primary-on`…).
+  (`bg-primary-fill`, `bg-social-fill`…) et son texte (`text-primary-on`…). Le bouton Créer du
+  rail et l'interrupteur allumé aussi (`bg-primary-fill`) : le cliquet `geometry-usage.test.ts`
+  refuse l'encre `bg-primary` à leur place, et le cliquet de contraste tient le texte sur l'aplat
+  et sur son survol à 4,5:1, le curseur de l'interrupteur sur l'aplat à 3:1.
 - **Survol** : l'aplat se rapproche de l'encre du texte (mélange à 88 %). Publier a son propre
   survol : `#015D97` en clair, `#6FB0E8` en sombre.
 - **Teintes douces** (boutons tonals, badges) : l'aplat mêlé à la carte, à 15 % pour Publier et
@@ -190,16 +194,29 @@ dans le thème Gaboma (§ 13, écart 9).
 
 | Rôle | Police | Jeton | Usage |
 |---|---|---|---|
-| **Titres** | Familjen Grotesk, 700 | `--font-display`, `font-display` | `h1` et `h2` ; un intertitre qui doit rester en display le demande (`font-display`) |
-| **Texte et interface** | Inter | `--font-sans` | tout le reste ; `h3` à `h6` en Inter 700 |
-| **Codes** | DM Mono | `--font-mono`, `font-mono` | codes pays ISO, tampon « Officiel », compteurs |
+| **Titre de l'écran** | Familjen Grotesk, 700 | `--font-display`, `font-display` | `h1` : **un seul titre display par écran** |
+| **Texte, intertitres et interface** | Inter | `--font-sans` | tout le reste ; `h2` à `h6` en Inter 700 |
+| **Codes** | DM Mono, 500 | `--font-mono`, `font-mono` | codes pays ISO, monument du hub, tampon « Officiel », compteurs |
 
-- **Corps** : 15 px (`--body-font-size`), pour un public qui lit sur téléphone.
-- **Échelle de la vitrine** (`/charte`) : display 40 · titre 20 · sous-titre 17 · corps 15 ·
-  légende 13 · code 11 (DM Mono, capitales, interlettrage +0,06 em).
+- **Un seul titre display par écran** : le titre de l'écran (`h1`). Les intertitres, `h2`
+  compris, sont en Inter 700. L'écart est posé dans la couche de DIASPORA.GA
+  (`tailwind-theme.css`, borné à `[data-charte]`) ; la base du moteur, que lisent les autres
+  réseaux, garde `h1` et `h2` en display. Un intertitre qui demande encore `font-display` est
+  une dette à résorber, pas une exception.
+- **Corps** : 15 px (`--body-font-size`), interligne 1,5 (celui de la base), pour un public qui
+  lit sur téléphone.
+- **L'échelle est celle de la vitrine** (`/charte`), sans niveaux : display 40 (Familjen
+  Grotesk 700) · titre 20 et sous-titre 17 (Inter 700) · corps 15/22,5 · légende 13/19,5 ·
+  code 11 (DM Mono 500, capitales, interlettrage +0,06 em).
+- **Les codes sont en DM Mono 500**, la plus forte graisse embarquée : un `font-semibold` sur un
+  code ferait fabriquer le gras au navigateur. Un code en mono encore en `font-semibold` dans un
+  écran (dates des cartes d'évènement, prix, numéros des textes, console) est une dette à résorber.
 - Les titres `h1` à `h3` sont équilibrés sur leurs lignes (`text-wrap: balance`).
 - Les polices sont embarquées par le moteur (`@antsia/ui/styles.css`) : aucune requête externe à
   l'exécution. DM Mono est embarquée en 400 et 500.
+- Le cliquet `typography-usage.test.ts` tient la règle des intertitres, l'interligne, la graisse
+  des codes (étiquette pays, monument, tampon « Officiel », choix du pays, compteurs, vitrine) et le titre
+  display unique de la vitrine.
 
 ## 4. Géométrie et relief
 
@@ -211,19 +228,27 @@ les jetons ; le cliquet `geometry-usage.test.ts` tient leur usage dans les prim
 | Élément | Angle | Utilitaire | Jeton |
 |---|---|---|---|
 | Bouton à libellé, onglet, filtre, sélecteur | pilule | `rounded-pill` | `--ui2-button-radius` ; pistes, onglets et filtres : `--esp-r-chrome` (999 px) |
-| Badge, petite étiquette de 11 px d'une carte | 6 px | `rounded-badge` | `--ui2-badge-radius` |
+| Badge, petite étiquette de 11 px, cliquable ou non | 6 px | `rounded-badge` | `--ui2-badge-radius` |
 | Puce | 10 px | `rounded-chip` | `--esp-chip-radius` |
 | Page en avatar (une personne reste ronde) | 12 px | `rounded-page` | `--esp-avatar-page-radius` |
 | Champ (`Input`, `Textarea`) | 14 px | `rounded-field` | `--esp-field-radius` |
 | Média dans une carte | 16 px | `rounded-media` | `--esp-media-radius` |
 | Bouton Créer (« + » du téléphone, bouton du rail) | 18 px | `rounded-fab` | `--esp-fab-radius` |
+| Ce qui flotte ou se choisit en tuile : carte flottante (`FloatingNotice`), menu Créer, option en tuile (`RadioCard`) | 18 px | `rounded-float` | `--esp-fab-radius` |
 | Carte | 24 px | `rounded-card` | `--ui2-card-radius`, `--rp-surface-radius` |
 | Barre d'onglets du téléphone | 28 px | `rounded-dock` | `--esp-mobilebar-radius` |
 
 - **Tout bouton à libellé est une pilule**, de préférence par la primitive `Button` ; un bouton
   fait à la main suit la même règle (décision du 30/11/2026). Créer reste à 18 px.
-- **Les petites étiquettes de 11 px des cartes** prennent l'angle des badges (décision du
-  30/11/2026). L'étiquette pays garde sa forme propre (§ 5).
+- **Les petites étiquettes de 11 px** prennent l'angle des badges, qu'elles soient cliquables
+  ou non (décisions du 30/11/2026) : le geste n'en change pas la forme ; le repère « Démo » de
+  l'en-tête en est une. L'étiquette pays garde sa forme propre (§ 5). Un compteur (« 3 »,
+  « 99+ ») reste une pastille ronde.
+- **Les boutons limites suivent la pilule** (décision du 30/11/2026) : un contrôle segmenté a
+  sa piste et son curseur en pilule ; un bouton posé dans un champ est une pilule ; un bouton
+  d'icône est rond ; un bouton du moteur monté dans la page lit le jeton du thème
+  (`--ui2-button-radius`, une pilule). Seul le symbole de la marque, lien d'accueil, garde son
+  angle : ce n'est pas un bouton d'icône.
 - **Un contenu posé dans une carte** prend un angle plus petit qu'elle : un média à 16 px dans une
   carte à 24.
 - **Aucun angle à la main** sur un contrôle de formulaire : un champ lit `rounded-field` (cliquet).
@@ -240,7 +265,10 @@ les jetons ; le cliquet `geometry-usage.test.ts` tient leur usage dans les prim
   champs, des cases et des choix radio (`--input`, 3:1 au moins sur la carte et le fond) et les
   filets de séparation (`--border`).
 - **Seul ce qui flotte porte une ombre** : cartes flottantes et menus (`shadow-float`), feuilles
-  (`shadow-sheet`), barre basse du téléphone (`--esp-mobilebar-shadow`). Une seule valeur, en clair
+  (`shadow-sheet`), barre basse du téléphone (`--esp-mobilebar-shadow`). Créer, posé dans
+  l'en-tête ou le rail, ne flotte pas : il n'a pas d'ombre ; le curseur d'un sélecteur non plus
+  (décisions du 30/11/2026). L'application ne déclare donc ni `shadow-fab` ni `shadow-thumb` ; le
+  jeton `--esp-fab-shadow` reste au contrat du moteur, inemployé ici. Une seule valeur, en clair
   `0 14px 30px -12px rgb(0 0 0 / 0.25), 0 2px 6px rgb(0 0 0 / 0.06)`, en sombre
   `0 14px 30px -10px rgb(0 0 0 / 0.8), 0 2px 6px rgb(0 0 0 / 0.45)`.
 - **Voile sous une feuille** : l'encre à 42 % en clair, à 72 % en sombre (`bg-scrim`). Sur une
@@ -318,8 +346,8 @@ communautaire. Le gris S2 est trop proche de la puce « Communauté ».
 ## 7. États de modération (P4) et états vides (P5)
 
 - **Cartes flottantes** — la forme unique des avis (`FloatingNotice`) : une carte posée
-  devant la page, sur la surface de ce qui flotte, sans contour ni liseré, avec l'ombre des
-  éléments flottants. Le ton est porté par la seule pastille d'icône : alerte, succès, danger,
+  devant la page, à 18 px, sur la surface de ce qui flotte, sans contour ni liseré, avec l'ombre
+  des éléments flottants. Le ton est porté par la seule pastille d'icône : alerte, succès, danger,
   information (teinte de sélection) ou démonstration. Le titre est en encre ; une **croix**
   (cible de 44 px) l'écarte. Les avis de page (démonstration, statut d'adhésion) passent dans
   la pile flottante de l'application (sonner : en bas à droite au bureau, pleine largeur
@@ -393,6 +421,9 @@ fichiers de jetons écrivent des durées (cliquet `motion-tokens.test.ts`).
 
 - Le panneau d'une feuille entre comme une carte (`animate-rise`) ; son voile en fondu.
 - Dans une liste `stagger-rise`, la huitième carte et les suivantes partent ensemble.
+- **Aucune animation sur une action au clavier** (règle du domaine design, rétablie le
+  30/11/2026) : l'anneau de focus apparaît d'un coup ; aucune transition ne porte l'ombre
+  (`box-shadow`), seules les couleurs transitent. Le cliquet `motion-tokens.test.ts` le tient.
 - **Mouvement réduit** (`prefers-reduced-motion`) : les trois jetons passent à 0 ms, et toute
   animation ou transition est ramenée à 0,01 ms.
 
@@ -417,7 +448,7 @@ Gaboma, en clair et en sombre. Il exige :
 
 Règles non chromatiques :
 - focus toujours visible : un liseré de la couleur du fond de 2 px, puis un anneau de 2 px à
-  l'encre bleue (`--shadow-focus`), jamais le contour du navigateur ;
+  l'encre bleue (`--shadow-focus`), jamais le contour du navigateur ; il apparaît d'un coup (§ 9) ;
 - cibles de 44 px : tailles `md` et `icon` du `Button`, croix des cartes flottantes et des
   feuilles ; les tailles `sm` et `icon-sm` (36 px) sont réservées aux actions secondaires en
   ligne, espacées d'au moins 8 px ;
@@ -467,8 +498,14 @@ La charte vit en trois couches, importées dans cet ordre par
     Grotesk et Inter, parité de structure entre Sable et Gaboma, rôles propres sans couleur
     littérale ni nom de drapeau ;
   - `packages/diaspora-ga-features/src/styles/layers.test.ts` : les couches ;
-  - `apps/diaspora_ga/src/ratchets/geometry-usage.test.ts` : les angles dans les primitives ;
-  - `apps/diaspora_ga/src/ratchets/motion-tokens.test.ts` : les durées lues dans les jetons ;
+  - `apps/diaspora_ga/src/ratchets/geometry-usage.test.ts` : les angles dans les primitives et
+    les composants (ce qui flotte à 18 px, étiquettes de 11 px, boutons faits à la main, contrôles
+    segmentés, boutons d'icône), ni ombre de Créer ni ombre de curseur, l'aplat d'identité de
+    Créer et de l'interrupteur ;
+  - `apps/diaspora_ga/src/ratchets/motion-tokens.test.ts` : les durées lues dans les jetons, et
+    aucune transition sur l'anneau de focus ;
+  - `apps/diaspora_ga/src/ratchets/typography-usage.test.ts` : intertitres en Inter, interligne,
+    codes en DM Mono 500 ;
   - `apps/diaspora_ga/src/ratchets/no-hardcoded-colors.test.ts` : aucune couleur littérale dans
     le produit ;
   - côté moteur : `theme-contract`, `no-hardcoded-colors` et l'isolation des thèmes.
@@ -483,6 +520,9 @@ La charte vit en trois couches, importées dans cet ordre par
 | Une sélection marquée par un contour | l'aplat, la teinte de sélection ou le curseur (§ 4) |
 | Un angle repris à la main sur une carte, un champ, un badge ou un bouton à libellé | l'utilitaire de l'élément (§ 4) |
 | Une durée ou un délai écrits en dur (`duration-300`, `200ms`) | `duration-fast`, `duration-base`, `stagger-rise` |
+| Une animation sur une action au clavier (anneau de focus qui transite) | l'anneau qui apparaît d'un coup |
+| Un deuxième titre display à l'écran | un intertitre en Inter 700 |
+| Un code en mono en gras fabriqué (`font-semibold`) | DM Mono 500 (`font-medium`) |
 | Un bandeau à plat pour un avis | une carte flottante, avec sa croix |
 | Noir pur ou blanc pur pour le fond ou le texte courant en sombre, dans Sable | nuit `#151311` et texte `#E7E4DE` |
 | Blanc sur l'aplat d'une famille en sombre, dans Sable | l'encre nuit `#151311` (sur `#5BA5E5` pour Publier) |
