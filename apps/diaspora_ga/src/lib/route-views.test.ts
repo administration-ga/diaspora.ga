@@ -14,8 +14,10 @@ describe("routeViewOf", () => {
     ["/pages/amicale-lyon/gerer", "pending"],
     ["/mon-activite", "stream"],
     ["/mon-activite/demandes/r1", "pending"],
-    ["/messages", "reference"],
-    ["/messages/groupe/abc/infos", "reference"],
+    // Vague 1 bis : Messages dans la coque, une vue.
+    ["/messages", "view"],
+    ["/messages/groupe/abc/infos", "view"],
+    ["/actus", "reference"],
     ["/profil/ada/albums/a1", "stream"],
   ])("%s → %s", (pathname, view) => {
     expect(routeViewOf(pathname)).toBe(view)

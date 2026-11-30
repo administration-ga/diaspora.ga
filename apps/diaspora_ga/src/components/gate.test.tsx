@@ -202,7 +202,9 @@ describe("C-03 — le squelette d'attente a la forme de la page qui vient", () =
     ["/parametres", "view"],
     ["/moderation", "view"],
     ["/entrer", "reference"],
-    ["/messages/conversation/42", "reference"],
+    // Vague 1 bis (30/11/2026) : Messages dans la coque, une vue ; les actus restent une référence.
+    ["/messages/conversation/42", "view"],
+    ["/actus", "reference"],
     ["/verification", "stream"],
     ["/adresse-inconnue", "stream"],
   ])("%s : squelette %s", (pathname, kind) => {

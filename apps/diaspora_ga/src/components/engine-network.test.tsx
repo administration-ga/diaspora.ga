@@ -32,6 +32,11 @@ vi.mock("@antsia/social-features/messagerie", () => ({
   conversationHref: vi.fn(),
   dockStore: { openDraft: vi.fn(), detach: vi.fn() },
   draftKey: vi.fn(),
+  // Messages dans la coque : la frontière de session de la liste, sonde du réseau où elle est montée.
+  IcomListSessionBoundary: () => {
+    const network = useNetwork()
+    return <div data-testid="list-session-boundary" data-network-id={network.networkId} data-messages-presentation={network.messagesPresentation} />
+  },
 }))
 
 vi.mock("@antsia/ui/overlay", () => ({ useIsReseauMobile: () => false }))
@@ -135,6 +140,22 @@ describe("EngineIcom — accès de lecture au réseau distinct du droit de commu
 
     expect(mocks.probe).toHaveBeenLastCalledWith({ readingNetwork: null, icom: forbiddenIcom })
     expect(screen.queryByTestId("communication-shell")).not.toBeInTheDocument()
+  })
+
+  it("Messages dans la coque : l'îlot déclare « workspace » et monte la frontière de la liste à côté de la communication", () => {
+    renderEngine()
+
+    const boundary = screen.getByTestId("list-session-boundary")
+    expect(boundary).toHaveAttribute("data-network-id", expectedNetwork.networkId)
+    expect(boundary).toHaveAttribute("data-messages-presentation", "workspace")
+    expect(boundary.parentElement).toBe(screen.getByTestId("communication-shell").parentElement)
+  })
+
+  it("Messages dans la coque : iCom fermé, aucune frontière de liste", () => {
+    mocks.session = memberSession("en_attente")
+    renderEngine()
+
+    expect(screen.queryByTestId("list-session-boundary")).not.toBeInTheDocument()
   })
 
   it("attend le réseau avant de donner la lecture ou de monter la communication", () => {
