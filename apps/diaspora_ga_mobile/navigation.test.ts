@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test"
 import { incoming, destination, missingConsulateEntry } from "./navigation"
+import appConfig from "./app.json"
 test("seuls les liens associés ouvrent une session de passage", () => {
   const fields = new URLSearchParams({ state: "a".repeat(64), code: "b".repeat(64) })
   expect(incoming("https://diaspora.ga/mobile/ouvrir")).toBe("https://diaspora.ga/passerelle/consulat?mode=app")
@@ -34,6 +35,27 @@ test("un lien de téléphone ouvre le composeur système pour un numéro simple"
 })
 
 import { publicShareUrl, readShareRequest, smsComposerUrl } from "./share-links"
+
+test("l'avis de prise de contact entre dans l'app par sa référence et se résout dans la session web", () => {
+  const entry = "https://diaspora.ga/notifications/ouvrir"
+  for (const reference of ["avis_contact-01", "A".repeat(64)]) {
+    const link = entry + "?" + new URLSearchParams({ reference, destination: "/ailleurs" }) + "#confidentiel"
+    expect(incoming(link)).toBe(entry + "?reference=" + reference)
+    expect(publicShareUrl(new URL(link))).toBeNull()
+  }
+  for (const reference of ["x".repeat(65), "", "avec/espace", "fin\n"]) {
+    expect(incoming(entry + "?" + new URLSearchParams({ reference }))).toBe(entry)
+  }
+  expect(incoming(entry + "?reference=avis1&reference=avis2")).toBe(entry)
+  expect(incoming("https://tiers.test/notifications/ouvrir?reference=avis")).toBeNull()
+  expect(incoming("https://utilisateur@diaspora.ga/notifications/ouvrir?reference=avis")).toBeNull()
+})
+
+test("Android associe le chemin exact des avis à l'application", () => {
+  const path = "/notifications/ouvrir"
+  expect(appConfig.expo.android.intentFilters.flatMap(filter => filter.data))
+    .toContainEqual({ scheme: "https", host: "diaspora.ga", path })
+})
 
 test("les liens sociaux conservent leur cible à l'ouverture, sans reprendre les traceurs", () => {
   const base = "https://diaspora.ga"

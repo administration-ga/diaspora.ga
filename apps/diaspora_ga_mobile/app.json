@@ -53,6 +53,11 @@
             {
               "scheme": "https",
               "host": "diaspora.ga",
+              "path": "/notifications/ouvrir"
+            },
+            {
+              "scheme": "https",
+              "host": "diaspora.ga",
               "path": "/fil"
             },
             {

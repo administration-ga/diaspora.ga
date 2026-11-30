@@ -2,6 +2,7 @@ export function GET() {
   const components = [
     { "/": "/mobile/ouvrir" },
     { "/": "/mobile/retour" },
+    { "/": "/notifications/ouvrir" },
     { "/": "/fil" },
     { "/": "/@*" },
     { "/": "/pages/*/*", exclude: true },
