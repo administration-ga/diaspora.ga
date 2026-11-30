@@ -351,7 +351,7 @@ export const routes = {
   /** Créer une page d'association ou d'entreprise (DG-008). */
   newPage: (kind?: "association" | "company") => kind ? `/nouvelle-page?type=${kind}` : "/nouvelle-page",
   /** Gérer une page : publications, services/demandes, avis, emplois, identité, équipe, revendications et décisions de modération sous mandat vivant. */
-  pageManage: (handle: string, tab?: "identite" | "equipe" | "revendications" | "publications" | "services" | "demandes" | "avis" | "emplois" | "decisions") =>
+  pageManage: (handle: string, tab?: "identite" | "equipe" | "revendications" | "publications" | "services" | "demandes" | "avis" | "emplois" | "contacts" | "decisions") =>
     tab ? `/pages/${handle}/gerer?onglet=${tab}` : `/pages/${handle}/gerer`,
   /** Les décisions de modération qui ont retiré un contenu de la page, et son recours (P16 · G9). */
   pageDecisions: (handle: string) => `/pages/${handle}/gerer?onglet=decisions`,

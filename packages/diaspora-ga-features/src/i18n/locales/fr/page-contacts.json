@@ -1,0 +1,91 @@
+{
+  "pageContacts": {
+    "tab": "Prises de contact",
+    "entry": {
+      "write": "Écrire",
+      "writeAgain": "Écrire de nouveau",
+      "statusInsufficient": "Votre adhésion ne permet pas encore d'écrire à une page.",
+      "pendingHint": "L'équipe de la page accepte ou décline. Aucune coordonnée n'est transmise.",
+      "acceptedHint": "La page vous répond dans la conversation, au nom de la page.",
+      "withdraw": "Retirer ma prise de contact",
+      "withdrawn": "Votre prise de contact est retirée.",
+      "close": "Clore",
+      "closedDone": "La prise de contact est close.",
+      "state": {
+        "requested": "Prise de contact en attente",
+        "accepted": "Prise de contact acceptée",
+        "declined": "Prise de contact déclinée",
+        "closed": "Prise de contact close"
+      }
+    },
+    "sheet": {
+      "title": "Écrire à {{name}}",
+      "lead": "Votre message part à l'équipe de la page, qui accepte ou décline. Aucune coordonnée n'est échangée.",
+      "reason": "Motif",
+      "message": "Votre message",
+      "messageHint": "Texte seul, sans adresse, numéro ni courriel. {{max}} caractères au plus.",
+      "consent": "J'accepte que l'équipe de la page voie mon nom publié.",
+      "submit": "Envoyer",
+      "sending": "Envoi…",
+      "cancel": "Annuler",
+      "done": "Fermer",
+      "sent": "Votre prise de contact est envoyée."
+    },
+    "reason": {
+      "question": "Une question",
+      "membership": "Adhérer ou rejoindre",
+      "volunteering": "Proposer mon aide",
+      "partnership": "Proposer un partenariat",
+      "press": "Presse et médias",
+      "other": "Autre motif"
+    },
+    "declineReason": {
+      "out_of_scope": "Hors du champ de la page",
+      "not_available": "L'équipe n'est pas disponible",
+      "other": "Autre motif"
+    },
+    "declinedWith": "Motif : {{reason}}",
+    "team": {
+      "title": "Prises de contact",
+      "lead": "Les membres qui écrivent à la page. Acceptée, une prise de contact ouvre une conversation où la page répond d'une seule voix.",
+      "unavailable": "Les prises de contact ne sont pas disponibles ici.",
+      "empty": "Aucune prise de contact pour l'instant.",
+      "from": "De {{name}}",
+      "anonymous": "Membre au profil retiré",
+      "accept": "Accepter",
+      "decline": "Décliner",
+      "declineReasonLabel": "Motif du refus",
+      "close": "Clore",
+      "accepted": "Prise de contact acceptée.",
+      "acceptedNoThread": "Prise de contact acceptée. La conversation s'ouvrira quand le réseau ouvrira ces mises en relation.",
+      "declined": "Prise de contact déclinée.",
+      "closed": "Prise de contact close.",
+      "more": "Voir plus",
+      "settings": {
+        "title": "Accueillir les prises de contact",
+        "on": "La page accueille les prises de contact.",
+        "off": "La page n'accueille pas de prise de contact.",
+        "enable": "Accueillir les prises de contact",
+        "disable": "Ne plus accueillir",
+        "trustRequired": "Seule une page vérifiée ou officielle peut accueillir les prises de contact.",
+        "adminOnly": "Seuls les administrateurs de la page règlent l'accueil.",
+        "saved": "Réglage enregistré."
+      }
+    }
+  },
+  "errors": {
+    "page_contact_closed": "Cette page n'accueille pas de prise de contact pour l'instant.",
+    "page_contact_own_page": "Vous faites partie de l'équipe de cette page.",
+    "page_contact_already_open": "Vous avez déjà une prise de contact en cours avec cette page.",
+    "page_contact_idempotency_conflict": "Cet envoi a déjà servi pour un autre message. Envoyez de nouveau.",
+    "page_contact_consent_required": "Acceptez que l'équipe voie votre nom publié pour envoyer.",
+    "page_contact_reason_invalid": "Choisissez un motif.",
+    "page_contact_message_empty": "Écrivez un message.",
+    "page_contact_message_too_long": "Le message est trop long.",
+    "page_contact_contact_forbidden": "Retirez le courriel ou le numéro : la page vous répond dans la conversation.",
+    "page_contact_address_forbidden": "Retirez l'adresse exacte : la page vous répond dans la conversation.",
+    "page_contact_decline_reason_invalid": "Choisissez un motif de refus.",
+    "page_contact_not_pending": "Cette prise de contact a déjà changé d'état. Rechargez la page.",
+    "page_contact_trust_required": "Seule une page vérifiée ou officielle peut accueillir les prises de contact."
+  }
+}

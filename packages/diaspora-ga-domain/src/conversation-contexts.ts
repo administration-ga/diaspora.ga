@@ -10,7 +10,10 @@
  *     (D4) ; appels à partir d'une proposition (D5) ;
  *   · le mentorat : ouvert à l'acceptation, fermé à la clôture ;
  *   · la candidature : ouverte à la présélection, fermée à la non-sélection ou au retrait.
- *     Clore l'offre ne ferme rien (D6) ; une offre retirée par la modération ferme.
+ *     Clore l'offre ne ferme rien (D6) ; une offre retirée par la modération ferme ;
+ *   · la prise de contact avec une page (IM-06, nature ajoutée par la procédure fermée § 10.5) :
+ *     ouverte à l'acceptation par l'équipe, en texte seul et sans appel ; close par l'un ou
+ *     l'autre côté. Demandée, déclinée ou retirée avant l'acceptation, elle n'ouvre rien.
  *
  * Le chargeur de la tranche (`convex/modules/diaspora/conversationContexts.ts`) relit l'objet et
  * applique ces règles. Le moteur garde toute l'autorité : adhésion, vivacité, signataires
@@ -20,9 +23,10 @@
 import { MEMBERSHIP_STATUSES, hasCapability, type MembershipStatus } from "./eligibility"
 import type { JobApplicationStatus } from "./jobs"
 import { effectiveMentoringStatus, type MentoringRequestStatus } from "./mentoring"
+import type { PageContactStatus } from "./page-contacts"
 import { containsExactAddress, effectiveServiceRequestStatus, type ServiceRequestStatus } from "./service-requests"
 
-export const CONVERSATION_KINDS = ["diasporaServiceRequest", "diasporaMentoring", "diasporaJobApplication"] as const
+export const CONVERSATION_KINDS = ["diasporaServiceRequest", "diasporaMentoring", "diasporaJobApplication", "diasporaPageContact"] as const
 export type ConversationKind = (typeof CONVERSATION_KINDS)[number]
 
 export const CONVERSATION_PHASES = ["not_open", "open", "closed"] as const
@@ -54,6 +58,8 @@ const NOT_OPEN: ConversationFacts = Object.freeze({ phase: "not_open", callsEnga
 const CLOSED: ConversationFacts = Object.freeze({ phase: "closed", callsEngaged: false, responderFirst: false, attachments: NO_ATTACHMENTS })
 /** Engagée : les deux côtés écrivent et joignent ; appels possibles avec les deux accords. */
 const ENGAGED: ConversationFacts = Object.freeze({ phase: "open", callsEngaged: true, responderFirst: false, attachments: BOTH_ATTACHMENTS })
+/** Prise de contact acceptée : ouverte aux deux côtés, texte seul, aucun appel (décision 3 du plan 04). */
+const TEXT_ONLY: ConversationFacts = Object.freeze({ phase: "open", callsEngaged: false, responderFirst: false, attachments: NO_ATTACHMENTS })
 /** Demande envoyée : ouverte, le répondant parle d'abord, aucun appel avant une proposition. */
 const AWAITING_RESPONDER: ConversationFacts = Object.freeze({ phase: "open", callsEngaged: false, responderFirst: true, attachments: BOTH_ATTACHMENTS })
 
@@ -106,7 +112,17 @@ export function jobApplicationConversation(
 }
 
 /**
- * Le statut d'écriture de chaque côté, pour les trois natures : le premier statut qui porte la
+ * Prise de contact avec une page (IM-06) : ouverte à l'acceptation par l'équipe ; close après
+ * une acceptation, elle se relit en lecture seule. Demandée, déclinée, ou retirée avant toute
+ * acceptation (`acceptedAt` absent), elle n'a jamais ouvert de conversation.
+ */
+export function pageContactConversation(contact: { readonly status: PageContactStatus; readonly acceptedAt: number | null }): ConversationFacts {
+  if (contact.status === "accepted") return TEXT_ONLY
+  return contact.status === "closed" && contact.acceptedAt !== null ? CLOSED : NOT_OPEN
+}
+
+/**
+ * Le statut d'écriture de chaque côté, pour les quatre natures : le premier statut qui porte la
  * capacité « communiquer » (messagerie, appels) de DIASPORA.GA.
  */
 export const CONVERSATION_WRITE_MIN_STATUS = "declaree" as const satisfies MembershipStatus

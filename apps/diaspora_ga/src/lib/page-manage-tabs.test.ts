@@ -3,13 +3,18 @@ import { describe, expect, it } from "vitest"
 
 import { offeredManageTabs, PAGE_MANAGE_TABS, pageManageTabOffered, type PageManageServed } from "./page-manage-tabs"
 
-const ALL: PageManageServed = { servicesOpen: true, reviews: true, jobs: true, decisions: true }
-const NONE: PageManageServed = { servicesOpen: false, reviews: false, jobs: false, decisions: false }
+const ALL: PageManageServed = { servicesOpen: true, reviews: true, jobs: true, decisions: true, contacts: true }
+const NONE: PageManageServed = { servicesOpen: false, reviews: false, jobs: false, decisions: false, contacts: false }
 const CORE = ["publications", "identite", "equipe", "revendications"]
 
 describe("les onglets de gestion qu'une page offre (CH-816, P0)", () => {
-  it("l'ordre de la gestion : publications, services, demandes, avis, emplois, identité, équipe, revendications, décisions", () => {
-    expect(PAGE_MANAGE_TABS).toEqual(["publications", "services", "demandes", "avis", "emplois", "identite", "equipe", "revendications", "decisions"])
+  it("l'ordre de la gestion : publications, services, demandes, avis, emplois, prises de contact, identité, équipe, revendications, décisions", () => {
+    expect(PAGE_MANAGE_TABS).toEqual(["publications", "services", "demandes", "avis", "emplois", "contacts", "identite", "equipe", "revendications", "decisions"])
+  })
+
+  it.each(["institution", "media", "community", "association", "company"] as const)("IM-06 : une page « %s » offre ses prises de contact quand elles sont servies", (kind: PageOwnerKind) => {
+    expect(pageManageTabOffered("contacts", kind, ALL)).toBe(true)
+    expect(pageManageTabOffered("contacts", kind, { ...ALL, contacts: false })).toBe(false)
   })
 
   it.each(["company", "association"] as const)("services fermés, une page « %s » n'offre ni services, ni demandes, ni avis", (kind) => {

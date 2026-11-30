@@ -123,6 +123,7 @@ import { createEngineNotificationOpening } from "./engine-notification-opening"
 import { createEngineDemoAccounts } from "./engine-demo-accounts"
 import { createEngineDemoGate, demoGateTokenFor, demoGateTokens, toDemoGateState } from "./engine-demo-gate"
 import { createEnginePageDecisions } from "./engine-page-decisions"
+import { createEnginePageContacts } from "./engine-page-contacts"
 import { startIdnSignIn, useEngineEntryDoors } from "./engine-idn"
 import { createEngineNetworkFeatures } from "./engine-network-features"
 import { createEngineCallSettings } from "./engine-call-settings"
@@ -271,6 +272,8 @@ export function createEngineDataSource(deps: EngineSourceDeps): DiasporaGaDataSo
     // P16 · G9 : décisions qui ont retiré un contenu porté par une page, et leur recours.
     pageDecisions: createEnginePageDecisions(deps),
     conversations: createEngineConversations(deps),
+    // IM-06 : écrire à une page, prise de contact acceptée par l'équipe (`diaspora/pageContacts`).
+    pageContacts: createEnginePageContacts(deps),
     // Comptes de démonstration par acteur : développement local du moteur seulement.
     demoAccounts: createEngineDemoAccounts(deps),
     // CH-817 (lot A1) : la porte des comptes de démonstration (numéro WhatsApp, code, session de l'onglet).

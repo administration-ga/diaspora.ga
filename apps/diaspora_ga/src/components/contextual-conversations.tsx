@@ -39,7 +39,9 @@ function isDiasporaGaRule(code: string): code is ConversationTextRefusal {
 /**
  * L'écran d'un objet, de mon côté : une demande se relit à la même adresse des deux
  * côtés (la fiche sait qui la lit) ; une candidature s'ouvre chez la personne qui
- * candidate ou dans les emplois de l'équipe.
+ * candidate ou dans les emplois de l'équipe ; une prise de contact (IM-06) se gère
+ * depuis « Mes pages » pour l'équipe, et se relit dans l'annuaire des pages pour qui
+ * a écrit (la conversation ne porte que l'identifiant de l'objet, jamais l'adresse de la page).
  */
 export function contextualObjectHref(object: ContextualObjectRefView, side: ConversationSide | null): string {
   switch (object.kind) {
@@ -49,6 +51,8 @@ export function contextualObjectHref(object: ContextualObjectRefView, side: Conv
       return routes.myMentoring()
     case "diasporaJobApplication":
       return side === "responder" ? routes.myActivity("emplois") : routes.myApplications()
+    case "diasporaPageContact":
+      return side === "responder" ? routes.myActivity("pages") : routes.pages()
   }
 }
 

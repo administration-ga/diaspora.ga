@@ -10,6 +10,7 @@ import {
   useFeatureGate,
   useJobs,
   usePageAdmin,
+  usePageContacts,
   usePageDecisions,
   useServiceReviews,
   type ActionErrorCode,
@@ -38,7 +39,8 @@ export function usePageManageServed(): PageManageServed {
   const reviews = !!useServiceReviews()?.usePageReviews
   const jobs = useJobs() !== null
   const decisions = usePageDecisions() !== null
-  return { servicesOpen, reviews, jobs, decisions }
+  const contacts = usePageContacts() !== null
+  return { servicesOpen, reviews, jobs, decisions, contacts }
 }
 
 export function PageAdminUnavailable() {

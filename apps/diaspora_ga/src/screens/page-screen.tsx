@@ -32,6 +32,7 @@ import { PagePostPages } from "@/components/feed-pages"
 import { PageAdminEntry } from "@/components/page-admin-entry"
 import { PageOrphanNotice } from "@/components/page-orphan-notice"
 import { PageAbout } from "@/components/page-about"
+import { PageContactEntry } from "@/components/page-contact-entry"
 import { PageContentViews } from "@/components/page-content-views"
 import { PageJobsSection } from "@/components/page-jobs-section"
 import { PageServiceReviews } from "@/components/page-reviews-section"
@@ -207,11 +208,12 @@ function PageFiche(props: { view: PageDetailView; membership: MembershipView; ca
               />
             ) : null}
             {/*
-              * Aucun « Écrire » sans fonction (AS-07, étape 1) : écrire à une page attend la prise
-              * de contact du moteur (IM-06). Une entreprise ou une association mène à ses services ;
-              * une institution renvoie vers consulat.ga, dessous (VC-01) ; un média ou une page de
-              * communauté n'offre aucun contact pour l'instant.
+              * AS-07, étape 2 (IM-06) : « Écrire » n'existe que si la page accueille les prises de
+              * contact (page vérifiée ou officielle, réglage de ses administrateurs) ; l'équipe
+              * accepte, puis répond d'une seule voix. Une entreprise ou une association mène aussi à
+              * ses services ; une institution renvoie vers consulat.ga, dessous (VC-01).
               */}
+            {view.viewer.role === null ? <PageContactEntry pageId={page.id} pageName={page.name} canWrite={props.membership.canPublish} /> : null}
             {serviceProvider && view.viewer.role === null ? <PageServiceContactEntry pageHandle={page.handle} variant={props.capability && !view.viewer.following ? "outline" : "commerce"} /> : null}
             <PageAdminEntry pageId={page.id} handle={page.handle} viewerRole={view.viewer.role} claimable={page.claimable && !orphan} />
             <AssociationMembershipEntry pageId={page.id} handle={page.handle} ownerKind={page.ownerKind} />

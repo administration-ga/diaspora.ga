@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("pageAdmin.manage.metaTitle") }
 }
 
-const TABS: readonly PageManageTab[] = ["identite", "equipe", "revendications", "publications", "services", "demandes", "avis", "emplois", "decisions"]
+const TABS: readonly PageManageTab[] = ["identite", "equipe", "revendications", "publications", "services", "demandes", "avis", "emplois", "contacts", "decisions"]
 
 /** L'onglet porté par l'adresse (`?onglet=`), ou l'identité. */
 function tabOf(raw: string | string[] | undefined): PageManageTab {

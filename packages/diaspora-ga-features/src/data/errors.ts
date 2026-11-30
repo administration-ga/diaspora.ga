@@ -19,6 +19,7 @@ import { SERVICE_REVIEW_ERROR_CODES } from "./service-reviews-port"
 import { SERVICE_ERROR_CODES } from "./services-port"
 import { CONTENT_REPORT_ERROR_CODES } from "./content-reports-port"
 import { CONVERSATION_ERROR_CODES } from "./conversations-port"
+import { PAGE_CONTACT_ERROR_CODES } from "./page-contacts-port"
 import { MUTUAL_AID_ERROR_CODES } from "./mutual-aid-port"
 import { ARRIVAL_KIT_ERROR_CODES } from "./arrival-kit-port"
 import { MENTORING_ERROR_CODES } from "./mentoring-port"
@@ -160,6 +161,8 @@ export const ACTION_ERROR_CODES = [
   ...JOB_ERROR_CODES,
   ...MODERATION_DESK_ERROR_CODES,
   ...CONVERSATION_ERROR_CODES,
+  // IM-06 : la prise de contact avec une page.
+  ...PAGE_CONTACT_ERROR_CODES,
   // Entrée par IDN (EA-02) : départ refusé, retour d'un refus ou d'un échec chez IDN.
   ...ENTRY_DOORS_ERROR_CODES,
   ...CALL_SETTINGS_ERROR_CODES,

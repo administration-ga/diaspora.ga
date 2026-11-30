@@ -1,0 +1,91 @@
+{
+  "pageContacts": {
+    "tab": "Contact requests",
+    "entry": {
+      "write": "Write",
+      "writeAgain": "Write again",
+      "statusInsufficient": "Your membership does not yet allow you to write to a page.",
+      "pendingHint": "The page team accepts or declines. No contact details are shared.",
+      "acceptedHint": "The page replies to you in the conversation, on behalf of the page.",
+      "withdraw": "Withdraw my contact request",
+      "withdrawn": "Your contact request has been withdrawn.",
+      "close": "Close",
+      "closedDone": "The contact request is closed.",
+      "state": {
+        "requested": "Contact request pending",
+        "accepted": "Contact request accepted",
+        "declined": "Contact request declined",
+        "closed": "Contact request closed"
+      }
+    },
+    "sheet": {
+      "title": "Write to {{name}}",
+      "lead": "Your message goes to the page team, which accepts or declines. No contact details are exchanged.",
+      "reason": "Reason",
+      "message": "Your message",
+      "messageHint": "Text only, without an address, phone number or email. {{max}} characters at most.",
+      "consent": "I agree that the page team can see my published name.",
+      "submit": "Send",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "done": "Close",
+      "sent": "Your contact request has been sent."
+    },
+    "reason": {
+      "question": "A question",
+      "membership": "Join or become a member",
+      "volunteering": "Offer my help",
+      "partnership": "Suggest a partnership",
+      "press": "Press and media",
+      "other": "Another reason"
+    },
+    "declineReason": {
+      "out_of_scope": "Outside the page's scope",
+      "not_available": "The team is not available",
+      "other": "Another reason"
+    },
+    "declinedWith": "Reason: {{reason}}",
+    "team": {
+      "title": "Contact requests",
+      "lead": "Members who write to the page. Once accepted, a contact request opens a conversation where the page replies with a single voice.",
+      "unavailable": "Contact requests are not available here.",
+      "empty": "No contact requests yet.",
+      "from": "From {{name}}",
+      "anonymous": "Member whose profile was withdrawn",
+      "accept": "Accept",
+      "decline": "Decline",
+      "declineReasonLabel": "Reason for declining",
+      "close": "Close",
+      "accepted": "Contact request accepted.",
+      "acceptedNoThread": "Contact request accepted. The conversation will open once the network opens these connections.",
+      "declined": "Contact request declined.",
+      "closed": "Contact request closed.",
+      "more": "Show more",
+      "settings": {
+        "title": "Accept contact requests",
+        "on": "The page accepts contact requests.",
+        "off": "The page does not accept contact requests.",
+        "enable": "Accept contact requests",
+        "disable": "Stop accepting",
+        "trustRequired": "Only a verified or official page can accept contact requests.",
+        "adminOnly": "Only the page administrators manage this setting.",
+        "saved": "Setting saved."
+      }
+    }
+  },
+  "errors": {
+    "page_contact_closed": "This page does not accept contact requests for now.",
+    "page_contact_own_page": "You are part of this page's team.",
+    "page_contact_already_open": "You already have a contact request in progress with this page.",
+    "page_contact_idempotency_conflict": "This sending was already used for another message. Send again.",
+    "page_contact_consent_required": "Agree that the team can see your published name in order to send.",
+    "page_contact_reason_invalid": "Choose a reason.",
+    "page_contact_message_empty": "Write a message.",
+    "page_contact_message_too_long": "The message is too long.",
+    "page_contact_contact_forbidden": "Remove the email or phone number: the page replies to you in the conversation.",
+    "page_contact_address_forbidden": "Remove the exact address: the page replies to you in the conversation.",
+    "page_contact_decline_reason_invalid": "Choose a reason for declining.",
+    "page_contact_not_pending": "This contact request has already changed. Reload the page.",
+    "page_contact_trust_required": "Only a verified or official page can accept contact requests."
+  }
+}

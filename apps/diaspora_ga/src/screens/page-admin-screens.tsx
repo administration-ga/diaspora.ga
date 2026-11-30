@@ -38,6 +38,7 @@ import { ClaimStatusChip, ErrorNotice, PageAdminUnavailable, usePageManageServed
 import { PageClaimPanel } from "@/components/page-claim-form"
 import { PageCreateForm, VerifiedMembershipRequired } from "@/components/page-create-form"
 import { PageDecisionsPanel } from "@/components/page-decisions-panel"
+import { PageContactsPanel } from "@/components/page-contacts-panel"
 import { PageIdentityForm } from "@/components/page-identity-form"
 import { PageTeamPanel } from "@/components/page-team-panel"
 import { PagePublicationsPanel } from "@/components/page-publications-panel"
@@ -59,6 +60,7 @@ const TAB_LABELS: Readonly<Record<PageManageTab, string>> = {
   demandes: "pageServiceManagement.tabRequests",
   avis: "pageReviews.tab",
   emplois: "pageAdmin.manage.tab.jobs",
+  contacts: "pageContacts.tab",
   decisions: "pageDecisions.tab",
 }
 
@@ -257,6 +259,7 @@ function ManageView(props: { readonly management: PageManagement; readonly page:
         : tab === "avis" ? <PageServiceReviews pageId={page.id} personId={props.membership.personId} mode="manage" />
         : tab === "decisions" ? <PageDecisionsPanel pageId={page.id} />
         : tab === "emplois" ? <JobRecruiterPanel key={page.id} pageId={page.id} pageHandle={page.handle} />
+        : tab === "contacts" ? <PageContactsPanel key={page.id} pageId={page.id} />
         : <><Card className="p-5">
         {tab === "identite" ? (
           page.myRole === "admin" ? (

@@ -389,8 +389,8 @@ export function isServiceIdempotencyKey(value: string): boolean {
   return /^[A-Za-z0-9_-]{16,128}$/.test(value)
 }
 
-/** Empreinte 64 bits non cryptographique (variante de cyrb53) : comparer deux corps, pas les protéger. */
-function hash64(text: string): string {
+/** Empreinte 64 bits non cryptographique (variante de cyrb53) : comparer deux corps, pas les protéger (partagée avec `page-contacts.ts`). */
+export function hash64(text: string): string {
   let h1 = 0xdeadbeef
   let h2 = 0x41c6ce57
   for (let index = 0; index < text.length; index += 1) {
