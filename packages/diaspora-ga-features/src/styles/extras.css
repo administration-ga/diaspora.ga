@@ -78,13 +78,12 @@
   --dg-demo-bg: var(--esp-tone-amber-bg);
   --dg-demo-fg: var(--esp-tone-amber);
 
-  /* Sélection, jamais par un contour : la puce choisie prend l'aplat d'identité
+  /* Sélection, jamais par un contour : le filtre choisi prend l'aplat d'identité
      (maquette, `.chip.on`) ; le curseur d'un sélecteur segmenté est la carte posée
-     sur le creux de sa piste, avec une ombre d'un souffle (`.seg > .on`). */
+     sur le creux de sa piste, sans ombre : seul ce qui flotte en porte une (D10). */
   --dg-chosen-bg: var(--primary-fill);
   --dg-chosen-fg: var(--primary-fill-on);
   --dg-thumb: var(--card);
-  --dg-shadow-thumb: 0 1px 3px color-mix(in srgb, var(--esp-neutral-900) 14%, transparent);
 
   /* Bouton destructif : le texte posé sur l'aplat de danger du thème. */
   --destructive-foreground: var(--role-danger-on);
@@ -115,8 +114,7 @@
 .dark [data-charte="diaspora-ga"],
 .dark[data-charte="diaspora-ga-gaboma"],
 .dark [data-charte="diaspora-ga-gaboma"] {
-  /* En sombre, l'ombre du curseur et le voile se renforcent pour rester visibles sur la nuit. */
-  --dg-shadow-thumb: 0 1px 3px color-mix(in srgb, var(--esp-neutral-900) 60%, transparent);
+  /* En sombre, le voile se renforce pour rester visible sur la nuit. */
   --dg-scrim: color-mix(in srgb, var(--esp-neutral-900) 72%, transparent);
 }
 

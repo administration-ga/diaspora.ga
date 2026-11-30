@@ -1198,7 +1198,7 @@ function CreateMenu(props: { placement: "rail" | "header"; formats: readonly Cre
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button aria-label={t("nav.create.label")} type="button" className={mobile ? HEADER_PUBLISH_CLASS : "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-fab bg-primary px-3 font-semibold text-primary-foreground hover:bg-[var(--primary-fill-hover)] focus-visible:shadow-focus"}>
+        <button aria-label={t("nav.create.label")} type="button" className={mobile ? HEADER_PUBLISH_CLASS : "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-fab bg-primary-fill px-3 font-semibold text-primary-on hover:bg-primary-fill-hover focus-visible:shadow-focus"}>
           <PlusIcon aria-hidden className="size-5" />
           {mobile ? null : t("nav.create.label")}
         </button>
@@ -1211,7 +1211,7 @@ function CreateMenu(props: { placement: "rail" | "header"; formats: readonly Cre
             nextAction.current = null
             if (open) queueMicrotask(open)
           }}
-          className="z-60 w-52 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-float">
+          className="z-60 w-52 rounded-float bg-popover p-1.5 text-popover-foreground shadow-float">
           <CreationActions formats={props.formats}
             onPost={props.onPost ? () => { nextAction.current = props.onPost } : null}
             onLive={() => { nextAction.current = launchConference }} />

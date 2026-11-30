@@ -37,11 +37,14 @@ export function DemoBanner(props: { action?: ReactNode; onDismiss?: () => void; 
  * Le repère « Démo » de l'en-tête ; `onClick` rouvre la carte qui l'explique.
  * Sous 380 px, il ne garde que son icône (le libellé reste lu par les lecteurs
  * d'écran) : l'en-tête d'un téléphone de 320 px tient sur une ligne.
+ *
+ * Une étiquette de 11 px, cliquable ou non, prend l'angle des badges, 6 px (D13) :
+ * le geste n'en change pas la forme.
  */
 export function DemoChip(props: { onClick?: () => void; className?: string }) {
   const { t } = useDiasporaGaT()
   const className = cn(
-    "inline-flex h-7 shrink-0 items-center gap-1 rounded-[var(--esp-r-chrome)] bg-demo px-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-demo-foreground max-[379px]:px-2 [&_svg]:size-3.5",
+    "inline-flex h-7 shrink-0 items-center gap-1 rounded-badge bg-demo px-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-demo-foreground max-[379px]:px-2 [&_svg]:size-3.5",
     props.className,
   )
   const content = (
