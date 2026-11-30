@@ -17,6 +17,7 @@ export const MEMBER_MENU_HREFS: { readonly [Key in Exclude<MemberMenuRouteKey, "
   messages: () => routes.messages(),
   profile: (handle) => routes.profile(handle),
   settings: () => routes.settings(),
+  mySpace: () => routes.mySpace(),
   myServiceRequests: () => routes.myServiceRequests(),
   myActivity: () => routes.myActivity(),
   myAssociations: () => routes.myAssociations(),

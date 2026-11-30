@@ -21,6 +21,9 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   "/contact": "view",
   "/parametres": "view",
   "/mes-donnees": "view",
+  // Lot 3 (30/11/2026) : le guichet de modération (2 986 px au bureau) et « Mon espace » (C-01).
+  "/moderation": "view",
+  "/mon-espace": "view",
 
   // ── Flux : le document défile (à confirmer au lot 6) ──
   "/fil": "stream",
@@ -45,6 +48,13 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   "/profil/[handle]/albums/[albumId]": "stream",
   "/relations": "stream",
   "/enregistrements": "stream",
+  // Lot 3 : les listes de l'espace personnel (choix du 24/11, confirmé le 30/11 : une liste est une page de « Fil »).
+  "/mon-activite": "stream",
+  "/mes-demandes": "stream",
+  "/mes-associations": "stream",
+  "/mes-candidatures": "stream",
+  "/mes-mentorats": "stream",
+  "/parrainer": "stream",
 
   // ── Références : la porte, la vitrine, la charte, les transits ──
   "/": "reference",
@@ -64,17 +74,14 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   "/evenements": "reference",
   // Le transit d'une notification poussée.
   "/notifications/ouvrir": "reference",
+  // Lot 3 : les trois surfaces du moteur, plein écran ou montées telles quelles, ne portent pas nos volets.
+  "/messages/[[...chemin]]": "reference",
+  "/actus/[[...chemin]]": "reference",
+  "/direct/[id]": "reference",
 
   // ── En attente de leur lot ──
-  "/moderation": "pending",
-  "/mon-activite": "pending",
   "/mon-activite/demandes/[requestId]": "pending",
-  "/mes-demandes": "pending",
   "/mes-demandes/[requestId]": "pending",
-  "/mes-associations": "pending",
-  "/mes-candidatures": "pending",
-  "/mes-mentorats": "pending",
-  "/parrainer": "pending",
   "/verification": "pending",
   "/nouvelle-page": "pending",
   "/pages/[handle]/gerer": "pending",
@@ -86,8 +93,4 @@ export const ROUTE_VIEWS: Readonly<Record<string, RouteView>> = {
   "/entraide/[itemId]": "pending",
   "/mentorat/[mentorId]": "pending",
   "/kit-arrivee/[resourceId]": "pending",
-  // Les trois surfaces du moteur : à reclasser `reference` si elles ne peuvent pas porter nos volets.
-  "/messages/[[...chemin]]": "pending",
-  "/actus/[[...chemin]]": "pending",
-  "/direct/[id]": "pending",
 }

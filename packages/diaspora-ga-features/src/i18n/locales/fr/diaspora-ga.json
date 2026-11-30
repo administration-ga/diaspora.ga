@@ -30,7 +30,8 @@
     "members": "Membres",
     "relations": "Mes relations",
     "messages": "Messages",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "mySpace": "Mon espace"
   },
   "footer": {
     "label": "Informations",
@@ -1443,5 +1444,22 @@
     "network_unavailable": "DIASPORA est injoignable pour le moment. Réessayez dans un instant.",
     "status_insufficient": "Votre statut ne permet pas encore ce geste : demandez un parrainage ou vérifiez votre inscription consulaire.",
     "headline_too_long": "L’accroche est trop longue (160 caractères maximum)."
+  },
+  "mySpace": {
+    "title": "Mon espace",
+    "lead": "Vos demandes, vos pages, vos associations et vos activités, réunies sur une seule page.",
+    "paneLabel": "Mes espaces",
+    "empty": "Rien à afficher pour le moment.",
+    "cards": {
+      "myRequests": "Les services que vous avez demandés, et où ils en sont.",
+      "myActivity": "Les pages que vous animez : offres, demandes reçues, emplois.",
+      "myAssociations": "Vos adhésions et vos demandes d'adhésion.",
+      "myApplications": "Vos candidatures aux offres d'emploi.",
+      "myMentoring": "Vos mentorats, donnés ou reçus.",
+      "relations": "Vos relations, et les demandes reçues ou envoyées.",
+      "bookmarks": "Les publications que vous avez enregistrées.",
+      "sponsor": "Parrainer un proche et suivre vos parrainages.",
+      "moderation": "La file de modération et les pages à vérifier."
+    }
   }
 }

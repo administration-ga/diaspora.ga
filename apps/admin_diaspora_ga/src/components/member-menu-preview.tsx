@@ -2,7 +2,7 @@
 
 import { cn } from "@diaspora-ga/features"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
-import {
+import { MEMBER_MENU_ENTRIES, MEMBER_MY_SPACE_ENTRY,
   MEMBER_CREATE_ICONS,
   MEMBER_GATEWAY_GROUP_LABEL_KEY,
   MEMBER_GATEWAY_ICONS,
@@ -54,6 +54,13 @@ export function MemberMenuPreview(props: { menu: MemberMenu; className?: string 
       </PreviewPanel>
       <PreviewPanel title={t("preview.account")}>
         <EntryList entries={menu.account} dense />
+        {/* C-01 (vague 1, 30/11/2026) : les entrées personnelles et des responsables sont les cartes de la
+            page « Mon espace », où mène l'entrée du même nom. */}
+        {menu.personal.length > 0 ? (
+          <PreviewGroup label={members(MEMBER_MENU_ENTRIES[MEMBER_MY_SPACE_ENTRY].labelKey)}>
+            <EntryList entries={menu.personal} dense />
+          </PreviewGroup>
+        ) : null}
         {/* CH-863 : les passerelles vers une autre application (« Démarches administratives »), chacune
             réglée par son module du réseau (fermé par défaut) ; l'application des membres les monte
             avant « Mes données », si l'adresse de l'autre application est configurée. */}
@@ -142,6 +149,7 @@ function EntryList(props: { entries: readonly MemberMenuEntry[]; dense?: boolean
 const PLACEMENT_KEYS: Readonly<Record<MemberMenuChange["placement"], string>> = {
   bar: "menuChange.placement.bar",
   account: "menuChange.placement.account",
+  mySpace: "menuChange.placement.mySpace",
   // CH-863 : le groupe des passerelles du menu du compte, nommé par son titre de membre (`group`).
   gateways: "menuChange.placement.gateways",
   create: "menuChange.placement.create",

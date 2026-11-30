@@ -282,11 +282,11 @@ describe("coque — passerelle consulat.ga au bureau, dans le menu du compte", (
     expect(entry).toHaveAttribute("referrerpolicy", "no-referrer")
     expect(entry).toHaveAttribute("target", "_blank")
     expect(entry).toHaveAccessibleDescription(t("consulateGateway.entry.hint"))
-    // L'ordre des familles : « Mon espace », puis les démarches, puis « Mes données ».
+    // L'ordre des familles : l'entrée « Mon espace » (C-01), puis les démarches, puis « Mes données ».
     const order = Array.from(menu.querySelectorAll('[role="group"], [role="menuitem"]')).map((node) =>
       node.getAttribute("role") === "group" ? `[${node.getAttribute("aria-labelledby") ? document.getElementById(node.getAttribute("aria-labelledby")!)?.textContent : ""}]` : node.textContent,
     )
-    const space = order.indexOf("[Mon espace]")
+    const space = order.indexOf("Mon espace")
     const gateway = order.indexOf(`[${GROUP}]`)
     const data = order.indexOf("Mes données")
     expect(space).toBeGreaterThan(-1)

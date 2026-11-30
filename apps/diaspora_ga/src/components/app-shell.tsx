@@ -40,6 +40,8 @@ import { BrandLogo } from "@diaspora-ga/features/brand/logo"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
 import {
   MEMBER_DATA_ENTRY,
+  MEMBER_MY_SPACE_ENTRY,
+  type MemberMenu,
   MEMBER_GATEWAY_GROUP_LABEL_KEY,
   MEMBER_GATEWAY_ICONS,
   MEMBER_INFORMATION_ENTRIES,
@@ -79,7 +81,7 @@ import {
 import { createFormatOf, type CreateFormat } from "@/lib/create-menu"
 import { publicEnv } from "@/lib/env"
 import { memberMenuHref } from "@/lib/member-menu"
-import { navDestinationOf, type NavDestination } from "@/lib/nav-destinations"
+import { MY_SPACE_DESTINATION, navDestinationOf, PERSONAL_DESTINATIONS, type NavDestination } from "@/lib/nav-destinations"
 import { featureOfPath } from "@/lib/network-features"
 import { isPlainClick } from "@/lib/plain-click"
 import { routes } from "@/lib/routes"
@@ -243,7 +245,14 @@ function withinAny(pathname: string, hrefs: readonly string[]): boolean {
 function navEntryOf(entry: MemberMenuEntry, context: { readonly handle: string; readonly current: NavDestination | null; readonly pathname: string; readonly messagesUnread: number }): NavEntry {
   const href = memberMenuHref(entry, context.handle)
   const information = (MEMBER_INFORMATION_ENTRIES as readonly string[]).includes(entry.id)
-  const active = entry.id === MEMBER_DATA_ENTRY ? false : information ? withinAny(context.pathname, [href]) : context.current === entry.id
+  // C-01 : « Mon espace » est courant sur sa page et sur chacune de ses cartes.
+  const active = entry.id === MEMBER_DATA_ENTRY
+    ? false
+    : information
+      ? withinAny(context.pathname, [href])
+      : entry.id === MEMBER_MY_SPACE_ENTRY
+        ? context.current === MY_SPACE_DESTINATION || (PERSONAL_DESTINATIONS as readonly string[]).includes(context.current ?? "")
+        : context.current === entry.id
   return {
     id: entry.id,
     href,
@@ -252,6 +261,30 @@ function navEntryOf(entry: MemberMenuEntry, context: { readonly handle: string; 
     active,
     ...(entry.id === "messages" ? { unread: context.messagesUnread } : {}),
   }
+}
+
+/**
+ * Le menu exact d'un membre, par la règle partagée avec l'aperçu d'admin.diaspora.ga (fiche CH-815, § 5) :
+ * la barre (Fil, Membres, Services, Communautés, Messages selon les modules et iCom), le menu du compte,
+ * les cartes de « Mon espace » (`personal`, C-01) et « Créer ». La coque et la page « Mon espace » le lisent.
+ */
+export function useMemberMenuOf(membership: MembershipView): MemberMenu {
+  const icom = useIcomNetwork()
+  const network = useEngineNetwork()
+  const features = useFeatureGate()
+  const desk = (useModerationDesk() ?? NO_MODERATION_DESK).useDesk(membership.personId)
+  const holdsPageRole = useHoldsPageRole()
+  const holdsAssociation = useHoldsAssociation()
+  return memberMenu({
+    openFeatures: NETWORK_FEATURES.filter((key) => features.isOpen(key)),
+    icom: icom !== null,
+    engineNetwork: network !== null,
+    canPublish: membership.canPublish,
+    status: membership.status,
+    holdsPageRole,
+    holdsAssociation,
+    moderator: desk.status === "ready" && desk.data !== null,
+  })
 }
 
 /**
@@ -412,28 +445,14 @@ export function AppShell(props: AppShellProps) {
   const current = navDestinationOf(pathname, membership.handle)
   // ADR-0041 du moteur : les modules ouverts sur le réseau ; la barre et le menu du compte n'offrent que ceux-là.
   const features = useFeatureGate()
-  const desk = (useModerationDesk() ?? NO_MODERATION_DESK).useDesk(membership.personId)
-  const holdsPageRole = useHoldsPageRole()
-  const holdsAssociation = useHoldsAssociation()
-  // Le menu exact, par la règle partagée avec l'aperçu d'admin.diaspora.ga (fiche CH-815, § 5) :
-  // la barre (Fil, Membres, Services, Communautés, Messages selon les modules et iCom), le menu du
-  // compte (dont « Mon espace » et les entrées des responsables) et « Créer ».
-  const menu = memberMenu({
-    openFeatures: NETWORK_FEATURES.filter((key) => features.isOpen(key)),
-    icom: icom !== null,
-    engineNetwork: network !== null,
-    canPublish,
-    status: membership.status,
-    holdsPageRole,
-    holdsAssociation,
-    moderator: desk.status === "ready" && desk.data !== null,
-  })
+  const menu = useMemberMenuOf(membership)
   const entryContext = { handle: membership.handle, current, pathname, messagesUnread: icom === null ? 0 : messagesUnread }
   const rail = menu.rail.map((entry) => navEntryOf(entry, entryContext))
   const phoneBar = menu.phoneBar.map((entry) => navEntryOf(entry, entryContext))
   // Sur le hub de son pays sans « Communautés » dans la barre, « Mon pays » est l'entrée courante (une entrée l'est toujours).
   const homeCountryCurrent = current === "communities" && !rail.some((entry) => entry.id === "communities")
   const account = menu.account.map((entry) => navEntryOf(entry, entryContext))
+  // C-01 : les entrées personnelles ne sont plus dans le menu du compte, elles sont les cartes de « Mon espace ».
   const personalIds = new Set<EntryId>(menu.personal.map((entry) => entry.id))
   const accountGroups: AccountGroups = {
     own: account.filter((entry) => !personalIds.has(entry.id) && entry.id !== MEMBER_DATA_ENTRY),
@@ -443,7 +462,9 @@ export function AppShell(props: AppShellProps) {
   const information = menu.information.map((entry) => navEntryOf(entry, entryContext))
   // La page personnelle courante (amendement 5 b) : la carte de l'avatar du rail la dit, puisque le
   // rail n'a plus d'entrée pour elle.
-  const accountCurrent = [...account, ...information].find((entry) => entry.active) ?? null
+  // C-01 : sur une page personnelle, la carte dit cette page (« Mes relations »), pas seulement « Mon espace ».
+  const personalCurrent = menu.personal.map((entry) => navEntryOf(entry, entryContext)).find((entry) => entry.active) ?? null
+  const accountCurrent = personalCurrent ?? [...account, ...information].find((entry) => entry.active) ?? null
   // Le menu « Créer » (modèle du réseau de l'administration) : le live et les actus suivent iCom, l'inscription la règle partagée.
   const create = menu.create.map(createFormatOf)
   // Le live, offert par la même règle que « Créer → Un live » (interrupteur du direct, publication et iCom

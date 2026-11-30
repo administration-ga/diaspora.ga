@@ -29,8 +29,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import type { IcomNetwork } from "@/lib/icom-state"
 import { memberCreateHref, memberMenuHref } from "@/lib/member-menu"
-import { PRIMARY_DESTINATIONS, ROUTE_DESTINATIONS, type NavDestination, type RouteKey } from "@/lib/nav-destinations"
+import { PERSONAL_DESTINATIONS, PRIMARY_DESTINATIONS, ROUTE_DESTINATIONS, type NavDestination, type RouteKey } from "@/lib/nav-destinations"
 import { routes } from "@/lib/routes"
+
+import { MySpaceCards } from "@/screens/my-space-screen"
 
 import { AppShell, useComposer, useInformationReader } from "./app-shell"
 
@@ -257,6 +259,8 @@ function shellTree(
     actions?: Partial<DiasporaGaActions>
     /** ADR-0041 du moteur : la source gardée comme l'application la monte (clés ouvertes, ou lecture en cours). */
     features?: readonly NetworkFeature[] | "loading"
+    /** C-01 : monter le corps de « Mon espace » (ses cartes) à la place de la sonde du composeur. */
+    space?: boolean
   } = {},
 ) {
   mocks.pathname = options.pathname ?? "/fil"
@@ -271,7 +275,7 @@ function shellTree(
       <DataSourceProvider source={{ ...source, actions: { ...source.actions, ...options.actions } }}>
         <RoutingProvider routes={featureRoutes} Link={Link}>
           <AppShell membership={options.membership ?? MEMBER}>
-            <ComposerProbe />
+            {options.space ? <MySpaceCards membership={options.membership ?? MEMBER} /> : <ComposerProbe />}
           </AppShell>
         </RoutingProvider>
       </DataSourceProvider>
@@ -442,6 +446,11 @@ describe("coque — la barre, cinq entrées au plus (DG-005, menu léger CH-816)
   )
 })
 
+/** C-01 : les cartes de « Mon espace » (nom accessible = libellé), dans l'ordre du menu partagé. */
+function spaceCards() {
+  return within(screen.getByRole("region", { name: "Mes espaces" })).queryAllByRole("link").map((link) => [link.getAttribute("aria-label"), link.getAttribute("href")])
+}
+
 /** Ouvre la feuille du compte (téléphone) et rend sa navigation « Mon compte ». */
 async function openAccountSheet() {
   await userEvent.setup().click(accountTrigger("dialog"))
@@ -477,34 +486,28 @@ describe("coque — les entrées personnelles, dans le menu du compte seulement 
     for (const href of PERSONAL_HREFS) expect(links, href).not.toContain(href)
   })
 
-  it("le menu du compte du bureau porte Mes relations, Mes enregistrements et Parrainer, modules fermés comme ouverts", async () => {
-    renderShell({ network: true, features: ["pages"] })
+  it("C-01 : le menu du compte mène à « Mon espace » ; ses cartes portent Mes relations, Mes enregistrements et Parrainer, modules fermés comme ouverts", async () => {
+    renderShell({ network: true, features: ["pages"], space: true })
+    expect(spaceCards()).toEqual(expect.arrayContaining([["Mes relations", "/relations"], ["Mes enregistrements", "/enregistrements"], ["Parrainer", "/parrainer"]]))
     const menu = await openAccountMenu()
-    for (const [label, href] of [
-      ["Mes relations", "/relations"],
-      ["Mes enregistrements", "/enregistrements"],
-      ["Parrainer", "/parrainer"],
-    ] as const) {
-      expect(within(menu).getByRole("menuitem", { name: label })).toHaveAttribute("href", href)
-    }
+    expect(within(menu).getByRole("menuitem", { name: "Mon espace" })).toHaveAttribute("href", "/mon-espace")
+    for (const label of ["Mes relations", "Mes enregistrements", "Parrainer"]) expect(within(menu).queryByRole("menuitem", { name: label })).toBeNull()
   })
 
-  it("garde la règle d'avant pour les relations : absentes sans réseau du moteur", async () => {
-    renderShell({ network: false })
-    const account = await openAccountSheet()
-    expect(within(account).queryByRole("link", { name: "Mes relations" })).toBeNull()
-    expect(within(account).getByRole("link", { name: "Parrainer" })).toHaveAttribute("href", "/parrainer")
+  it("garde la règle d'avant pour les relations : absentes sans réseau du moteur", () => {
+    renderShell({ network: false, space: true })
+    const cards = spaceCards().map(([label]) => label)
+    expect(cards).not.toContain("Mes relations")
+    expect(cards).toContain("Parrainer")
   })
 
-  it("Modération : dans le menu du compte quand le serveur le dit, absente sinon ; plus aucune entrée de mesure, la clé ouverte (CH-815 A6)", async () => {
-    renderShell({ responsible: true, features: ["pages", "pilotMetrics"] })
-    let menu = await openAccountMenu()
-    expect(within(menu).getByRole("menuitem", { name: "Modération" })).toHaveAttribute("href", routes.moderationDesk())
-    expect(within(menu).queryByRole("menuitem", { name: /pilote/i })).toBeNull()
+  it("Modération : une carte de « Mon espace » quand le serveur le dit, absente sinon ; plus aucune entrée de mesure, la clé ouverte (CH-815 A6)", () => {
+    renderShell({ responsible: true, features: ["pages", "pilotMetrics"], space: true })
+    expect(spaceCards()).toContainEqual(["Modération", routes.moderationDesk()])
+    expect(spaceCards().map(([label]) => label).filter((label) => /pilote/i.test(label ?? ""))).toEqual([])
     cleanup()
-    renderShell({ features: ["pages", "pilotMetrics"] })
-    menu = await openAccountMenu()
-    expect(within(menu).queryByRole("menuitem", { name: "Modération" })).toBeNull()
+    renderShell({ features: ["pages", "pilotMetrics"], space: true })
+    expect(spaceCards().map(([label]) => label)).not.toContain("Modération")
   })
 
   it.each([
@@ -520,9 +523,9 @@ describe("coque — les entrées personnelles, dans le menu du compte seulement 
     ["/relations", "Mes relations"],
     ["/enregistrements", "Mes enregistrements"],
     ["/parrainer", "Parrainer"],
-  ])("sur %s, « %s » est courante dans le menu du compte", async (pathname, current) => {
+  ])("sur %s (« %s »), « Mon espace » est courante dans le menu du compte (C-01)", async (pathname) => {
     renderShell({ pathname, network: true, holdings: HOLDS_ALL })
-    expect(currentLinks(await openAccountSheet())).toEqual([current])
+    expect(currentLinks(await openAccountSheet())).toEqual(["Mon espace"])
   })
 
   it("lire une page ou la revendiquer ne relève pas de Mes pages", async () => {
@@ -532,10 +535,10 @@ describe("coque — les entrées personnelles, dans le menu du compte seulement 
 })
 
 describe("coque — « Mes pages » et « Mes associations » n'apparaissent qu'avec un contenu (CH-816)", () => {
-  /** Les libellés de la navigation du compte, au téléphone, le module des pages ouvert. */
+  /** C-01 : les libellés des cartes de « Mon espace », le module des pages ouvert. */
   async function accountLabels(options: Parameters<typeof renderShell>[0]) {
-    renderShell({ network: true, features: ["pages"], ...options })
-    return linksOf(await openAccountSheet()).map(([label]) => label)
+    renderShell({ network: true, features: ["pages"], space: true, ...options })
+    return spaceCards().map(([label]) => label)
   }
 
   it("« Mes pages » : absente sans page gérée, présente avec une (modérateur compris), avant « Mes associations »", async () => {
@@ -543,7 +546,7 @@ describe("coque — « Mes pages » et « Mes associations » n'apparaissent qu'
     cleanup()
     const labels = await accountLabels({ holdings: { ...HOLDS_NOTHING, teamPages: ready([TEAM_PAGE]) } })
     expect(labels).toContain("Mes pages")
-    expect(within(screen.getByRole("dialog", { name: "Mon compte" })).getByRole("link", { name: "Mes pages" })).toHaveAttribute("href", routes.myActivity())
+    expect(spaceCards()).toContainEqual(["Mes pages", routes.myActivity()])
     expect(labels).not.toContain("Mes associations")
   })
 
@@ -573,7 +576,7 @@ describe("coque — « Mes pages » et « Mes associations » n'apparaissent qu'
   it.each(["accepted", "requested"] as const)("« Mes associations » : présente avec une adhésion %s", async (status) => {
     const labels = await accountLabels({ holdings: { ...HOLDS_NOTHING, associations: associationsPage("left", status) } })
     expect(labels).toContain("Mes associations")
-    expect(within(screen.getByRole("dialog", { name: "Mon compte" })).getByRole("link", { name: "Mes associations" })).toHaveAttribute("href", routes.myAssociations())
+    expect(spaceCards()).toContainEqual(["Mes associations", routes.myAssociations()])
   })
 
   it.each([
@@ -589,11 +592,9 @@ describe("coque — « Mes pages » et « Mes associations » n'apparaissent qu'
     expect(labels).not.toContain("Mes associations")
   })
 
-  it("parle anglais : « My pages » et « My associations »", async () => {
-    renderShell({ network: true, features: ["pages"], holdings: HOLDS_ALL, locale: "en" })
-    await userEvent.setup().click(accountTrigger("dialog", "Account menu (Awa Ogooué)"))
-    const sheet = await screen.findByRole("dialog", { name: "My account" })
-    const labels = linksOf(within(sheet).getByRole("navigation", { name: "My account" })).map(([label]) => label)
+  it("parle anglais : « My pages » et « My associations »", () => {
+    renderShell({ network: true, features: ["pages"], holdings: HOLDS_ALL, locale: "en", space: true })
+    const labels = within(screen.getByRole("region", { name: "My spaces" })).getAllByRole("link").map((link) => link.getAttribute("aria-label"))
     expect(labels).toEqual(expect.arrayContaining(["My pages", "My associations"]))
   })
 })
@@ -616,8 +617,11 @@ describe("coque — une seule entrée courante pour chaque route de membre (UX-0
     moderation: "nav.moderation",
     profile: "nav.profile",
     settings: "nav.settings",
+    mySpace: "nav.mySpace",
   }
   const PRIMARY = new Set<NavDestination>(PRIMARY_DESTINATIONS)
+  /** C-01 : une page personnelle a pour entrée courante « Mon espace », la page de ses cartes. */
+  const MY_SPACE_PAGES = new Set<NavDestination>([...PERSONAL_DESTINATIONS, "mySpace"])
 
   /** Une adresse de la table, composée en donnant la même valeur à chaque paramètre : la route dit elle-même son chemin. */
   function compose(key: RouteKey, value: string): string {
@@ -641,7 +645,7 @@ describe("coque — une seule entrée courante pour chaque route de membre (UX-0
   it.each(CASES)("%s (%s) : seule l'entrée de « %s » est courante, à la barre ou dans le menu du compte", async (_key, pathname, destination) => {
     // Tous modules servis, un membre responsable qui gère une page et adhère à une association : chaque entrée existe.
     renderShell({ pathname, icom: true, network: true, responsible: true, holdings: HOLDS_ALL })
-    const label = t(LABEL_KEYS[destination])
+    const label = t(LABEL_KEYS[MY_SPACE_PAGES.has(destination) ? "mySpace" : destination])
     const { rail, bar } = mainNavigations()
     const marked = () => Array.from(document.querySelectorAll("[aria-current]")).map((element) => element.textContent)
     if (PRIMARY.has(destination)) {
@@ -751,14 +755,8 @@ describe("coque — le menu du compte, sous l'avatar", () => {
   const ACCOUNT = [
     ["Profil", "/@awa.demo"],
     ["Réglages", "/parametres"],
-    ["Mes demandes", "/mes-demandes"],
-    ["Mes pages", "/mon-activite"],
-    ["Mes associations", "/mes-associations"],
-    ["Mes candidatures", "/mes-candidatures"],
-    ["Mes mentorats", "/mes-mentorats"],
-    ["Mes relations", "/relations"],
-    ["Mes enregistrements", "/enregistrements"],
-    ["Parrainer", "/parrainer"],
+    // C-01 : les entrées personnelles sont les cartes de « Mon espace ».
+    ["Mon espace", "/mon-espace"],
     ["Mes données", "/parametres#mes-donnees"],
   ]
   const INFORMATION = [
@@ -858,7 +856,7 @@ describe("coque — le menu du compte, sous l'avatar", () => {
 
     await user.click(trigger)
     sheet = await screen.findByRole("dialog", { name: "Mon compte" })
-    await user.click(within(sheet).getByRole("link", { name: "Parrainer" }))
+    await user.click(within(sheet).getByRole("link", { name: "Mon espace" }))
     expect(screen.queryByRole("dialog", { name: "Mon compte" })).toBeNull()
   })
 
@@ -891,19 +889,20 @@ describe("coque — le menu du compte, sous l'avatar", () => {
     await waitFor(() => expect(trigger).toHaveFocus())
   })
 
-  it("aucun lien d'avant n'est perdu : profil, réglages, relations et parrainage restent à deux gestes", async () => {
+  it("aucun lien d'avant n'est perdu : profil, réglages et « Mon espace » à deux gestes ; relations et parrainage, cartes de « Mon espace » (C-01)", async () => {
     const user = userEvent.setup()
-    renderShell({ network: true })
+    renderShell({ network: true, space: true })
     await user.click(accountTrigger("dialog"))
     const sheet = await screen.findByRole("dialog", { name: "Mon compte" })
     for (const [label, href] of [
       ["Profil", "/@awa.demo"],
       ["Réglages", "/parametres"],
-      ["Mes relations", "/relations"],
-      ["Parrainer", "/parrainer"],
+      ["Mon espace", "/mon-espace"],
     ] as const) {
       expect(within(sheet).getByRole("link", { name: label })).toHaveAttribute("href", href)
     }
+    await user.keyboard("{Escape}")
+    expect(spaceCards()).toEqual(expect.arrayContaining([["Mes relations", "/relations"], ["Parrainer", "/parrainer"]]))
   })
   it.each([
     ["Mentions légales", "/mentions-legales"],
@@ -970,20 +969,17 @@ describe("coque — le menu du compte, sous l'avatar", () => {
     expect(screen.queryByRole("dialog")).toBeNull()
   })
 
-  it("au bureau, le menu se lit par familles : le compte, « Mon espace », puis « Mes données » et « Informations », puis la sortie", async () => {
+  it("au bureau, le menu se lit par familles : le compte et « Mon espace », puis « Mes données » et « Informations », puis la sortie (C-01)", async () => {
     renderShell({ network: true, holdings: HOLDS_ALL })
     const menu = await openAccountMenu()
-    // « Mon espace » : un groupe titré, les entrées personnelles dans l'ordre du menu partagé.
-    const space = within(menu).getByRole("group", { name: "Mon espace" })
-    expect(menuItemsOf(space)).toEqual(ACCOUNT.slice(2, -1))
-    // Les autres familles : séparées par un filet, l'ordre des entrées inchangé.
-    const order = Array.from(menu.querySelectorAll('[role="menuitem"], [role="separator"], [role="group"]')).map((node) =>
-      node.getAttribute("role") === "separator" ? "—" : node.getAttribute("role") === "group" ? "Mon espace" : node.textContent,
+    // Plus de groupe titré « Mon espace » : une entrée, avec le profil et les réglages.
+    expect(within(menu).queryByRole("group", { name: "Mon espace" })).toBeNull()
+    const order = Array.from(menu.querySelectorAll('[role="menuitem"], [role="separator"]')).map((node) =>
+      node.getAttribute("role") === "separator" ? "—" : node.textContent,
     )
     expect(order.filter((item) => item === "—" || item === "Mon espace" || item === "Profil" || item === "Mes données" || item === INFORMATION_LABEL || item === SIGN_OUT)).toEqual([
       "—",
       "Profil",
-      "—",
       "Mon espace",
       "—",
       "Mes données",
@@ -997,8 +993,7 @@ describe("coque — le menu du compte, sous l'avatar", () => {
     mocks.desktop = false
     renderShell({ network: true, holdings: HOLDS_ALL })
     const account = await openAccountSheet()
-    const space = within(account).getByRole("group", { name: "Mon espace" })
-    expect(linksOf(space)).toEqual(ACCOUNT.slice(2, -1))
+    expect(within(account).queryByRole("group", { name: "Mon espace" })).toBeNull()
     // Toujours les mêmes liens, dans le même ordre, dans la navigation du compte.
     expect(linksOf(account)).toEqual(ACCOUNT)
     const data = within(account).getByRole("link", { name: "Mes données" })
@@ -1010,7 +1005,7 @@ describe("coque — le menu du compte, sous l'avatar", () => {
   it("parle anglais : « My space »", async () => {
     renderShell({ network: true, holdings: HOLDS_ALL, locale: "en" })
     await userEvent.setup().click(accountTrigger("menu", "Account menu (Awa Ogooué)"))
-    expect(within(await screen.findByRole("menu")).getByRole("group", { name: "My space" })).toBeInTheDocument()
+    expect(within(await screen.findByRole("menu")).getByRole("menuitem", { name: "My space" })).toHaveAttribute("href", "/mon-espace")
   })
 
   it.each([
@@ -1422,10 +1417,11 @@ describe("réseau simple (ADR-0041 du moteur) : la coque ne monte que les module
   const MODULE_HREFS = [routes.services(), routes.myServiceRequests(), routes.myActivity(), routes.myAssociations(), routes.myApplications(), routes.myMentoring()]
 
   it("tout fermé : la barre est Fil, Membres, Messages ; le menu du compte garde le socle", async () => {
-    renderShell({ icom: true, network: true, responsible: true, features: [], holdings: HOLDS_ALL })
+    renderShell({ icom: true, network: true, responsible: true, features: [], holdings: HOLDS_ALL, space: true })
     const { bar } = mainNavigations()
     expect(within(bar).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([routes.feed(), routes.explore(), routes.messages()])
-    const hrefs = linksOf(await openAccountSheet()).map(([, href]) => href)
+    // C-01 : les entrées personnelles sont les cartes de « Mon espace ».
+    const hrefs = spaceCards().map(([, href]) => href)
     for (const href of MODULE_HREFS) expect(hrefs, href).not.toContain(href)
     for (const href of [routes.relations(), routes.bookmarks(), routes.sponsor(), routes.moderationDesk()]) expect(hrefs, href).toContain(href)
   })
@@ -1462,10 +1458,10 @@ describe("réseau simple (ADR-0041 du moteur) : la coque ne monte que les module
   })
 
   it("un module ouvert retrouve ses entrées, les autres restent fermés", async () => {
-    renderShell({ icom: true, network: true, features: ["pages", "services"], holdings: HOLDS_ALL })
+    renderShell({ icom: true, network: true, features: ["pages", "services"], holdings: HOLDS_ALL, space: true })
     const { bar } = mainNavigations()
     expect(within(bar).getAllByRole("link").map((link) => link.getAttribute("href"))).toContain(routes.services())
-    const hrefs = linksOf(await openAccountSheet()).map(([, href]) => href)
+    const hrefs = spaceCards().map(([, href]) => href)
     expect(hrefs).toEqual(expect.arrayContaining([routes.myServiceRequests(), routes.myActivity(), routes.myAssociations()]))
     expect(hrefs).not.toContain(routes.myApplications())
     expect(hrefs).not.toContain(routes.myMentoring())

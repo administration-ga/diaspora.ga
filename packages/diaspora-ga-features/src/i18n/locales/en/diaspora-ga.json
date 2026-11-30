@@ -30,7 +30,8 @@
     "members": "Members",
     "relations": "My connections",
     "messages": "Messages",
-    "settings": "Settings"
+    "settings": "Settings",
+    "mySpace": "My space"
   },
   "footer": {
     "label": "Information",
@@ -1443,5 +1444,22 @@
     "network_unavailable": "DIASPORA can't be reached right now. Try again in a moment.",
     "status_insufficient": "Your status doesn't allow this yet: ask for a sponsorship or verify your consular registration.",
     "headline_too_long": "The headline is too long (160 characters maximum)."
+  },
+  "mySpace": {
+    "title": "My space",
+    "lead": "Your requests, your pages, your associations and your activities, together on one page.",
+    "paneLabel": "My spaces",
+    "empty": "Nothing to show yet.",
+    "cards": {
+      "myRequests": "The services you have requested, and where they stand.",
+      "myActivity": "The pages you run: offers, requests received, jobs.",
+      "myAssociations": "Your memberships and membership requests.",
+      "myApplications": "Your job applications.",
+      "myMentoring": "Your mentoring, given or received.",
+      "relations": "Your connections, and requests received or sent.",
+      "bookmarks": "The posts you have saved.",
+      "sponsor": "Sponsor someone you know and follow your sponsorships.",
+      "moderation": "The moderation queue and the pages to review."
+    }
   }
 }

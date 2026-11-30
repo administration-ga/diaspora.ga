@@ -53,8 +53,11 @@ export type PersonalDestination = (typeof PERSONAL_DESTINATIONS)[number]
 export const ACCOUNT_DESTINATIONS = ["profile", "settings"] as const
 export type AccountDestination = (typeof ACCOUNT_DESTINATIONS)[number]
 
+/** C-01 : « Mon espace », la page des cartes personnelles, sous l'avatar. */
+export const MY_SPACE_DESTINATION = "mySpace" as const
+
 /** L'entrée de navigation sous laquelle une page de membre se range. */
-export type NavDestination = PrimaryDestination | PersonalDestination | AccountDestination
+export type NavDestination = PrimaryDestination | PersonalDestination | AccountDestination | typeof MY_SPACE_DESTINATION
 
 /** Pourquoi une adresse reste hors de la coque de membre. */
 export type OutsideShell = "door" | "public" | "outsideMembership"
@@ -178,6 +181,7 @@ export const ROUTE_DESTINATIONS: Readonly<Record<RouteKey, RouteHome>> = {
   personalConversation: member("messages", routes.personalConversation(SEGMENT)),
   callJournal: member("messages", routes.callJournal()),
   // Les entrées personnelles (menu du compte). `myActivity` s'affiche « Mes pages ».
+  mySpace: member(MY_SPACE_DESTINATION, routes.mySpace()),
   myServiceRequests: member("myRequests", routes.myServiceRequests()),
   serviceRequest: member("myRequests", routes.serviceRequest(SEGMENT)),
   myActivity: member("myActivity", routes.myActivity()),

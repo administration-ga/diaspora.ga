@@ -58,6 +58,7 @@ export const ROUTE_FEATURES: Readonly<Record<RouteKey, NetworkFeature | null>> =
   editAlbum: CORE,
   newAlbum: CORE,
   relations: CORE,
+  mySpace: CORE,
   bookmarks: CORE,
   sponsor: CORE,
   sponsorFor: CORE,

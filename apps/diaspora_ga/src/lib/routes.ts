@@ -345,6 +345,8 @@ export const routes = {
   activityRequest: (requestId: string) => `/mon-activite/demandes/${encodeURIComponent(requestId)}`,
   /** Mes demandes de service (côté demandeur). */
   myServiceRequests: () => "/mes-demandes",
+  // C-01 : « Mon espace », la page qui réunit les espaces personnels en cartes.
+  mySpace: () => "/mon-espace",
   serviceRequest: (requestId: string) => `/mes-demandes/${encodeURIComponent(requestId)}`,
   /** Créer une page d'association ou d'entreprise (DG-008). */
   newPage: (kind?: "association" | "company") => kind ? `/nouvelle-page?type=${kind}` : "/nouvelle-page",
