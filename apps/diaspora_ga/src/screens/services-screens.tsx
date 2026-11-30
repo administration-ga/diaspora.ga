@@ -43,7 +43,7 @@ import {
 } from "@diaspora-ga/features/data"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { BriefcaseBusinessIcon, SearchXIcon, StoreIcon } from "lucide-react"
+import { BriefcaseBusinessIcon, SearchXIcon, SlidersHorizontalIcon, StoreIcon } from "lucide-react"
 import NextLink from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useId, useMemo, useState, type ReactNode } from "react"
@@ -211,65 +211,84 @@ function SearchForm(props: { readonly filters: ServiceSearchParams; readonly bud
     props.onSearch(next, money?.ok ? money.value : null)
   })
   const reset = () => props.onSearch({}, null)
+  // Les filtres fins actifs dans l'adresse (ou le budget de l'écran) : le volet s'ouvre et les compte.
+  const advancedCount = [props.filters.city, props.filters.country, props.filters.category, props.filters.delivery, props.budget].filter(Boolean).length
+  const advancedInvalid = Boolean(form.formState.errors.city || form.formState.errors.budget)
 
   return (
     <Card className="p-4">
       <form noValidate role="search" aria-label={t("services.search.label")} className="flex min-w-0 flex-col gap-4" onSubmit={submit}>
-        <Field id={`${id}-q`} label={t("services.search.query")} error={error("q")}>
-          {(field) => <Input id={field.id} type="search" aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} placeholder={t("services.search.queryPlaceholder")} maxLength={SERVICE_QUERY_MAX_LENGTH} {...form.register("q")} />}
-        </Field>
-        <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-          <Field id={`${id}-city`} label={t("services.search.city")} hint={t("services.search.cityHint")} error={error("city")}>
-            {(field) => <Input id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} autoComplete="address-level2" maxLength={SERVICE_CITY_MAX_LENGTH} {...form.register("city")} />}
-          </Field>
-          <Field id={`${id}-country`} label={t("services.search.country")}>
-            {(field) => (
-              <select id={field.id} aria-describedby={field.describedBy} className={selectClass} {...form.register("country")}>
-                <option value="">{t("services.search.anyCountry")}</option>
-                {countries.map((country) => (
-                  <option key={country.code} value={country.code}>{country.name}</option>
-                ))}
-              </select>
-            )}
-          </Field>
-          <Field id={`${id}-category`} label={t("services.search.category")}>
-            {(field) => (
-              <select id={field.id} aria-describedby={field.describedBy} className={selectClass} {...form.register("category")}>
-                <option value="">{t("services.search.anyCategory")}</option>
-                {SERVICE_CATEGORIES.map((category) => (
-                  <option key={category} value={category}>{t(`services.category.${category}`)}</option>
-                ))}
-              </select>
-            )}
-          </Field>
-          <fieldset className="flex min-w-0 flex-col gap-1.5">
-            <legend className="mb-1.5 text-sm font-medium">{t("services.search.delivery")}</legend>
-            <div className="flex flex-wrap gap-x-4 gap-y-1">
-              {(["", ...SERVICE_DELIVERY_FILTERS] as const).map((delivery) => (
-                <label key={delivery || "any"} className="inline-flex min-h-11 items-center gap-2 text-sm">
-                  <input type="radio" value={delivery} className="size-5 accent-primary" {...form.register("delivery")} />
-                  {t(`services.deliveryFilter.${delivery || "any"}`)}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <Field id={`${id}-budget`} label={t("services.search.budget")} hint={t("services.search.budgetHint")} error={error("budget")}>
-            {(field) => <Input id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} inputMode="decimal" {...form.register("budget")} />}
-          </Field>
-          <Field id={`${id}-currency`} label={t("services.search.currency")}>
-            {(field) => (
-              <select id={field.id} aria-describedby={field.describedBy} className={selectClass} {...form.register("currency")}>
-                {CURRENCY_CODES.map((code) => (
-                  <option key={code} value={code}>{code}</option>
-                ))}
-              </select>
-            )}
-          </Field>
+        {/* CH-832 lot 6 : la recherche et son bouton sur une ligne. */}
+        <div className="flex min-w-0 items-start gap-2">
+          <div className="min-w-0 flex-1">
+            <Field id={`${id}-q`} label={t("services.search.query")} error={error("q")}>
+              {(field) => <Input id={field.id} type="search" aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} placeholder={t("services.search.queryPlaceholder")} maxLength={SERVICE_QUERY_MAX_LENGTH} {...form.register("q")} />}
+            </Field>
+          </div>
+          <Button type="submit" className="mt-[26px]">{t("services.search.submit")}</Button>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button type="submit">{t("services.search.submit")}</Button>
-          <Button type="button" variant="ghost" onClick={reset}>{t("services.search.reset")}</Button>
-        </div>
+        {/* CH-832 lot 6 : les filtres fins se replient pour que les résultats commencent dans le premier écran ;
+            ouverts d'office quand l'un d'eux est actif, ou quand l'un d'eux est en erreur. */}
+        <details open={advancedCount > 0 || advancedInvalid || undefined} className="min-w-0">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-field text-sm font-semibold focus-visible:shadow-focus">
+            <SlidersHorizontalIcon aria-hidden className="size-4" />
+            {t("services.search.filters")}
+            {advancedCount > 0 ? (
+              <span className="rounded-pill bg-primary-soft px-2 py-0.5 text-xs text-primary">{t("services.search.filtersActive", { count: advancedCount })}</span>
+            ) : null}
+          </summary>
+          <div className="grid min-w-0 gap-4 pt-2 sm:grid-cols-2">
+            <Field id={`${id}-city`} label={t("services.search.city")} hint={t("services.search.cityHint")} error={error("city")}>
+              {(field) => <Input id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} autoComplete="address-level2" maxLength={SERVICE_CITY_MAX_LENGTH} {...form.register("city")} />}
+            </Field>
+            <Field id={`${id}-country`} label={t("services.search.country")}>
+              {(field) => (
+                <select id={field.id} aria-describedby={field.describedBy} className={selectClass} {...form.register("country")}>
+                  <option value="">{t("services.search.anyCountry")}</option>
+                  {countries.map((country) => (
+                    <option key={country.code} value={country.code}>{country.name}</option>
+                  ))}
+                </select>
+              )}
+            </Field>
+            <Field id={`${id}-category`} label={t("services.search.category")}>
+              {(field) => (
+                <select id={field.id} aria-describedby={field.describedBy} className={selectClass} {...form.register("category")}>
+                  <option value="">{t("services.search.anyCategory")}</option>
+                  {SERVICE_CATEGORIES.map((category) => (
+                    <option key={category} value={category}>{t(`services.category.${category}`)}</option>
+                  ))}
+                </select>
+              )}
+            </Field>
+            <fieldset className="flex min-w-0 flex-col gap-1.5">
+              <legend className="mb-1.5 text-sm font-medium">{t("services.search.delivery")}</legend>
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                {(["", ...SERVICE_DELIVERY_FILTERS] as const).map((delivery) => (
+                  <label key={delivery || "any"} className="inline-flex min-h-11 items-center gap-2 text-sm">
+                    <input type="radio" value={delivery} className="size-5 accent-primary" {...form.register("delivery")} />
+                    {t(`services.deliveryFilter.${delivery || "any"}`)}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <Field id={`${id}-budget`} label={t("services.search.budget")} hint={t("services.search.budgetHint")} error={error("budget")}>
+              {(field) => <Input id={field.id} aria-describedby={field.describedBy} aria-invalid={field.invalid || undefined} inputMode="decimal" {...form.register("budget")} />}
+            </Field>
+            <Field id={`${id}-currency`} label={t("services.search.currency")}>
+              {(field) => (
+                <select id={field.id} aria-describedby={field.describedBy} className={selectClass} {...form.register("currency")}>
+                  {CURRENCY_CODES.map((code) => (
+                    <option key={code} value={code}>{code}</option>
+                  ))}
+                </select>
+              )}
+            </Field>
+          </div>
+          <div className="flex flex-wrap gap-2 pt-4">
+            <Button type="button" variant="ghost" onClick={reset}>{t("services.search.reset")}</Button>
+          </div>
+        </details>
       </form>
     </Card>
   )

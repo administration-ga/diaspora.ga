@@ -20,6 +20,7 @@ import type { CountryHubView } from "@diaspora-ga/features/data"
 import { useDiasporaGaT } from "@diaspora-ga/features/i18n/client"
 import { ArrowRightIcon, InfoIcon } from "lucide-react"
 import NextLink from "next/link"
+import type { ReactNode } from "react"
 
 import { routes } from "@/lib/routes"
 import { LegalTextLink } from "./legal-text-link"
@@ -47,16 +48,23 @@ export function HubCountersNote(props: { readonly computedAt: number | null }) {
 const LINK_CLASS = "inline-flex min-h-10 items-center gap-1 self-start rounded-md text-sm font-semibold text-primary hover:underline focus-visible:shadow-focus"
 
 /** Le bloc « À propos » du hub, replié par défaut. */
-export function HubAbout(props: { readonly open: boolean; readonly countryLabel: string }) {
+export function HubAbout(props: {
+  readonly open: boolean
+  readonly countryLabel: string
+  /** CH-832 lot 6 : de quand datent les compteurs et ce qu'ils comptent, lus en ouvrant le bloc. */
+  readonly countersNote?: ReactNode
+  /** Dans l'en-tête du hub, sans carte à lui : le premier écran garde la place pour le contenu. */
+  readonly inHeader?: boolean
+}) {
   const { t } = useDiasporaGaT()
-  return (
-    <Card className="p-0">
+  const details = (
       <details>
         <summary className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-4 text-sm font-semibold focus-visible:shadow-focus">
           <InfoIcon aria-hidden className="size-4 shrink-0" />
           {t("hubAbout.summary", { country: props.countryLabel })}
         </summary>
         <div className="flex flex-col gap-4 px-4 pb-4 text-sm leading-relaxed">
+          {props.countersNote ?? null}
           <dl className="flex flex-col gap-3">
             <div>
               <dt className="font-semibold">{t("hubAbout.statusLabel")}</dt>
@@ -88,6 +96,6 @@ export function HubAbout(props: { readonly open: boolean; readonly countryLabel:
           </LegalTextLink>
         </div>
       </details>
-    </Card>
   )
+  return props.inHeader ? <div className="border-t border-border px-1 md:px-2">{details}</div> : <Card className="p-0">{details}</Card>
 }

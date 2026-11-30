@@ -25,7 +25,10 @@
       "budgetHint": "Les offres au-dessus sont écartées ; celles sur devis ou dans une autre devise restent affichées, signalées.",
       "currency": "Devise du budget",
       "submit": "Rechercher",
-      "reset": "Effacer les filtres"
+      "reset": "Effacer les filtres",
+      "filters": "Filtres",
+      "filtersActive_one": "{{count}} filtre actif",
+      "filtersActive_other": "{{count}} filtres actifs"
     },
     "deliveryFilter": {
       "any": "Tous",
