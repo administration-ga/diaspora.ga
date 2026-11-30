@@ -36,8 +36,8 @@ const ROUTES: FeatureRoutes = {
   attestation: () => "/verification",
   enter: () => "/entrer",
 }
-function Link(props: ComponentProps<"a">) {
-  return <a {...props} />
+function Link({ children, ...props }: ComponentProps<"a">) {
+  return <a {...props}>{children}</a>
 }
 
 /** Le fournisseur de DÉMONSTRATION, session ouverte au nom d'une personne du jeu d'essai. */
@@ -104,7 +104,7 @@ describe("Explorer", () => {
     await typeSearch("valise")
     const tabs = screen.getByRole("navigation", { name: "Que cherchez-vous ?" })
     // La démonstration ne sert pas les groupes thématiques : pas d'onglet Groupes.
-    expect(within(tabs).getAllByRole("link").map((link) => link.textContent)).toEqual(["Tout", "Membres", "Pages", "Publications", "Mots-dièse"])
+    expect(within(tabs).getAllByRole("link").map((link) => link.textContent)).toEqual(["Tout", "Membres", "Pages", "Publications", "Mots-dièse", "Services", "Emploi"])
     expect(within(tabs).getByRole("link", { name: "Tout" })).toHaveAttribute("aria-current", "page")
     // Les mots n'entrent jamais dans l'adresse : seul l'onglet y vit.
     expect(within(tabs).getByRole("link", { name: "Publications" })).toHaveAttribute("href", "/explorer?onglet=publications")
@@ -114,6 +114,20 @@ describe("Explorer", () => {
     renderExplore({ ...demoSource("p-mireille", { groupSearch: GROUPS }), openFeatures: ["groupsAndEvents"], featuresReady: true })
     await typeSearch("valise")
     expect(within(screen.getByRole("navigation", { name: "Que cherchez-vous ?" })).getAllByRole("link").map((link) => link.textContent)).toEqual(["Tout", "Membres", "Groupes", "Publications", "Mots-dièse"])
+  })
+
+  it.each([
+    ["services", "services", "tresses", "Tresses et coiffure afro (démo)", "/services/offer-demo-coiffure"],
+    ["emploi", "jobs", "traiteur", "Cuisinier ou cuisinière en traiteur (démo)", "/emploi/job-demo-cuisine"],
+  ] as const)("l’onglet %s mène à l’offre et ne lit que son catalogue", async (slug, key, term, title, href) => {
+    mocks.params = new URLSearchParams({ onglet: slug })
+    const source = demoSource("p-mireille")
+    const services = vi.fn(source.services!.useSearch)
+    const jobs = vi.fn(source.jobs!.useSearch)
+    renderExplore({ ...source, services: { ...source.services!, useSearch: services }, jobs: { ...source.jobs!, useSearch: jobs } })
+    await typeSearch(term)
+    expect(screen.getByRole("link", { name: title })).toHaveAttribute("href", href)
+    expect(key === "services" ? jobs : services).not.toHaveBeenCalled()
   })
 
   it("« Tout » montre chaque nature dans sa rubrique ; l'onglet de l'adresse appelle sa seule recherche", async () => {

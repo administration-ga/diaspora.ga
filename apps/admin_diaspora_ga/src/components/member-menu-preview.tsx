@@ -164,6 +164,7 @@ const AUDIENCE_KEYS: Readonly<Record<Exclude<MemberMenuChange["audience"], "ever
   moderator: "menuChange.audience.moderator",
   publisher: "menuChange.audience.publisher",
   registrant: "menuChange.audience.registrant",
+  groupCreator: "menuChange.audience.groupCreator",
 }
 
 /** Une entrée qui paraît ou disparaît : son libellé de membre, sa place, son public. */

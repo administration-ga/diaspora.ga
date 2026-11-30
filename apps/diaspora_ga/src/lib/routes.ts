@@ -45,7 +45,7 @@ function feedHref(scope?: FeedScope, tag?: string, country?: CountryCode): strin
  * SD-11 — l'onglet d'Explorer dans l'adresse (`?onglet=`), en mots du site ; « Tout » ne s'écrit
  * pas. Les MOTS cherchés, eux, n'entrent jamais dans l'adresse.
  */
-export const EXPLORE_TAB_SLUGS = { all: null, members: "membres", pages: "pages", groups: "groupes", posts: "publications", tags: "mots-diese" } as const satisfies Readonly<Record<ExploreTab, string | null>>
+export const EXPLORE_TAB_SLUGS = { all: null, members: "membres", pages: "pages", groups: "groupes", posts: "publications", tags: "mots-diese", services: "services", jobs: "emploi" } as const satisfies Readonly<Record<ExploreTab, string | null>>
 
 /** L'onglet d'Explorer nommé par l'adresse, ou `null` (absent ou inconnu : « Tout »). */
 export function exploreTabOfSlug(slug: string | null | undefined): ExploreTab | null {
@@ -358,7 +358,12 @@ export const routes = {
   /** Agenda personnel et inscriptions associatives actuellement accessibles. */
   agenda: () => "/agenda",
   /** DS-09 : les groupes thématiques du réseau (volet du moteur) ; `?groupe=<id>` ouvre la page d'un groupe. */
-  groups: (groupId?: string) => groupId ? `/groupes?groupe=${encodeURIComponent(groupId)}` : "/groupes",
+  newGroup: (country?: CountryCode) => country ? `/groupes?creer=1&pays=${country}` : "/groupes?creer=1",
+  groups: (groupId?: string, country?: CountryCode) => {
+    const id = groupId ? `groupe=${encodeURIComponent(groupId)}` : ""
+    const query = [id, country && `pays=${country}`].filter(Boolean).join("&")
+    return query ? `/groupes?${query}` : "/groupes"
+  },
   /** Le catalogue des services, borné au réseau (DG-011/012) ; filtres en paramètres. */
   services: servicesHref,
   serviceOffer: (offerId: string) => `/services/${encodeURIComponent(offerId)}`,

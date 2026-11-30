@@ -23,6 +23,7 @@ const SHORT_LABEL_KEYS: Readonly<Record<CreateFormatId, string>> = {
   story: "nav.create.actions.story",
   association: "nav.create.actions.association",
   company: "nav.create.actions.company",
+  group: "nav.create.actions.group",
 }
 
 /** Les inscriptions d'une organisation : des gestes rares, séparés des gestes de publication. */

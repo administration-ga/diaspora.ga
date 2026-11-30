@@ -16,6 +16,8 @@ import {
   usePagesCapability,
   usePostSearchCapability,
   useTagCapability,
+  useServices,
+  useJobs,
   type ExploreNature,
   type ExploreTab,
   type GroupHitView,
@@ -47,6 +49,8 @@ export const EXPLORE_TAB_LABELS: Readonly<Record<ExploreTab, string>> = {
   groups: "exploreSearch.tab.groups",
   posts: "exploreSearch.tab.posts",
   tags: "exploreSearch.tab.tags",
+  services: "nav.services",
+  jobs: "nav.community.jobs",
 }
 
 /** Une ligne de résultat menant à sa page : la même forme pour une page, un groupe, un mot. */
@@ -215,12 +219,45 @@ function MembersFull(props: { query: string; country: CountryCode }) {
 
 /** Les capacités servies, lues une fois : une nature offerte a toujours la sienne. */
 function useNatureCapabilities() {
-  return { pages: usePagesCapability(), groups: useGroupSearchCapability(), posts: usePostSearchCapability(), tags: useTagCapability() }
+  return { pages: usePagesCapability(), groups: useGroupSearchCapability(), posts: usePostSearchCapability(), tags: useTagCapability(), services: useServices(), jobs: useJobs() }
+}
+
+type OfferHit = { readonly id: string; readonly title: string }
+type OfferPage = { readonly items: readonly OfferHit[]; readonly isDone: boolean; readonly continueCursor: string }
+
+function OfferResults({ useSearch, query, href, onOpen, preview }: {
+  useSearch: (filter: { query: string; cursor: string | null }) => Loadable<OfferPage>
+  query: string
+  href: (id: string) => string
+  onOpen: () => void
+  preview?: boolean
+}) {
+  const { t } = useDiasporaGaT()
+  const empty = <p className="text-muted-foreground">{t("exploreSearch.noOffers")}</p>
+  const rows = (offers: readonly OfferHit[]) => <ul className="grid gap-2">{offers.map((offer) =>
+    <li key={offer.id}><NextLink href={href(offer.id)} className={rowClass} onClick={onOpen}>{offer.title}</NextLink></li>
+  )}</ul>
+  function useOfferPage(cursor: string | null) { return useSearch({ query, cursor }) }
+  if (preview) return <OfferPreview useSearch={useSearch} query={query} empty={empty}>{rows}</OfferPreview>
+  return <ServicePager key={query} read={useOfferPage} keyOf={(offer) => offer.id} empty={empty}>{rows}</ServicePager>
+}
+
+function OfferPreview(props: {
+  useSearch: (filter: { query: string; cursor: string | null }) => Loadable<OfferPage>
+  query: string
+  empty: ReactNode
+  children: (rows: readonly OfferHit[]) => ReactNode
+}) {
+  const page = props.useSearch({ query: props.query, cursor: null })
+  const rows = page.status === "ready" ? { status: "ready" as const, data: page.data.items.slice(0, EXPLORE_ALL_PER_NATURE) } : page
+  return <LoadedList result={rows} empty={props.empty}>{props.children}</LoadedList>
 }
 
 function NatureFull(props: { nature: ExploreNature; query: string; membership: MembershipView; onOpen: () => void }) {
   const capabilities = useNatureCapabilities()
   const { nature, query } = props
+  if (nature === "services") return capabilities.services ? <OfferResults useSearch={capabilities.services.useSearch} query={query} href={routes.serviceOffer} onOpen={props.onOpen} /> : null
+  if (nature === "jobs") return capabilities.jobs ? <OfferResults useSearch={capabilities.jobs.useSearch} query={query} href={routes.jobOffer} onOpen={props.onOpen} /> : null
   if (nature === "members") return <MembersFull query={query} country={props.membership.facet.countryOfResidence} />
   if (nature === "pages") return capabilities.pages ? <PagesFull capability={capabilities.pages} query={query} onOpen={props.onOpen} /> : null
   if (nature === "groups") return capabilities.groups ? <GroupsResults capability={capabilities.groups} query={query} onOpen={props.onOpen} /> : null
@@ -240,6 +277,8 @@ function PostsPreview(props: { capability: PostSearchCapability; query: string; 
 function NaturePreview(props: { nature: ExploreNature; query: string; membership: MembershipView; onOpen: () => void }) {
   const capabilities = useNatureCapabilities()
   const { nature, query } = props
+  if (nature === "services") return capabilities.services ? <OfferResults preview useSearch={capabilities.services.useSearch} query={query} href={routes.serviceOffer} onOpen={props.onOpen} /> : null
+  if (nature === "jobs") return capabilities.jobs ? <OfferResults preview useSearch={capabilities.jobs.useSearch} query={query} href={routes.jobOffer} onOpen={props.onOpen} /> : null
   if (nature === "members") return <MemberSearchResults query={query} limit={EXPLORE_ALL_PER_NATURE} />
   if (nature === "pages") return capabilities.pages ? <PagesPreview capability={capabilities.pages} query={query} onOpen={props.onOpen} /> : null
   if (nature === "groups") return capabilities.groups ? <GroupsResults capability={capabilities.groups} query={query} limit={EXPLORE_ALL_PER_NATURE} onOpen={props.onOpen} /> : null

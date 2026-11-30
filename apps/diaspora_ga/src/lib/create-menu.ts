@@ -34,6 +34,8 @@ export interface CreateMenuInput {
   readonly status: MembershipStatus
   /** ADR-0041 du moteur : les associations et entreprises sont ouvertes sur le réseau. */
   readonly pages: boolean
+  readonly engineNetwork?: boolean
+  readonly groupsAndEvents?: boolean
   /** Les interrupteurs de code (absents : ceux du dépôt) ; seuls les tests en posent d'autres. */
   readonly codeSwitches?: MemberCodeSwitchStates
 }
@@ -49,9 +51,8 @@ export function createFormats(input: CreateMenuInput): readonly CreateFormat[] {
     icom: input.stories,
     canPublish: input.canPublish,
     status: input.status,
-    openFeatures: input.pages ? ["pages"] : [],
-    // Sans effet sur « Créer » : la règle partagée ne les lit que pour la barre et le menu du compte.
-    engineNetwork: false,
+    openFeatures: [...(input.pages ? ["pages" as const] : []), ...(input.groupsAndEvents ? ["groupsAndEvents" as const] : [])],
+    engineNetwork: input.engineNetwork ?? false,
     holdsPageRole: false,
     holdsAssociation: false,
     moderator: false,

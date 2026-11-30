@@ -21,7 +21,7 @@ export function ObjectMenu(props: { readonly label: string; readonly children: R
         <MoreHorizontalIcon className="size-5" aria-hidden />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content align="end" sideOffset={6} collisionPadding={12} className="z-60 min-w-60 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-float">
+        <DropdownMenu.Content align="end" sideOffset={6} collisionPadding={12} className="z-60 min-w-60 rounded-float bg-popover p-1.5 text-popover-foreground shadow-float">
           {props.children}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>

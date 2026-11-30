@@ -199,6 +199,11 @@ export function parseReturnPath(raw: unknown): ReturnDestination | null {
   if (pathname === routes.messages() && invite && /^[A-Za-z0-9_-]{16,256}$/.test(invite)) {
     filters.set("invitation-groupe", invite)
   }
+  if (pathname === routes.groups()) {
+    const group = incoming.getAll("groupe")
+    if (group.length === 1 && /^[a-zA-Z0-9_-]{1,128}$/.test(group[0] ?? "")) filters.set("groupe", group[0]!)
+    else if (incoming.get("creer") === "1") filters.set("creer", "1")
+  }
   for (const [key, value] of incoming) {
     if (!(ROUTE_FILTER_KEYS as readonly string[]).includes(key)) continue
     if (value.length > MAX_FILTER_LENGTH || hasControl(value)) continue

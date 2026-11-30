@@ -132,6 +132,7 @@ describe("typographie de la charte — usage", () => {
   })
 
   it("aucun code en DM Mono ne demande un gras fabriqué : jamais `font-mono` avec `font-semibold` ou `font-bold`, dans l'application, la console et le paquet de surfaces (D4)", () => {
+    expect(read("packages/diaspora-ga-features/src/styles/tailwind-theme.css")).toMatch(/:where\(\[data-charte="diaspora-ga"\], \[data-charte="diaspora-ga-gaboma"\]\) \.font-mono \{\s*font-weight: 500;/)
     const offenders = new Set<string>()
     let codes = 0
     for (const file of product) {

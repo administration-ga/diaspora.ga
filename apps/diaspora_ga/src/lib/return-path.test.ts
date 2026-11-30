@@ -255,3 +255,9 @@ it("reprend uniquement une invitation de groupe valide sur la messagerie après 
   expect(parseReturnPath(routes.profile("lina") + "?invitation-groupe=" + token)?.path).toBe(routes.profile("lina"))
   expect(parseReturnPath(path + "&invitation-groupe=" + token)?.path).toBe(routes.messages())
 })
+
+it("conserve le groupe, la création et le pays après connexion", () => {
+  expect(parseReturnPath(routes.groups("g-12", "CA"))?.path).toBe("/groupes?groupe=g-12&pays=CA")
+  expect(parseReturnPath(routes.newGroup("FR"))?.path).toBe("/groupes?creer=1&pays=FR")
+  expect(parseReturnPath("/groupes?groupe=a%2Fb&trace=123")?.path).toBe("/groupes")
+})

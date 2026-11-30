@@ -54,7 +54,7 @@ export const MEMBER_INFORMATION_ENTRIES = ["help", "legalNotice", "privacy", "te
  * passe en tête comme la conférence du réseau de l'administration, juste après la publication
  * (`creationEntries` du socle : publication, conférence, actu) ; « Publier » a ici son bouton à part.
  */
-export const MEMBER_CREATE_FORMATS = ["live", "story", "association", "company"] as const
+export const MEMBER_CREATE_FORMATS = ["live", "story", "group", "association", "company"] as const
 
 export type MemberBarEntryId = (typeof MEMBER_BAR_ENTRIES)[number]
 export type MemberMenuEntryId =
@@ -119,7 +119,7 @@ export type MemberMenuRouteKey =
  *  · `publisher` — il peut publier et iCom sert les actus ;
  *  · `registrant` — son adhésion voit l'inscription d'une page (`canSeeRegistration`).
  */
-export const MEMBER_MENU_AUDIENCES = ["everyone", "icom", "engineNetwork", "pageTeam", "associationMember", "moderator", "publisher", "registrant"] as const
+export const MEMBER_MENU_AUDIENCES = ["everyone", "icom", "engineNetwork", "pageTeam", "associationMember", "moderator", "publisher", "registrant", "groupCreator"] as const
 export type MemberMenuAudience = (typeof MEMBER_MENU_AUDIENCES)[number]
 
 /** La règle d'une entrée : son adresse, son libellé, le module de son adresse et son public. */
@@ -205,7 +205,7 @@ export interface MemberCreateFormatRule {
    * de création du moteur — la conférence, comme « Créer → Conférence » du moteur
    * (`requestConferenceLaunch`, consommé par l'hôte du direct de la couche de communication).
    */
-  readonly routeKey: "newStory" | "newPage" | null
+  readonly routeKey: "newStory" | "newPage" | "newGroup" | null
   /** La nature de la page à inscrire (`newPage` seulement). */
   readonly pageKind: "association" | "company" | null
   readonly labelKey: string
@@ -225,6 +225,7 @@ export interface MemberCreateFormatRule {
  * du moteur (`creation-controller`) ; « live » est le mot de DIASPORA.GA (décision du 26/11/2026).
  */
 export const MEMBER_CREATE_RULES: Readonly<Record<MemberCreateFormatId, MemberCreateFormatRule>> = {
+  group: { routeKey: "newGroup", pageKind: null, labelKey: "nav.create.group", hintKey: "nav.create.groupHint", feature: "groupsAndEvents", audience: "groupCreator", codeSwitch: null },
   story: { routeKey: "newStory", pageKind: null, labelKey: "nav.create.story", hintKey: "nav.create.storyHint", feature: CORE, audience: "publisher", codeSwitch: null },
   live: { routeKey: null, pageKind: null, labelKey: "nav.create.live", hintKey: "nav.create.liveHint", feature: CORE, audience: "publisher", codeSwitch: "live" },
   association: { routeKey: "newPage", pageKind: "association", labelKey: "nav.create.association", hintKey: "nav.create.associationHint", feature: "pages", audience: "registrant", codeSwitch: null },
@@ -341,6 +342,8 @@ export function audienceReached(audience: MemberMenuAudience, situation: MemberM
       return situation.moderator
     case "publisher":
       return situation.canPublish && situation.icom
+    case "groupCreator":
+      return situation.engineNetwork && situation.canPublish && situation.status === "verifiee"
     case "registrant":
       return canSeeRegistration(situation.status)
   }

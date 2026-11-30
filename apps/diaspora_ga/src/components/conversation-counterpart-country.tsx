@@ -2,7 +2,7 @@
 
 /**
  * IM-09 (plan 04 ; décision « Messages dans la coque » du 30/11/2026, lot 3) : l'emplacement que le
- * moteur ouvre dans l'en-tête d'une conversation à deux (`ConversationCounterpartRenderer`), rempli
+ * moteur ouvre dans la liste et l’en-tête d’une conversation à deux (`ConversationCounterpartRenderer`), rempli
  * par DIASPORA.GA avec l'ÉTIQUETTE DU PAYS du correspondant — la signature de la charte, comme sur
  * toute carte de contenu.
  *
@@ -11,7 +11,7 @@
  * hors réseau ou bloqué, il ne se lit pas, et rien n'est rendu — ni place réservée, ni libellé.
  * En chargement ou en panne, rien non plus : l'en-tête reste entier, sans l'étiquette.
  *
- * Le rendu se pose DANS le bouton d'identité de l'en-tête du moteur : une présentation seule, sans
+ * Le rendu accompagne le nom du correspondant dans chaque bouton. C’est une présentation seule, sans
  * élément interactif ; le moteur l'annonce en description du bouton.
  */
 import type { EngineConversationCounterpartRenderer } from "@antsia/api/network"

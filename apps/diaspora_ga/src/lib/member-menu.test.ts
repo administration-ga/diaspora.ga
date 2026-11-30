@@ -65,7 +65,7 @@ describe("menu partagé — parité avec les tables de diaspora.ga", () => {
     expect(MEMBER_ACCOUNT_ENTRIES).toEqual(ACCOUNT_DESTINATIONS)
   })
 
-  it("« Créer » ouvre en place le live, puis mène à une actu et à l'inscription d'une association et d'une entreprise", () => {
-    expect(MEMBER_CREATE_FORMATS.map((id) => memberCreateHref(MEMBER_CREATE_RULES[id]))).toEqual([null, routes.newStory(), routes.newPage("association"), routes.newPage("company")])
+  it("« Créer » ouvre en place le live, puis mène à une actu, à un groupe et à l'inscription d'une association et d'une entreprise", () => {
+    expect(MEMBER_CREATE_FORMATS.map((id) => memberCreateHref(MEMBER_CREATE_RULES[id]))).toEqual([null, routes.newStory(), routes.newGroup(), routes.newPage("association"), routes.newPage("company")])
   })
 })

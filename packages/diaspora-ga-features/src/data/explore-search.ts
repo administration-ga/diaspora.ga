@@ -15,11 +15,11 @@ import { foldSearchQuery } from "@antsia/social-domain/searchText"
 import type { FeatureGate, NetworkFeature } from "./network-features-port"
 
 /** Les onglets, dans l'ordre de l'écran. */
-export const EXPLORE_TABS = ["all", "members", "pages", "groups", "posts", "tags"] as const
+export const EXPLORE_TABS = ["all", "members", "pages", "groups", "posts", "tags", "services", "jobs"] as const
 export type ExploreTab = (typeof EXPLORE_TABS)[number]
 /** Une nature : un onglet autre que « Tout ». */
 export type ExploreNature = Exclude<ExploreTab, "all">
-export const EXPLORE_NATURES = ["members", "pages", "groups", "posts", "tags"] as const satisfies readonly ExploreNature[]
+export const EXPLORE_NATURES = ["members", "pages", "groups", "posts", "tags", "services", "jobs"] as const satisfies readonly ExploreNature[]
 
 /** Le module qui gouverne chaque nature ; `null` : le socle (toujours ouvert). */
 export const EXPLORE_NATURE_FEATURES: Readonly<Record<ExploreNature, NetworkFeature | null>> = {
@@ -28,6 +28,8 @@ export const EXPLORE_NATURE_FEATURES: Readonly<Record<ExploreNature, NetworkFeat
   groups: "groupsAndEvents",
   posts: null,
   tags: null,
+  services: "services",
+  jobs: "jobs",
 }
 
 /** Ce que la source sert, nature par nature (l'annuaire des membres appartient au port principal). */

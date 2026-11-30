@@ -10,6 +10,8 @@ import {
   usePagesCapability,
   usePostSearchCapability,
   useTagCapability,
+  useServices,
+  useJobs,
   withRecentSearch,
   withoutRecentSearch,
   type ExploreTab,
@@ -69,8 +71,10 @@ function Explore({ membership }: { membership: MembershipView }) {
   const postSearch = usePostSearchCapability()
   const groupSearch = useGroupSearchCapability()
   const tags = useTagCapability()
+  const services = useServices()
+  const jobs = useJobs()
   const params = useSearchParams()
-  const natures = exploreNatures(gate, { pages: pages !== null, groups: groupSearch !== null, posts: postSearch !== null, tags: tags !== null })
+  const natures = exploreNatures(gate, { pages: pages !== null, groups: groupSearch !== null, posts: postSearch !== null, tags: tags !== null, services: services !== null, jobs: jobs !== null })
   const tabs: readonly ExploreTab[] = ["all", ...natures]
   const tab = offeredExploreTab(exploreTabOfSlug(params.get("onglet")), tabs)
   const [input, setInput] = useState("")

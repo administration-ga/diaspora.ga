@@ -52,5 +52,6 @@ export function memberMenuHref(entry: Pick<MemberMenuEntry, "routeKey">, handle:
  */
 export function memberCreateHref(entry: Pick<MemberCreateEntry, "routeKey" | "pageKind">): string | null {
   if (entry.routeKey === null) return null
+  if (entry.routeKey === "newGroup") return routes.newGroup()
   return entry.routeKey === "newPage" ? routes.newPage(entry.pageKind ?? undefined) : routes.newStory()
 }

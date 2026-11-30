@@ -19,25 +19,25 @@ import {
 import { featureGateOf } from "./network-features-port"
 
 /** SD-11 : les onglets d'Explorer, chacun la recherche de sa nature, et les recherches récentes. */
-const ALL: ExploreCapabilities = { pages: true, groups: true, posts: true, tags: true }
+const ALL: ExploreCapabilities = { pages: true, groups: true, posts: true, tags: true, services: true, jobs: true }
 const allOpen = featureGateOf({})
 
 describe("Explorer — onglets par nature", () => {
   it("dans l'ordre de l'écran : Tout, puis chaque nature servie", () => {
-    expect(EXPLORE_TABS).toEqual(["all", "members", "pages", "groups", "posts", "tags"])
-    expect(exploreTabs(allOpen, ALL)).toEqual(["all", "members", "pages", "groups", "posts", "tags"])
+    expect(EXPLORE_TABS).toEqual(["all", "members", "pages", "groups", "posts", "tags", "services", "jobs"])
+    expect(exploreTabs(allOpen, ALL)).toEqual(["all", "members", "pages", "groups", "posts", "tags", "services", "jobs"])
   })
 
   it("un onglet est absent quand son module est fermé, même si la source porte sa capacité", () => {
     const gate = featureGateOf({ openFeatures: [] })
     expect(exploreNatures(gate, ALL)).toEqual(["members", "posts", "tags"])
     expect(exploreNatures(featureGateOf({ openFeatures: ["pages"] }), ALL)).toEqual(["members", "pages", "posts", "tags"])
-    expect(EXPLORE_NATURE_FEATURES).toEqual({ members: null, pages: "pages", groups: "groupsAndEvents", posts: null, tags: null })
+    expect(EXPLORE_NATURE_FEATURES).toEqual({ members: null, pages: "pages", groups: "groupsAndEvents", posts: null, tags: null, services: "services", jobs: "jobs" })
   })
 
   it("un onglet est absent quand la source ne sert pas sa capacité ; les membres restent", () => {
-    expect(exploreNatures(allOpen, { pages: false, groups: false, posts: false, tags: false })).toEqual(["members"])
-    expect(exploreTabs(allOpen, { pages: true, groups: false, posts: true, tags: false })).toEqual(["all", "members", "pages", "posts"])
+    expect(exploreNatures(allOpen, { pages: false, groups: false, posts: false, tags: false, services: false, jobs: false })).toEqual(["members"])
+    expect(exploreTabs(allOpen, { pages: true, groups: false, posts: true, tags: false, services: false, jobs: false })).toEqual(["all", "members", "pages", "posts"])
   })
 
   it("l'onglet demandé s'il est offert, sinon « Tout »", () => {

@@ -200,6 +200,7 @@
       "associationMember": "pour qui adhère à une association",
       "moderator": "pour les modérateurs",
       "publisher": "pour les membres qui publient",
+      "groupCreator": "pour les membres vérifiés",
       "registrant": "pour les membres qui peuvent inscrire une page"
     }
   },

@@ -46,8 +46,8 @@ export function CommunityShortcuts(props: { readonly country: CountryCode }) {
     { id: "services", href: routes.services({ country: props.country }), icon: StoreIcon, label: t("nav.services") },
     { id: "pages", href: routes.pages({ country: props.country }), icon: Building2Icon, label: t("hubShortcuts.pages") },
     { id: "agenda", href: routes.agenda(), icon: CalendarDays, label: t("eventCalendar.agendaTitle") },
-    // DS-09 : les groupes thématiques du réseau (module des groupes et évènements), comme l'agenda.
-    { id: "groups", href: routes.groups(), icon: UsersIcon, label: t("nav.community.groups") },
+    // Les groupes communs à tous les pays restent visibles dans chaque annuaire.
+    { id: "groups", href: routes.groups(undefined, props.country), icon: UsersIcon, label: t("nav.community.groups") },
   ]
   // ADR-0041 du moteur : seules les rubriques ouvertes sur le réseau ; aucune, aucun bandeau vide.
   const items = all.filter((item) => hrefServed(gate, item.href))

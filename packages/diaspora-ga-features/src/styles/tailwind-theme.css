@@ -157,6 +157,11 @@
     text-wrap: balance;
   }
 
+  /* DM Mono fournit les graisses 400 et 500. Un code dans un titre garde une graisse disponible. */
+  :where([data-charte="diaspora-ga"], [data-charte="diaspora-ga-gaboma"]) .font-mono {
+    font-weight: 500;
+  }
+
   /* Un seul titre display par écran (D1, 30/11/2026) : le titre de l'écran (h1) en
      Familjen Grotesk 700, comme la base du moteur ; les intertitres (h2 et au-delà)
      en Inter 700. L'écart reste borné au nœud DIASPORA.GA : la base du moteur, que

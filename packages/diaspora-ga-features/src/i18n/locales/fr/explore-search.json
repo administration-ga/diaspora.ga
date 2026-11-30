@@ -1,5 +1,6 @@
 {
   "exploreSearch": {
+    "noOffers": "Aucune offre sur cette page.",
     "lead": "Cherchez un membre, une page, un groupe, une publication ou un mot-dièse du réseau.",
     "label": "Chercher dans DIASPORA",
     "placeholder": "Un nom, une page, un groupe, un mot…",
