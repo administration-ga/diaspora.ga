@@ -8,6 +8,12 @@
       "submit": "Announce to members",
       "sent": "Announcement posted: the group members are notified.",
       "pending": "Your announcement is awaiting review: members are not notified."
+    },
+    "mute": {
+      "mute": "Mute announcements",
+      "unmute": "Unmute announcements",
+      "mutedToast": "You will no longer be alerted to this association’s announcements. Your other notifications are unchanged.",
+      "unmutedToast": "You will be alerted to this association’s announcements again."
     }
   },
   "bell": {
@@ -21,5 +27,17 @@
   },
   "errors": {
     "association_announcement_limit": "At most two announcements a week per association: the next one will be possible in a few days."
+  },
+  "settings": {
+    "announcementMutes": {
+      "title": "Association announcements",
+      "lead": "The associations whose announcements you muted. You stay in their group and your other notifications are unchanged.",
+      "unnamed": "Association no longer readable from here",
+      "since": "Muted on {{date}}",
+      "restore": "Unmute",
+      "restoreOf": "Unmute announcements from {{name}}",
+      "restored": "You will be alerted to this association’s announcements again.",
+      "more": "Show more"
+    }
   }
 }

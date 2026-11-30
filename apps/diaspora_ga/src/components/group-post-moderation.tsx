@@ -6,6 +6,8 @@
  * relit l'autorité vivante à chaque geste ; l'auteur retire sa propre publication par le
  * menu de la carte, comme dans le fil : « Retirer » ne s'offre ici que pour celle d'autrui.
  * Chaque bouton nomme l'auteur de sa carte, pour qui parcourt la liste des boutons.
+ * antsia#182 : désépingler cite l'épingle LUE ; si un autre animateur l'a changée entre-temps,
+ * rien n'est retiré et l'écran le dit (`association_group_pin_changed`).
  */
 import { Button } from "@diaspora-ga/features"
 import type { ActionErrorCode, ActionResult, AssociationGroupWallCapability, PostView } from "@diaspora-ga/features/data"
@@ -45,7 +47,9 @@ export function GroupPostModeration(props: GroupPostModerationProps) {
     locked.current = true
     setBusy(true)
     try {
-      const result = pinned ? await props.wall.unpin(props.groupId) : await props.wall.pin({ groupId: props.groupId, postId: props.post.id })
+      const result = pinned
+        ? await props.wall.unpin({ groupId: props.groupId, expectedPinnedPostId: props.pinnedPostId })
+        : await props.wall.pin({ groupId: props.groupId, postId: props.post.id })
       if (!mounted.current) return
       if (!result.ok) toast.error(t(`errors.${result.code}`))
       else toast.success(t(pinned ? "associationActivities.group.unpinned" : "associationActivities.group.pinned"))

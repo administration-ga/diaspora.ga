@@ -49,6 +49,8 @@ describe("sous-vues des réglages — la table des ancres", () => {
     expect(settingsViewOfAnchor("annuaire")).toBe("fil")
     expect(settingsViewOfAnchor("session")).toBe("compte")
     expect(settingsViewOfAnchor("notifications-appareil")).toBe("affichage")
+    // NP-14 : la sourdine des annonces des associations, avec les notifications.
+    expect(settingsViewOfAnchor("annonces-associations")).toBe("affichage")
     expect(settingsViewOfAnchor("messages-et-appels")).toBe("appels")
   })
 
