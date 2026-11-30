@@ -93,6 +93,7 @@ import enAidOnTheWay from "./locales/en/aid-on-the-way.json"
 import enInstallableApp from "./locales/en/installable-app.json"
 import enNotificationsCenter from "./locales/en/notifications-center.json"
 import enIcomNotices from "./locales/en/icom-notices.json"
+import enPageTeamNotices from "./locales/en/page-team-notices.json"
 import enFeedRail from "./locales/en/feed-rail.json"
 import enMemberBrowse from "./locales/en/member-browse.json"
 import enSms from "./locales/en/sms.json"
@@ -185,6 +186,7 @@ import frAidOnTheWay from "./locales/fr/aid-on-the-way.json"
 import frInstallableApp from "./locales/fr/installable-app.json"
 import frNotificationsCenter from "./locales/fr/notifications-center.json"
 import frIcomNotices from "./locales/fr/icom-notices.json"
+import frPageTeamNotices from "./locales/fr/page-team-notices.json"
 import frFeedRail from "./locales/fr/feed-rail.json"
 import frMemberBrowse from "./locales/fr/member-browse.json"
 import frSms from "./locales/fr/sms.json"
@@ -288,6 +290,8 @@ export const LOCALE_PARTS = {
     "installable-app": frInstallableApp,
     "notifications-center": frNotificationsCenter,
     "icom-notices": frIcomNotices,
+    // AS-10 du moteur : l’avis d’un changement de rôle dans l’équipe d’une page.
+    "page-team-notices": frPageTeamNotices,
     // CH-816 (P2) : le rappel du parrainage en fin de rail du fil.
     "feed-rail": frFeedRail,
     // CH-816 (P3) : parcourir l’annuaire par pays, ville et confiance.
@@ -393,6 +397,8 @@ export const LOCALE_PARTS = {
     "installable-app": enInstallableApp,
     "notifications-center": enNotificationsCenter,
     "icom-notices": enIcomNotices,
+    // AS-10 du moteur : l’avis d’un changement de rôle dans l’équipe d’une page.
+    "page-team-notices": enPageTeamNotices,
     "feed-rail": enFeedRail,
     // CH-816 (P3) : parcourir l’annuaire par pays, ville et confiance.
     "member-browse": enMemberBrowse,

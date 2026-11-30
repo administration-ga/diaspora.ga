@@ -50,6 +50,9 @@ import {
   LIVE_NOTIFICATION_KINDS,
   NOTIFICATION_KINDS,
   PAGE_GOVERNANCE_NOTIFICATION_KINDS,
+  PAGE_TEAM_NOTIFICATION_KINDS,
+  PAGE_TEAM_ROLES,
+  type PageTeamRole,
   SERVICE_NOTIFICATION_KINDS,
   type CommunityNoticeView,
   type InviteOutcome,
@@ -564,6 +567,20 @@ const GROUP_THREAD_NOTICE_KINDS: ReadonlySet<string> = new Set(["group_message",
 const PAGE_GOVERNANCE_NOTICE_KINDS: ReadonlySet<string> = new Set(PAGE_GOVERNANCE_NOTIFICATION_KINDS)
 
 /**
+ * AS-10 du moteur (antsia#184) : un changement de rôle dans l'équipe d'une page, mené à la page
+ * relue pour le lecteur (destination typée « page »). Comparé comme chaîne : un moteur qui ne
+ * déclare pas encore ce genre ne casse pas le typage.
+ */
+const PAGE_ROLE_NOTICE_KINDS: ReadonlySet<string> = new Set(PAGE_TEAM_NOTIFICATION_KINDS)
+
+/** Le rôle actuel relu par le moteur (`pageRole`), lu sans dépendre de sa déclaration ; une valeur inconnue n'en est pas un. */
+function pageRoleOf(item: unknown): PageTeamRole | null {
+  if (typeof item !== "object" || item === null) return null
+  const role = (item as { readonly pageRole?: unknown }).pageRole
+  return typeof role === "string" && (PAGE_TEAM_ROLES as readonly string[]).includes(role) ? (role as PageTeamRole) : null
+}
+
+/**
  * IC-09 du moteur (antsia#204) : un message à deux, mené à SA conversation (destination typée
  * `personalThread`). Comparé comme chaîne : un moteur qui ne déclare pas encore ce genre ne casse
  * pas le typage, et l'avis ne s'y présente simplement jamais.
@@ -657,6 +674,10 @@ export function toNotificationView(item: EngineNotification): NotificationView {
     ...(CONTEXTUAL_NOTICE_KINDS.has(item.kind) ? { contextualThreadId: subject?.kind === "contextualThread" ? subject.id : null } : {}),
     // NP-04 : la page suivie qui a publié, par sa carte publique relue (son nom dit qui parle).
     ...(item.kind === "page_post" ? { page: item.page ? { handle: item.page.handle, name: item.page.name } : null } : {}),
+    // AS-10 : la page de l'équipe (carte publique relue), le rôle actuel du lecteur et la page où lire l'équipe.
+    ...(PAGE_ROLE_NOTICE_KINDS.has(item.kind)
+      ? { page: item.page ? { handle: item.page.handle, name: item.page.name } : null, pageRole: pageRoleOf(item), governancePageHandle: pageTargetHandle(item.target) }
+      : {}),
     // NP-04 : l'album publié, sur le profil de son auteur.
     ...(item.kind === "album_published" ? { albumId: subject?.kind === "album" ? subject.id : null } : {}),
     // NP-04 : un fichier retenu que l'analyse a depuis libéré (statut vivant relu par le serveur).
@@ -710,7 +731,7 @@ export function toNotificationOpeningView(opening: EngineOpening): NotificationO
     ...(decision !== undefined ? { moderationDecision: decision } : {}),
     ...(CONTEXTUAL_NOTICE_KINDS.has(opening.kind) ? { contextualThreadId: subject?.kind === "contextualThread" ? subject.id : null } : {}),
     ...(opening.kind === "album_published" ? { albumId: subject?.kind === "album" ? subject.id : null } : {}),
-    ...(PAGE_GOVERNANCE_NOTICE_KINDS.has(opening.kind) ? { governancePageHandle: pageTargetHandle(target) } : {}),
+    ...(PAGE_GOVERNANCE_NOTICE_KINDS.has(opening.kind) || PAGE_ROLE_NOTICE_KINDS.has(opening.kind) ? { governancePageHandle: pageTargetHandle(target) } : {}),
     ...(GROUP_THREAD_NOTICE_KINDS.has(opening.kind) ? { groupThreadId: subject?.kind === "groupThread" ? subject.id : null } : {}),
     ...(PERSONAL_THREAD_NOTICE_KINDS.has(opening.kind) ? { personalThreadId: personalThreadTarget(target) } : {}),
     ...(LIVE_NOTICE_KINDS.has(opening.kind) ? { liveSessionId: liveSessionOf(subject) } : {}),

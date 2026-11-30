@@ -40,6 +40,8 @@ const featureRoutes: FeatureRoutes = {
   myDecisions: routes.settingsDecisions,
   myReports: routes.settingsReports,
   pageDecisions: routes.pageDecisions,
+  // AS-10 du moteur : l'onglet « Équipe » de la gestion de la page (avis d'un changement de rôle).
+  pageTeam: (handle) => routes.pageManage(handle, "equipe"),
   // Avis de la vie communautaire (vague H) : chaque route relit les droits à l'ouverture.
   mutualAidItem: routes.mutualAidItem,
   myMentoring: routes.myMentoring,

@@ -69,6 +69,17 @@ describe("cloche DIASPORA.GA — genres communs nommés (NP-04)", () => {
       ...BASE, kind: "page_signatory_invite", actor: null, inviteOutcome: "accepted", governancePageHandle: "amicale-demo",
     })
     expect(toNotificationView(notice({ kind: futureKind("page_claim_decided"), target })).governancePageHandle).toBe("amicale-demo")
+    // AS-10 (antsia#184) : le changement de rôle — la carte de la page relue, le rôle actuel, l'administratrice qui l'a fait.
+    const card = { pageId: "page-demo", networkId: "network-demo", handle: "amicale-demo", name: "Amicale de démonstration", shortName: null, logoUrl: null, badge: null, ownerKind: "association", country: "FR" } as unknown as Notice["page"]
+    const awa = { personId: "person-demo" as Id<"persons">, displayName: "Awa OGOUÉ", handle: "awa.demo", avatarUrl: null, badges: [] } as unknown as Notice["actor"]
+    const changed = { ...notice({ kind: futureKind("page_role_changed"), subject: { kind: "page", id: "page-demo" }, target, page: card, actor: awa }), pageRole: "admin" } as Notice
+    expect(toNotificationView(changed)).toEqual({
+      ...BASE, kind: "page_role_changed", actor: { handle: "awa.demo", displayName: "Awa OGOUÉ" }, inviteOutcome: null,
+      page: { handle: "amicale-demo", name: "Amicale de démonstration" }, pageRole: "admin", governancePageHandle: "amicale-demo",
+    })
+    // Parti de l'équipe (ni carte, ni rôle, ni destination) ; un rôle inconnu n'en est pas un.
+    expect(toNotificationView({ ...changed, page: null, target: null, pageRole: null } as Notice)).toMatchObject({ page: null, pageRole: null, governancePageHandle: null })
+    expect(toNotificationView({ ...changed, pageRole: "proprietaire" } as unknown as Notice).pageRole).toBeNull()
     // Page illisible pour le lecteur, ou destination d'une autre nature : aucune adresse.
     expect(toNotificationView(notice({ kind: futureKind("page_claim_decided"), target: null })).governancePageHandle).toBeNull()
     expect(toNotificationView(notice({ kind: futureKind("page_claim_decided"), target: { kind: "personalReports" } })).governancePageHandle).toBeNull()

@@ -28,6 +28,7 @@ export const BELL_DESTINATION_KINDS = [
   "contextualConversation",
   "myReports",
   "page",
+  "pageTeam",
   "album",
   "agenda",
   "settings",
@@ -105,6 +106,8 @@ export const BELL_DESTINATIONS: Readonly<Record<NotificationKind, BellDestinatio
   // PG-01 du moteur : la page, relue pour le lecteur — l'invitation y attend sa réponse, la décision s'y lit.
   page_signatory_invite: "page",
   page_claim_decided: "page",
+  // AS-10 du moteur (antsia#184) : l'onglet « Équipe » de la page, où se lit le rôle actuel ; sinon la page.
+  page_role_changed: "pageTeam",
   // IM-04 : la conversation de groupe d'iCom (l'invitation s'y accepte) ; l'appel manqué et le message
   // vocal au journal d'appels — jamais un bouton d'appel (IM-01).
   group_message: "groupConversation",
@@ -229,6 +232,12 @@ export function noticeLink(item: NoticeTarget, routes: FeatureRoutes): NoticeLin
     }
     case "page":
       return item.governancePageHandle ? { href: routes.page(item.governancePageHandle), label: "bell.openPage" } : null
+    case "pageTeam": {
+      const handle = item.governancePageHandle
+      if (!handle) return null
+      const href = routes.pageTeam?.(handle)
+      return href ? { href, label: "bell.openPageTeam" } : { href: routes.page(handle), label: "bell.openPage" }
+    }
     case "album": {
       // L'album vit sur le profil de son auteur : sans profil publié ni album désigné, aucune adresse.
       const href = item.albumId && item.actor ? routes.album?.(item.actor.handle, item.albumId) : undefined
