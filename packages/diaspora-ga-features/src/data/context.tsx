@@ -101,8 +101,8 @@ export const useJobs = () => useDataSource().jobs ?? null
 export const useModerationDesk = () => useDataSource().moderationDesk ?? null
 export const usePageDecisions = () => useDataSource().pageDecisions ?? null
 export const useConversations = () => useDataSource().conversations ?? null
-/** IM-06 : écrire à une page ; `null` si le fournisseur ne sert pas la prise de contact. */
-export const usePageContacts = () => useDataSource().pageContacts ?? null
+/** IM-06 : écrire à une page ; `null` si le fournisseur ne sert pas la prise de contact, ou sans fournisseur (l'entrée est secondaire). */
+export const usePageContacts = () => useOptionalDataSource()?.pageContacts ?? null
 export const useDemoAccounts = () => useDataSource().demoAccounts ?? null
 /** CH-817 : la porte des comptes de démonstration du moteur ; `null` si le fournisseur ne la sert pas (démonstration). */
 export const useDemoGate = () => useDataSource().demoGate ?? null
