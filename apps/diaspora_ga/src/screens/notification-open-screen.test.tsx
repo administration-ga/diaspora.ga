@@ -18,6 +18,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { callJournalRoute } from "@/lib/calls"
 import { routes } from "@/lib/routes"
+import { GET as appleAssociation } from "@/app/.well-known/apple-app-site-association/route"
 
 import { NotificationOpenScreen } from "./notification-open-screen"
 
@@ -50,6 +51,7 @@ const featureRoutes: FeatureRoutes = {
   feed: (tag, context) => routes.feed(context?.scope, tag, context?.country),
   sponsor: routes.sponsor, settings: routes.settings, attestation: routes.attestation, enter: routes.enter,
   notifications: routes.notifications, serviceRequest: routes.serviceRequest,
+  pageContacts: handle => routes.pageManage(handle, "contacts"),
   groupConversation: routes.groupConversation, personalConversation: routes.personalConversation,
   ...callJournalRoute(false),
 }
@@ -100,6 +102,22 @@ describe("écran /notifications/ouvrir", () => {
   it("une référence inconnue, l'avis d'un autre ou une cible fermée : la page des notifications", () => {
     mount({ opening: query({ status: "ready", data: null }) })
     expect(mocks.replace).toHaveBeenCalledWith(routes.notifications())
+  })
+
+  it("la porte des avis est associée à l'application iOS", async () => {
+    const manifest = await appleAssociation().json()
+    expect(manifest.applinks.details[0].components).toContainEqual({ "/": routes.openNotification() })
+  })
+
+  it.each([
+    ["page_contact_received", "provider", routes.pageManage("amicale", "contacts")],
+    ["page_contact_accepted", "requester", routes.page("amicale")],
+    ["page_contact_declined", "requester", routes.page("amicale")],
+  ] as const)("un avis de prise de contact %s mène à la vue du destinataire", (kind, audience, destination) => {
+    mount({ openFeatures: ["pages"], opening: query({ status: "ready", data: {
+      channel: "notice", notice: { kind, actor: null, postId: null, serviceNotice: { audience, requestId: null, pageHandle: "amicale" } },
+    } }) })
+    expect(mocks.replace).toHaveBeenCalledWith(destination)
   })
 
   it("une référence illisible, ou un fournisseur qui ne pousse rien (démonstration) : la page des notifications, sans lecture", () => {
