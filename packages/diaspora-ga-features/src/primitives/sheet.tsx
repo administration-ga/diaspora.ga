@@ -2,7 +2,7 @@
 
 import { XIcon } from "lucide-react"
 import { Dialog as DialogPrimitive } from "radix-ui"
-import { useEffect, useSyncExternalStore, type ComponentProps, type ReactNode } from "react"
+import { useEffect, useRef, useSyncExternalStore, type ComponentProps, type ReactNode } from "react"
 
 import { cn } from "../lib/cn"
 
@@ -54,6 +54,64 @@ function SheetPresence() {
   return null
 }
 
+/**
+ * Le retour du téléphone (CH-832 lot 5, « une page, une vue ») : une feuille ouverte pose une entrée
+ * dans l'historique, avec l'état de Next recopié (sans lui, le routeur rechargerait la page). Le
+ * retour la consomme : la feuille remonte d'un niveau si elle en a un (`onBack` rend `true`), sinon
+ * elle se ferme ; l'adresse ne change pas. Fermée autrement (croix, Échap, voile), elle retire son
+ * entrée — sauf si une autre feuille vient d'en poser une (passage d'une feuille à l'autre).
+ */
+const SHEET_HISTORY_KEY = "__diasporaGaSheet"
+let sheetHistorySequence = 0
+
+function sheetMarker(): unknown {
+  const state: unknown = window.history.state
+  return state !== null && typeof state === "object" ? (state as Record<string, unknown>)[SHEET_HISTORY_KEY] : undefined
+}
+
+function pushSheetEntry(marker: number): void {
+  const state: unknown = window.history.state
+  window.history.pushState({ ...(state !== null && typeof state === "object" ? state : {}), [SHEET_HISTORY_KEY]: marker }, "")
+}
+
+function useBackButton(close: () => void, onBack: (() => boolean) | undefined): void {
+  const closeRef = useRef(close)
+  const backRef = useRef(onBack)
+  useEffect(() => {
+    closeRef.current = close
+    backRef.current = onBack
+  })
+  useEffect(() => {
+    const marker = ++sheetHistorySequence
+    pushSheetEntry(marker)
+    let consumed = false
+    const onPopState = () => {
+      // Une feuille posée par-dessus vient de se retirer : la nôtre reste.
+      if (sheetMarker() === marker) return
+      if (backRef.current?.() === true) {
+        pushSheetEntry(marker)
+        return
+      }
+      consumed = true
+      closeRef.current()
+    }
+    window.addEventListener("popstate", onPopState)
+    return () => {
+      window.removeEventListener("popstate", onPopState)
+      if (consumed) return
+      window.setTimeout(() => {
+        if (sheetMarker() === marker) window.history.back()
+      }, 0)
+    }
+  }, [])
+}
+
+/** Ferme la feuille par sa propre croix : Radix garde l'état et rend le focus comme pour un clic. */
+function SheetBackButton(props: { readonly onBack?: () => boolean; readonly closeRef: { current: HTMLButtonElement | null } }) {
+  useBackButton(() => props.closeRef.current?.click(), props.onBack)
+  return null
+}
+
 /** La pile des avis (sonner) vit hors de la feuille : un geste dans la pile ne la ferme pas. */
 function keepOpenOnNotice(event: Event): void {
   if (event.target instanceof Element && event.target.closest("[data-sonner-toaster]")) event.preventDefault()
@@ -83,7 +141,10 @@ export function SheetContent(props: {
    * empêche (`preventDefault`).
    */
   onCloseAutoFocus?: ComponentProps<typeof DialogPrimitive.Content>["onCloseAutoFocus"]
+  /** Le retour du téléphone : remonter d'un niveau (rendre `true`) avant de fermer (CH-832 lot 5). */
+  onBack?: () => boolean
 }) {
+  const closeRef = useRef<HTMLButtonElement | null>(null)
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay
@@ -106,6 +167,7 @@ export function SheetContent(props: {
         )}
       >
         <SheetPresence />
+        <SheetBackButton closeRef={closeRef} {...(props.onBack === undefined ? {} : { onBack: props.onBack })} />
         <div className="flex items-start gap-3 border-b border-border px-5 pb-3 pt-4">
           {props.leading}
           <div className="min-w-0 flex-1">
@@ -125,6 +187,7 @@ export function SheetContent(props: {
             </DialogPrimitive.Description>
           </div>
           <DialogPrimitive.Close
+            ref={closeRef}
             className="-mr-2 -mt-1 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:shadow-focus"
             aria-label={props.closeLabel}
           >

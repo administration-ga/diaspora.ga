@@ -130,3 +130,46 @@ describe("Sheet — la feuille et les cartes flottantes", () => {
     expect(screen.getByTestId("probe")).toHaveTextContent("ouverte")
   })
 })
+
+/** CH-832 lot 5 : le retour du téléphone, simulé comme le navigateur le fait (état précédent, puis `popstate`). */
+describe("feuille — le retour du téléphone (CH-832 lot 5)", () => {
+  function goBack() {
+    const state: unknown = window.history.state
+    const previous = state !== null && typeof state === "object" ? { ...(state as Record<string, unknown>) } : {}
+    delete previous.__diasporaGaSheet
+    act(() => {
+      window.history.replaceState(previous, "")
+      window.dispatchEvent(new PopStateEvent("popstate", { state: previous }))
+    })
+  }
+
+  function Levels(props: { readonly onBack: () => boolean }) {
+    const [open, setOpen] = useState(true)
+    return (
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent title="Informations" description="Textes du site" closeLabel="Fermer" onBack={props.onBack}>
+          <p>Contenu</p>
+        </SheetContent>
+      </Sheet>
+    )
+  }
+
+  it("ouverte, elle pose une entrée dans l'historique en gardant l'état existant ; le retour la ferme", async () => {
+    window.history.replaceState({ __NA: true }, "")
+    render(<Levels onBack={() => false} />)
+    expect(window.history.state).toMatchObject({ __NA: true, __diasporaGaSheet: expect.any(Number) })
+    goBack()
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+    cleanup()
+  })
+
+  it("une feuille à niveaux remonte d'un niveau au lieu de se fermer, et repose son entrée", () => {
+    const onBack = vi.fn(() => true)
+    render(<Levels onBack={onBack} />)
+    goBack()
+    expect(onBack).toHaveBeenCalledOnce()
+    expect(screen.getByRole("dialog")).toBeInTheDocument()
+    expect(window.history.state).toMatchObject({ __diasporaGaSheet: expect.any(Number) })
+    cleanup()
+  })
+})
